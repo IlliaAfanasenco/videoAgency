@@ -3,6 +3,7 @@ import { isLocale, getMessages } from "@/lib/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/animation/Motion";
+import { Preloader, PreloaderBoot } from "@/components/ui/Preloader";
 import { Hero } from "@/components/sections/Hero";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -21,6 +22,8 @@ export default async function Home({
   const t = getMessages(locale);
   return (
     <Motion>
+      <PreloaderBoot />
+      <Preloader />
       <Header t={t} locale={locale} />
       <main id="main-content" tabIndex={-1}>
         <Hero t={t} />

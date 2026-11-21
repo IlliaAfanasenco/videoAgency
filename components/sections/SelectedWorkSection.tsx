@@ -20,10 +20,10 @@ export function SelectedWorkSection({
       className="bg-[linear-gradient(180deg,transparent_0%,rgba(255,255,255,.022)_18%,rgba(255,255,255,.022)_82%,transparent_100%)] py-(--section-y)"
     >
       <div className="container-x">
-        <div data-reveal className="mb-5 sm:mb-10 lg:mb-20">
+        <div data-reveal className="mb-6 sm:mb-8 lg:mb-(--section-head-gap)">
           <SectionLabel index={3}>{t.work.label}</SectionLabel>
           <Heading>{t.work.title}</Heading>
-          <p className="mt-6 hidden max-w-xl text-sm leading-7 text-white/60 sm:block sm:text-base sm:leading-8">
+          <p className="mt-4 hidden max-w-xl text-sm leading-7 text-white/60 sm:block sm:text-base sm:leading-8">
             {t.work.cases.intro}
           </p>
         </div>

@@ -3,8 +3,18 @@
 :root {
   --background: #050505;
   --foreground: #f0f0ed;
-  /* Vertical rhythm: one block of section padding (top and bottom of every home section). */
-  --section-y: clamp(3rem, 3.2vw + 2.5rem, 6rem);
+  /* Vertical rhythm: one block of section padding (top and bottom of every home section).
+     Two adjacent sections add up to 2x: 80px @375, ~120px @1440, 144px @1920+. */
+  --section-y: clamp(2.5rem, 2.5vw + 1.5rem, 4.5rem);
+  /* Gap between a section heading block and its content. */
+  --section-head-gap: clamp(1.75rem, 2vw + 1rem, 3.5rem);
+  /* Fixed header height (h-20); pinned panels start below it. */
+  --header-h: 5rem;
+  /* Anchor navigation: distance from the header's bottom edge to the start of the target section's content
+     (its label). Desktop ~29-32px, mobile 20px. Read by lib/scroll.ts. */
+  --anchor-gap: clamp(1.25rem, 1.2vw + 0.75rem, 2rem);
+  /* Top of standalone pages (pricing, about, ...): header + breathing room before the first element. */
+  --page-top: calc(var(--header-h) + clamp(1.5rem, 2vw + 1rem, 3.5rem));
 }
 @theme inline {
   --color-background: var(--background);
@@ -31,7 +41,8 @@
 }
 html {
   background: var(--background);
-  scroll-padding-top: 100px;
+  /* No-JS fallback for native hash jumps only; with JS, lib/scroll.ts owns anchor positioning. */
+  scroll-padding-top: var(--header-h);
 }
 body {
   margin: 0;
@@ -101,4 +112,131 @@ button {
 [data-pj-node].is-active {
   transform: scale(1.7);
   box-shadow: 0 0 0 4px rgb(201 169 110 / 0.18);
+}
+
+/* About hero: scroll cue line. */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ---- Managed videos (lib/video-manager) -------------------------------------------------------------
+   The poster <img> sits under every managed <video>. The video stays transparent until its first frame
+   exists (data-shown, set once, never removed), then fades in: no black frame, no poster/video flicker,
+   and buffering later keeps the last frame instead of flashing the poster. */
+video[data-managed] {
+  opacity: 0;
+  transition-property: opacity, filter, scale, translate, transform;
+  transition-duration: 0.6s, 0.9s, 0.9s, 0.9s, 0.9s;
+  transition-timing-function: ease-out;
+}
+video[data-managed][data-shown] {
+  opacity: 1;
+}
+
+/* ---- Cinematic preloader (components/ui/Preloader) --------------------------------------------------
+   Visible only when the inline boot script added html.f9-loading (first visit, no #hash, not reloaded in
+   the same session). No JS = class never added = overlay never shown. */
+.f9-pre {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-items: center;
+  background: #050505;
+  opacity: 1;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.f9-loading {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html.f9-loading .f9-pre {
+  display: grid;
+}
+html.f9-reveal .f9-pre {
+  opacity: 0;
+  pointer-events: none;
+}
+.f9-pre__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+.f9-pre__logo {
+  width: clamp(120px, 16vw, 190px);
+  height: auto;
+  animation: f9-logo 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.f9-pre__line {
+  position: relative;
+  display: block;
+  width: clamp(120px, 14vw, 180px);
+  height: 1px;
+  margin-top: 2.25rem;
+  overflow: hidden;
+  background: rgb(201 169 110 / 0.16);
+  animation: f9-fade 0.8s ease 0.5s both;
+}
+.f9-pre__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #d9bc84, transparent);
+  animation: f9-line 1.7s cubic-bezier(0.45, 0, 0.55, 1) 0.6s infinite;
+}
+.f9-pre__text {
+  margin: 1.1rem 0 0;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(201 169 110 / 0.7);
+  animation: f9-fade 0.9s ease 0.8s both;
+}
+@keyframes f9-logo {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes f9-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes f9-line {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f9-pre,
+  .f9-pre__logo,
+  .f9-pre__line,
+  .f9-pre__line::after,
+  .f9-pre__text {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .f9-pre__line::after {
+    width: 100%;
+  }
 }

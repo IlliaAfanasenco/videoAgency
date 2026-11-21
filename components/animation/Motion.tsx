@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { setLenis } from "@/lib/scroll";
 import { initAnchorNav } from "@/lib/anchor-nav";
+import { onReveal, preloaderActive } from "@/lib/preload";
 export function Motion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -15,14 +16,21 @@ export function Motion({ children }: { children: React.ReactNode }) {
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
+      let offReveal = () => {};
       const ctx = gsap.context(() => {
-        gsap.from("[data-hero-video]", {
-          scale: 1.06,
-          duration: 2.2,
-          ease: "power2.out",
+        // Hero intro: built paused so the first frame under the preloader is already in its "from" state,
+        // then played the moment the preloader starts dissolving (immediately when none is shown).
+        const intro = gsap.timeline({
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from("[data-eyebrow]", { opacity: 0, y: 12, duration: 0.8 })
+        intro
+          .from(
+            "[data-hero-video]",
+            { scale: 1.06, duration: 2.2, ease: "power2.out" },
+            0,
+          )
+          .from("[data-eyebrow]", { opacity: 0, y: 12, duration: 0.8 }, 0)
           .from(
             "[data-title-line]",
             { yPercent: 110, duration: 1.3, stagger: 0.13 },
@@ -33,6 +41,9 @@ export function Motion({ children }: { children: React.ReactNode }) {
             { opacity: 0, y: 18, duration: 1, stagger: 0.15 },
             0.7,
           );
+        offReveal = preloaderActive()
+          ? onReveal(() => intro.play())
+          : (intro.play(), () => {});
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) =>
           gsap.from(el, {
             y: 35,
@@ -57,6 +68,15 @@ export function Motion({ children }: { children: React.ReactNode }) {
             if (text)
               tl.from(text, { opacity: 0, x: -10, duration: 0.6 }, 0.25);
           });
+        // Gentle "settle" zoom for media frames (About page): scale from 1.12 to 1 as they enter.
+        gsap.utils.toArray<HTMLElement>("[data-scale-in]").forEach((el) =>
+          gsap.from(el, {
+            scale: 1.12,
+            duration: 1.8,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          }),
+        );
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) =>
           gsap.fromTo(
             el,
@@ -75,6 +95,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
         );
       }, root);
       return () => {
+        offReveal();
         setLenis(null);
         ctx.revert();
         gsap.ticker.remove(tick);
@@ -346,7 +367,15 @@ export function Motion({ children }: { children: React.ReactNode }) {
     // Mobile / tablet: no pinned hero and no drone animation (desktop-only by design).
     // Reduced motion: nothing to do. The SVG's default state is a static composition
     // (whole route drawn, drone at the start), so it stays visible without any animation.
-    return () => mm.revert();
+    // Late-loading media (fonts, posters, video metadata) shifts the layout after the pins were measured:
+    // recalculate every ScrollTrigger once the page has fully loaded.
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.readyState === "complete") refresh();
+    else window.addEventListener("load", refresh, { once: true });
+    return () => {
+      window.removeEventListener("load", refresh);
+      mm.revert();
+    };
   }, []);
   // Declared after the effect above so Lenis and every ScrollTrigger pin already exist when it runs.
   useEffect(() => initAnchorNav(), []);

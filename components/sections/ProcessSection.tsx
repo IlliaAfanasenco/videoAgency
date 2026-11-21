@@ -33,16 +33,16 @@ export function ProcessSection({ t }: { t: Messages }) {
   return (
     <section
       id="approach"
-      className="container-x py-(--section-y) journey:py-0"
+      className="container-x py-(--section-y) journey:py-0 journey:[--anchor-gap:0px]"
     >
       <ProcessAnimation />
 
       {/* ---------- Desktop: pinned scroll story ---------- */}
       <div
         data-pj-panel
-        className="hidden h-svh min-h-[660px] flex-col pb-24 pt-24 min-[1700px]:pb-10 journey:flex"
+        className="hidden h-[calc(100svh-var(--header-h))] min-h-[600px] flex-col pb-8 pt-6 journey:flex"
       >
-        <div data-reveal className="mb-5 shrink-0">
+        <div data-reveal className="mb-4 shrink-0">
           <div data-pj-head>
             <Head t={t} />
           </div>
@@ -63,7 +63,7 @@ export function ProcessSection({ t }: { t: Messages }) {
             01 / 04
           </span>
         </div>
-        <div className="mt-10 shrink-0">
+        <div className="mt-8 shrink-0">
           <div data-pj-rail className="relative h-px bg-white/15">
             <div
               data-pj-fill
@@ -109,7 +109,7 @@ export function ProcessSection({ t }: { t: Messages }) {
 
       {/* ---------- Mobile / tablet / reduced motion: vertical rail ---------- */}
       <div className="journey:hidden">
-        <div data-reveal className="mb-10">
+        <div data-reveal className="mb-8">
           <Head t={t} />
         </div>
         <ol

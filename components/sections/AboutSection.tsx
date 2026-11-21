@@ -36,7 +36,7 @@ export function AboutSection({ t, locale }: { t: Messages; locale: Locale }) {
         </p>
       </div>
 
-      <div className="container-x py-(--section-y)">
+      <div className="container-x pt-(--section-y)">
         <div data-reveal className="max-w-3xl">
           <h3 className="text-[clamp(1.9rem,4.4vw,4rem)] font-light leading-[1.05] tracking-[-.045em]">
             {t.about.closingTitle}

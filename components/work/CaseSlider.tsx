@@ -76,7 +76,7 @@ export function CaseSlider({
       <ul
         ref={rail}
         aria-label={label}
-        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-1 [scrollbar-width:none] motion-safe:scroll-smooth sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:block lg:snap-none lg:space-y-24 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-1 [scrollbar-width:none] motion-safe:scroll-smooth sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:block lg:snap-none lg:space-y-16 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>

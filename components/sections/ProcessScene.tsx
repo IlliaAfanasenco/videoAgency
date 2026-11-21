@@ -120,22 +120,13 @@ export function ProcessScene({
             <LoopVideo
               src={
                 desktop
-                  ? "/videos/about-car-desktop.mp4"
+                  ? "/videos/about-car-desktop-hq.mp4"
                   : "/videos/about-car-mobile.mp4"
               }
               poster={
                 desktop
-                  ? "/videos/about-car-desktop-poster.jpg"
+                  ? "/videos/about-car-desktop-hq-poster.jpg"
                   : "/videos/about-car-mobile-poster.jpg"
-              }
-              hq={
-                desktop
-                  ? {
-                      flag: "about",
-                      src: "/videos/about-car-desktop-hq.mp4",
-                      poster: "/videos/about-car-desktop-hq-poster.jpg",
-                    }
-                  : undefined
               }
               className="absolute inset-0 size-full object-cover"
             />

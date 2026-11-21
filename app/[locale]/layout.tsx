@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = getMessages(locale);
   return (
-    <html lang={locale} className={geist.variable}>
+    <html lang={locale} className={geist.variable} suppressHydrationWarning>
       <body>
         <a
           href="#main-content"

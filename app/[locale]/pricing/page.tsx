@@ -42,11 +42,15 @@ export default async function PricingPage({
       <Header t={t} locale={locale} path="/pricing" />
       <div id="top" />
       <main id="main-content" tabIndex={-1} className="overflow-x-clip">
-        <section className="container-x pb-12 pt-36 lg:pb-20 lg:pt-44">
+        <section className="container-x pb-8 pt-(--page-top) lg:pb-12">
           <SectionLabel>{p.label}</SectionLabel>
-          <h1 className="whitespace-pre-line text-[clamp(2.6rem,7vw,6.8rem)] font-light leading-[1.02] tracking-[-.055em]">
-            {p.title}
-          </h1>
+          {/* One line in every language: the font size is derived from the container's own width (cqw),
+              capped at the previous desktop size. */}
+          <div className="@container">
+            <h1 className="whitespace-nowrap text-[min(6.8rem,11cqw)] font-light leading-[1.02] tracking-[-.055em]">
+              {p.title}
+            </h1>
+          </div>
           <p className="mt-8 max-w-xl text-base leading-8 text-white/65">
             {p.intro}
           </p>
@@ -55,7 +59,7 @@ export default async function PricingPage({
           </p>
         </section>
 
-        <div className="container-x grid gap-10 pb-24 lg:grid-cols-[220px_1fr] lg:gap-16 lg:pb-36">
+        <div className="container-x grid gap-10 pb-14 lg:grid-cols-[220px_1fr] lg:gap-16 lg:pb-20">
           <nav
             aria-label={p.categories}
             className="lg:sticky lg:top-28 lg:self-start"
@@ -79,7 +83,7 @@ export default async function PricingPage({
               ))}
             </ol>
           </nav>
-          <div className="min-w-0 space-y-20 lg:space-y-28">
+          <div className="min-w-0 space-y-14 lg:space-y-20">
             {categories.map((c) => (
               <PricingCategorySection
                 key={c.id}
@@ -91,7 +95,7 @@ export default async function PricingPage({
           </div>
         </div>
 
-        <section className="border-t border-white/10 py-20 text-center lg:py-32">
+        <section className="border-t border-white/10 py-14 text-center lg:py-20">
           <div data-reveal className="container-x">
             <p className="text-[clamp(1.8rem,4.4vw,4rem)] font-light leading-[1.08] tracking-[-.045em]">
               {p.closingTitle}

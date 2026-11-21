@@ -8,12 +8,12 @@ import { ServiceCard } from "@/components/ui/ServiceCard";
 // Editorial composition on desktop: three rows of alternating wide/narrow cards (7/5, 5/7, 7/5);
 // the right-hand card of each row is offset downwards. Stacked, full-size cards below lg.
 const layout = [
-  "lg:col-span-7 lg:h-[640px]",
-  "lg:col-span-5 lg:h-[640px] lg:mt-24",
-  "lg:col-span-5 lg:h-[560px]",
-  "lg:col-span-7 lg:h-[560px] lg:mt-24",
-  "lg:col-span-7 lg:h-[640px]",
-  "lg:col-span-5 lg:h-[640px] lg:mt-24",
+  "lg:col-span-7 lg:h-[600px]",
+  "lg:col-span-5 lg:h-[600px] lg:mt-16",
+  "lg:col-span-5 lg:h-[540px]",
+  "lg:col-span-7 lg:h-[540px] lg:mt-16",
+  "lg:col-span-7 lg:h-[600px]",
+  "lg:col-span-5 lg:h-[600px] lg:mt-16",
 ];
 
 export function ServicesSection({
@@ -25,7 +25,7 @@ export function ServicesSection({
 }) {
   return (
     <section id="services" className="container-x py-(--section-y)">
-      <div data-reveal className="mb-14 lg:mb-24">
+      <div data-reveal className="mb-(--section-head-gap)">
         <SectionLabel index={2}>{t.services.label}</SectionLabel>
         <Heading>{t.services.title}</Heading>
       </div>
@@ -42,7 +42,7 @@ export function ServicesSection({
           />
         ))}
       </div>
-      <div className="mt-12 lg:mt-20">
+      <div className="mt-10 lg:mt-12">
         <Button href={`/${locale}/pricing`}>{t.pricing.link}</Button>
       </div>
     </section>

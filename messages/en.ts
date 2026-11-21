@@ -159,13 +159,53 @@ export const en: Messages = {
           },
         ],
       },
-      process: {
-        label: "FROM IDEA TO EXECUTION",
-        title: "From idea to execution.",
-        text: "Conversation, concept, production, finished content – ready for your channels.",
-        link: "See our process",
+      hero: {
+        label: "BEHIND THE FRAME",
+        title: "Behind every frame.\nThere's a story.",
+        sub: "The people behind the perspective.",
+        caption: "The FRAME NO. 9 team on set.",
+        scroll: "Scroll",
+      },
+      behind: {
+        label: "BEHIND THE SCENES",
+        title: "Real people.\nReal shoot days.",
+        clips: [
+          {
+            tag: "ON SET",
+            title: "Before the first take",
+            text: "Light, alignment, a look through the viewfinder.",
+          },
+          {
+            tag: "CREW",
+            title: "Teamwork",
+            text: "Every shot is collaboration.",
+          },
+          {
+            tag: "DETAIL",
+            title: "The quiet moment",
+            text: "The feeling is made between two takes.",
+          },
+        ],
+      },
+      craft: {
+        label: "THE CRAFT",
+        title: "Craft you can see.",
+        clips: [
+          {
+            tag: "LIGHT & MOTION",
+            title: "Light.",
+            text: "We shape light until it tells a story – not just illuminates.",
+          },
+          {
+            tag: "EDIT & RHYTHM",
+            title: "Rhythm.",
+            text: "The edit decides whether an image stays with you.",
+          },
+        ],
       },
       closing: {
+        label: "CLOSING FILM",
+        caption: "Your project begins behind the camera.",
         title: "Let's create something remarkable.",
         action: "Start a project",
       },
@@ -210,7 +250,7 @@ export const en: Messages = {
   pricing: {
     nav: "Pricing",
     label: "SERVICES & PRICING",
-    title: "Services\n& Pricing.",
+    title: "Services & Pricing.",
     meta: "Services & Pricing",
     intro:
       "Clear starting prices for every kind of project. Each project is different, so we tailor the final offer to your goals.",

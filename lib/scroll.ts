@@ -10,19 +10,43 @@ export const setLenis = (instance: Lenis | null) => {
   lenis = instance;
 };
 
-/** Height to keep clear under the sticky header: the same value the native hash jump would use. */
-const headerOffset = () =>
-  parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+/** Resolve a CSS length that may use var()/clamp() (e.g. --anchor-gap) in the context of `el`. */
+const resolveLength = (el: Element, value: string) => {
+  const probe = document.createElement("div");
+  probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:${value}`;
+  el.appendChild(probe);
+  const px = probe.getBoundingClientRect().height;
+  probe.remove();
+  return px;
+};
 
-/** Absolute scroll position that puts `el` just below the sticky header, given the CURRENT layout. */
-export const targetScrollTop = (el: Element) =>
+/**
+ * Absolute scroll position for an in-page anchor, computed from the CURRENT layout (pin-spacers included).
+ * The anchor lands on the START OF THE SECTION'S CONTENT (its border-box top + its own padding-top), not on
+ * its outer edge, and that point is placed `--anchor-gap` below the real bottom of the fixed header:
+ *   - the section label always sits the same small distance under the header, whatever the section padding is;
+ *   - the section's top padding (and anything above it) slides under the header instead of showing the tail
+ *     of the previous section.
+ * This is the single source of the offset: no scroll-margin on sections, no per-link offsets.
+ * `--anchor-gap` can be overridden per section (the pinned Process panel sets it to 0 because the pin itself
+ * starts right below the header).
+ */
+export const targetScrollTop = (el: Element) => {
   // #top is the pinned hero: its box moves while pinned, and "top" simply means the top of the page.
-  el.id === "top"
-    ? 0
-    : Math.max(
-        0,
-        el.getBoundingClientRect().top + window.scrollY - headerOffset(),
-      );
+  if (el.id === "top") return 0;
+  const header = document.querySelector("header");
+  const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+  const paddingTop = parseFloat(getComputedStyle(el).paddingTop) || 0;
+  const gap = resolveLength(el, "var(--anchor-gap, 0px)");
+  return Math.max(
+    0,
+    el.getBoundingClientRect().top +
+      window.scrollY +
+      paddingTop -
+      headerBottom -
+      gap,
+  );
+};
 
 export function scrollToY(y: number, immediate: boolean) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -159,13 +159,53 @@ export const de = {
           },
         ],
       },
-      process: {
-        label: "VON DER IDEE ZUR UMSETZUNG",
-        title: "From idea to execution.",
-        text: "Gespräch, Konzept, Produktion, fertiger Content – bereit für deine Kanäle.",
-        link: "Unseren Ablauf ansehen",
+      hero: {
+        label: "BEHIND THE FRAME",
+        title: "Hinter jedem Frame.\nSteckt eine Geschichte.",
+        sub: "Die Menschen hinter der Perspektive.",
+        caption: "Das Team von FRAME NO. 9 am Set.",
+        scroll: "Scroll",
+      },
+      behind: {
+        label: "HINTER DEN KULISSEN",
+        title: "Echte Menschen.\nEchte Drehtage.",
+        clips: [
+          {
+            tag: "ON SET",
+            title: "Vor dem ersten Take",
+            text: "Licht, Abstimmung, ein Blick durch den Sucher.",
+          },
+          {
+            tag: "CREW",
+            title: "Teamarbeit",
+            text: "Jede Einstellung ist Zusammenarbeit.",
+          },
+          {
+            tag: "DETAIL",
+            title: "Der ruhige Moment",
+            text: "Zwischen zwei Takes entsteht das Gefühl.",
+          },
+        ],
+      },
+      craft: {
+        label: "DAS HANDWERK",
+        title: "Handwerk, das man sieht.",
+        clips: [
+          {
+            tag: "LICHT & BEWEGUNG",
+            title: "Licht.",
+            text: "Wir formen Licht, bis es erzählt – nicht nur beleuchtet.",
+          },
+          {
+            tag: "SCHNITT & RHYTHMUS",
+            title: "Rhythmus.",
+            text: "Im Schnitt entscheidet sich, ob ein Bild bleibt.",
+          },
+        ],
       },
       closing: {
+        label: "CLOSING FILM",
+        caption: "Hinter der Kamera beginnt dein Projekt.",
         title: "Let's create something remarkable.",
         action: "Projekt anfragen",
       },
@@ -210,7 +250,7 @@ export const de = {
   pricing: {
     nav: "Preise",
     label: "LEISTUNGEN & PREISE",
-    title: "Leistungen\n& Preise.",
+    title: "Leistungen & Preise.",
     meta: "Leistungen & Preise",
     intro:
       "Klare Startpreise für jede Art von Projekt. Jedes Projekt ist anders, daher stimmen wir das finale Angebot auf deine Ziele ab.",

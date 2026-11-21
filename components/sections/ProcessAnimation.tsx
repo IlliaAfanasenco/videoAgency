@@ -190,8 +190,9 @@ function desktop(root: HTMLElement) {
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: panel,
-      start: "top top",
-      end: "+=240%",
+      // Pin below the fixed header (the panel is sized 100svh - header), 200% of the viewport of scroll.
+      start: "top 80px",
+      end: "+=200%",
       pin: true,
       pinSpacing: true,
       scrub: 0.6,

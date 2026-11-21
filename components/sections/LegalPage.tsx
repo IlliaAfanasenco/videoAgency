@@ -16,7 +16,7 @@ export function LegalPage({
     <main
       id="main-content"
       tabIndex={-1}
-      className="container-x pb-24 pt-36 lg:pt-44"
+      className="container-x pb-16 pt-(--page-top)"
     >
       <div className="mx-auto max-w-[900px]">
         <p className="mb-6 inline-block border border-amber-200/50 px-3 py-1.5 text-[10px] tracking-[.18em] text-amber-100/90">

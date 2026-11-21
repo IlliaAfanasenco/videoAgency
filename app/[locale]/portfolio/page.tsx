@@ -43,7 +43,7 @@ export default async function PortfolioPage({
       <main
         id="main-content"
         tabIndex={-1}
-        className="container-x pb-24 pt-36 lg:pb-36 lg:pt-44"
+        className="container-x pb-16 pt-(--page-top) lg:pb-24"
       >
         <div className="mb-12 lg:mb-16">
           <SectionLabel>{t.portfolio.label}</SectionLabel>
