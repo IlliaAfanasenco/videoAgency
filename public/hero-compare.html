@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Video quality comparison (internal)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #050505; color: #e8e8e4; font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+  .stage { position: fixed; inset: 0; overflow: hidden; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+  #vB { clip-path: inset(0 0 0 var(--split, 50%)); }
+  .bar { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; background: rgba(5,5,5,.86); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); z-index: 5; }
+  button, select { background: #111; color: inherit; border: 1px solid rgba(255,255,255,.3); padding: 6px 10px; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #fff; color: #000; }
+  .tag { position: fixed; top: 12px; padding: 4px 10px; background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.2); z-index: 4; letter-spacing: .06em; font-size: 11px; }
+  #tagA { left: 12px; } #tagB { right: 12px; }
+  .handle { position: fixed; top: 0; bottom: 0; width: 2px; background: #c9a96e; left: var(--split, 50%); z-index: 3; pointer-events: none; }
+  input[type=range] { width: 200px; }
+  .stats { width: 100%; font-variant-numeric: tabular-nums; color: rgba(232,232,228,.78); }
+  .stats b { color: #c9a96e; font-weight: 500; }
+  .nav a { color: #c9a96e; margin-right: 12px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="vA" muted loop playsinline preload="auto"></video>
+  <video id="vB" muted loop playsinline preload="auto"></video>
+</div>
+<div class="handle" id="handle"></div>
+<div class="tag" id="tagA"></div>
+<div class="tag" id="tagB"></div>
+<div class="bar">
+  <span class="nav"><a href="?clip=hero">Hero</a><a href="?clip=about">About Car</a></span>
+  <label>Left <select id="selA"></select></label>
+  <label>Right <select id="selB"></select></label>
+  <button id="bSplit" aria-pressed="true">Split</button>
+  <button id="bA" aria-pressed="false">Left only</button>
+  <button id="bB" aria-pressed="false">Right only</button>
+  <label>Wipe <input id="rng" type="range" min="0" max="100" value="50"></label>
+  <label>Scale <select id="scale"><option value="1">1.00 (pixel-exact)</option><option value="1.05">1.05</option><option value="1.08">1.08</option><option value="1.15">1.15</option></select></label>
+  <button id="bPlay">Pause</button>
+  <div class="stats" id="stats">loading…</div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const CLIPS = {
+    hero: [
+      { id: "old", label: "Old", src: "/videos/hero-loop-desktop.mp4?v=2", poster: "/videos/hero-loop-desktop-poster.jpg", mbps: 2.2 },
+      { id: "hq", label: "HQ (CRF 18, 22.8 MB)", src: "/videos/hero-loop-desktop-hq.mp4", poster: "/videos/hero-loop-desktop-hq-poster.jpg", mbps: 8.8 },
+      { id: "lite", label: "HQ-lite (CRF 20 veryslow, 19.8 MB)", src: "/videos/hero-loop-desktop-hq-lite.mp4", poster: "/videos/hero-loop-desktop-hq-poster.jpg", mbps: 7.7 },
+    ],
+    about: [
+      { id: "old", label: "Old", src: "/videos/about-car-desktop.mp4", poster: "/videos/about-car-desktop-poster.jpg", mbps: 2.9 },
+      { id: "hq", label: "HQ (10 Mbit/s cap, 23 MB)", src: "/videos/about-car-desktop-hq.mp4", poster: "/videos/about-car-desktop-hq-poster.jpg", mbps: 10.3 },
+    ],
+  };
+  const clip = new URLSearchParams(location.search).get("clip") === "about" ? "about" : "hero";
+  const V = CLIPS[clip];
+  document.title = (clip === "about" ? "About Car" : "Hero") + " comparison (internal)";
+  const vA = $("vA"), vB = $("vB");
+  for (const s of [$("selA"), $("selB")]) V.forEach((v, i) => s.add(new Option(v.label, i)));
+  $("selA").value = 0; $("selB").value = 1;
+
+  const t0 = performance.now();
+  const info = { A: {}, B: {} };
+  const sizeCache = {};
+  const size = (v) => sizeCache[v.src] ??= fetch(v.src, { method: "HEAD" }).then((r) => +r.headers.get("content-length")).catch(() => 0);
+
+  function load(side, video, v) {
+    const k = side; info[k] = { v, start: null, size: null };
+    video.poster = v.poster;
+    video.src = v.src;
+    video.load();
+    video.addEventListener("playing", () => { if (info[k].start === null) info[k].start = performance.now() - t0; }, { once: true });
+    size(v).then((n) => (info[k].size = n));
+    $("tag" + side).textContent = (side === "A" ? "LEFT · " : "RIGHT · ") + v.label;
+  }
+  async function reload() {
+    load("A", vA, V[$("selA").value]); load("B", vB, V[$("selB").value]);
+    await Promise.all([vA, vB].map((v) => new Promise((r) => v.addEventListener("canplaythrough", r, { once: true }))));
+    vA.currentTime = vB.currentTime = 0;
+    await Promise.all([vA.play(), vB.play()]).catch(() => {});
+    playing = true; $("bPlay").textContent = "Pause";
+  }
+  let playing = true;
+  $("selA").onchange = $("selB").onchange = reload;
+
+  function mode(m) {
+    $("bSplit").setAttribute("aria-pressed", m === "split");
+    $("bA").setAttribute("aria-pressed", m === "A");
+    $("bB").setAttribute("aria-pressed", m === "B");
+    document.documentElement.style.setProperty("--split", (m === "A" ? 100 : m === "B" ? 0 : +$("rng").value) + "%");
+    $("handle").style.display = m === "split" ? "block" : "none";
+    $("tagA").style.display = m === "B" ? "none" : "block";
+    $("tagB").style.display = m === "A" ? "none" : "block";
+    $("rng").disabled = m !== "split";
+  }
+  $("bSplit").onclick = () => mode("split"); $("bA").onclick = () => mode("A"); $("bB").onclick = () => mode("B");
+  $("rng").oninput = (e) => document.documentElement.style.setProperty("--split", e.target.value + "%");
+  $("scale").onchange = (e) => { const s = e.target.value === "1" ? "" : `scale(${e.target.value})`; vA.style.transform = vB.style.transform = s; };
+  $("bPlay").onclick = () => { playing = !playing; for (const v of [vA, vB]) playing ? v.play() : v.pause(); $("bPlay").textContent = playing ? "Pause" : "Play"; };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "1") mode("A"); else if (e.key === "2") mode("B"); else if (e.key === "3") mode("split");
+    else if (e.key === " ") { e.preventDefault(); $("bPlay").click(); }
+  });
+  mode("split");
+  setInterval(() => { if (Math.abs(vA.currentTime - vB.currentTime) > 0.04) vA.currentTime = vB.currentTime; }, 250);
+
+  const fmt = (n) => (n / 1048576).toFixed(1) + " MB";
+  const q = (v) => v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : { droppedVideoFrames: "n/a", totalVideoFrames: "n/a" };
+  setInterval(() => {
+    const line = (side, v) => { const i = info[side], qq = q(v); return `${side === "A" ? "Left " : "Right"}: <b>${i.v ? i.v.label : ""}</b> · ${i.size ? fmt(i.size) : "…"} · first frame ${i.start === null ? "…" : Math.round(i.start) + " ms"} · dropped ${qq.droppedVideoFrames}/${qq.totalVideoFrames}`; };
+    $("stats").innerHTML =
+      `DPR <b>${devicePixelRatio}</b> · viewport <b>${innerWidth}×${innerHeight}</b> = ${Math.round(innerWidth * devicePixelRatio)}×${Math.round(innerHeight * devicePixelRatio)} device px · source <b>${vB.videoWidth}×${vB.videoHeight}</b> · magnification ≈ <b>${(Math.max(innerWidth * devicePixelRatio / (vB.videoWidth || 1920), innerHeight * devicePixelRatio / (vB.videoHeight || 1080)) * +$("scale").value).toFixed(2)}×</b><br>` +
+      line("A", vA) + "<br>" + line("B", vB) + `<br>Keys: 1 left · 2 right · 3 split · space pause`;
+  }, 500);
+  reload();
+})();
+</script>
+</body>
+</html>

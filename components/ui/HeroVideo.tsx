@@ -5,6 +5,11 @@ const DESKTOP = {
   src: "/videos/hero-loop-desktop.mp4?v=2",
   poster: "/videos/hero-loop-desktop-poster.jpg",
 };
+// A/B test of the new encode: open the site with ?hero=hq (desktop widths only). Without the flag nothing changes.
+const DESKTOP_HQ = {
+  src: "/videos/hero-loop-desktop-hq.mp4",
+  poster: "/videos/hero-loop-desktop-hq-poster.jpg",
+};
 const MOBILE = {
   src: "/videos/hero-loop-mobile.mp4?v=2",
   poster: "/videos/hero-loop-mobile-poster.jpg",
@@ -25,6 +30,21 @@ export function HeroVideo() {
     // React does not always reflect `muted` as an attribute; iOS needs it to autoplay.
     v.muted = true;
     v.defaultMuted = true;
+
+    if (
+      new URLSearchParams(window.location.search).get("hero") === "hq" &&
+      !window.matchMedia("(max-width: 767px)").matches
+    ) {
+      const source = v.querySelector<HTMLSourceElement>(
+        `source[type="video/mp4"]:not([media])`,
+      );
+      const poster = v.parentElement?.querySelector("picture img");
+      if (source && poster) {
+        source.src = DESKTOP_HQ.src;
+        poster.setAttribute("src", DESKTOP_HQ.poster);
+        v.load();
+      }
+    }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const start = () => {

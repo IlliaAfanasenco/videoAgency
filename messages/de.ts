@@ -207,6 +207,26 @@ export const de = {
       },
     ],
   },
+  pricing: {
+    nav: "Preise",
+    label: "LEISTUNGEN & PREISE",
+    title: "Leistungen\n& Preise.",
+    meta: "Leistungen & Preise",
+    intro:
+      "Klare Startpreise für jede Art von Projekt. Jedes Projekt ist anders, daher stimmen wir das finale Angebot auf deine Ziele ab.",
+    note: "Alle Preise sind Startpreise in Euro und können je nach Projektumfang variieren.",
+    categories: "Kategorien",
+    from: "ab",
+    month: "/ Monat",
+    onRequest: "Auf Anfrage",
+    request: "Projekt anfragen",
+    requestPrefix: "Anfrage zur Leistung",
+    link: "Leistungen & Preise",
+    closingTitle: "Unsicher, welche Option passt?",
+    closingText:
+      "Erzähl uns von deiner Idee und wir empfehlen den passenden Weg.",
+    closingCta: "Projekt starten",
+  },
   contact: {
     title: "Have a vision?\nLet's bring it to life.",
     text: "Strategie, Social Media, Foto, Film oder Drohne – jedes Projekt beginnt mit einem Gespräch.",

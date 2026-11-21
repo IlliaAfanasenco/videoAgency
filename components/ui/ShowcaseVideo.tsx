@@ -5,6 +5,11 @@ const DESKTOP = {
   src: "/videos/about-car-desktop.mp4",
   poster: "/videos/about-car-desktop-poster.jpg",
 };
+// A/B test of the new encode: open the site with ?about=hq (desktop widths only). Without the flag nothing changes.
+const DESKTOP_HQ = {
+  src: "/videos/about-car-desktop-hq.mp4",
+  poster: "/videos/about-car-desktop-hq-poster.jpg",
+};
 const MOBILE = {
   src: "/videos/about-car-mobile.mp4",
   poster: "/videos/about-car-mobile-poster.jpg",
@@ -20,6 +25,20 @@ export function ShowcaseVideo() {
     if (!v) return;
     v.muted = true;
     v.defaultMuted = true;
+    if (
+      new URLSearchParams(window.location.search).get("about") === "hq" &&
+      !window.matchMedia("(max-width: 767px)").matches
+    ) {
+      const source = v.querySelector<HTMLSourceElement>(
+        `source[type="video/mp4"]:not([media])`,
+      );
+      const poster = v.parentElement?.querySelector("picture img");
+      if (source && poster) {
+        source.src = DESKTOP_HQ.src;
+        poster.setAttribute("src", DESKTOP_HQ.poster);
+        v.load();
+      }
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let near = false;
     const sync = () => {

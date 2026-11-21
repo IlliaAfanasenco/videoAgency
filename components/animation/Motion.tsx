@@ -2,12 +2,16 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { setLenis } from "@/lib/scroll";
+import { initAnchorNav } from "@/lib/anchor-nav";
 export function Motion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ anchors: true, duration: 1.15 });
+      // Anchors are handled by lib/anchor-nav (one scroll owner), not by Lenis.
+      const lenis = new Lenis({ duration: 1.15 });
+      setLenis(lenis);
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -71,6 +75,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
         );
       }, root);
       return () => {
+        setLenis(null);
         ctx.revert();
         gsap.ticker.remove(tick);
         lenis.destroy();
@@ -241,6 +246,12 @@ export function Motion({ children }: { children: React.ReactNode }) {
           };
         }
 
+        // Test flag for visual comparison only: ?heroscale=1.05|1.08|1.15 (default 1.15, unchanged).
+        const requested = Number(
+          new URLSearchParams(window.location.search).get("heroscale"),
+        );
+        const heroEndScale =
+          requested >= 1 && requested <= 1.3 ? requested : 1.15;
         const state = { p: 0 };
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -266,7 +277,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
         tl.fromTo(
           "[data-hero-media]",
           { scale: 1 },
-          { scale: 1.15, duration: 1 },
+          { scale: heroEndScale, duration: 1 },
           0,
         )
           .to(state, { p: 1, duration: 1, onUpdate: () => place(state.p) }, 0)
@@ -337,6 +348,8 @@ export function Motion({ children }: { children: React.ReactNode }) {
     // (whole route drawn, drone at the start), so it stays visible without any animation.
     return () => mm.revert();
   }, []);
+  // Declared after the effect above so Lenis and every ScrollTrigger pin already exist when it runs.
+  useEffect(() => initAnchorNav(), []);
   return (
     <div ref={root}>
       {children}

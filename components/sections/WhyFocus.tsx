@@ -203,7 +203,7 @@ export function WhyFocus({
             <span className="text-gold">{closing.split("\n")[1]}</span>
           </p>
           <a
-            href="#contact-form"
+            href="#contact"
             className="group inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[.18em] text-white/80 transition-colors hover:text-gold"
           >
             <span className="h-px w-8 bg-gold/60 transition-all duration-500 group-hover:w-14" />

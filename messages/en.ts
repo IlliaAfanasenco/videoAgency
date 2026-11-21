@@ -207,6 +207,26 @@ export const en: Messages = {
       },
     ],
   },
+  pricing: {
+    nav: "Pricing",
+    label: "SERVICES & PRICING",
+    title: "Services\n& Pricing.",
+    meta: "Services & Pricing",
+    intro:
+      "Clear starting prices for every kind of project. Each project is different, so we tailor the final offer to your goals.",
+    note: "All prices are starting prices in euros and may vary depending on the scope of the project.",
+    categories: "Categories",
+    from: "From",
+    month: "/ month",
+    onRequest: "On request",
+    request: "Request a Project",
+    requestPrefix: "Service request",
+    link: "Services & Pricing",
+    closingTitle: "Not sure which option fits?",
+    closingText:
+      "Tell us about your idea and we will recommend the right approach.",
+    closingCta: "Start a project",
+  },
   contact: {
     title: "Have a vision?\nLet's bring it to life.",
     text: "Strategy, social media, photo, film or drone – every project begins with a conversation.",

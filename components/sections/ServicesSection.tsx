@@ -2,6 +2,7 @@ import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
 import { services, serviceHref } from "@/data/services";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
+import { Button } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 
 // Editorial composition on desktop: three rows of alternating wide/narrow cards (7/5, 5/7, 7/5);
@@ -40,6 +41,9 @@ export function ServicesSection({
             className={`h-[440px] sm:h-[520px] ${layout[i]}`}
           />
         ))}
+      </div>
+      <div className="mt-12 lg:mt-20">
+        <Button href={`/${locale}/pricing`}>{t.pricing.link}</Button>
       </div>
     </section>
   );

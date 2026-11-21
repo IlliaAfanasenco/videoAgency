@@ -9,6 +9,7 @@ export function LoopVideo({
   className = "",
   style,
   active = true,
+  hq,
 }: {
   src: string;
   poster: string;
@@ -16,8 +17,11 @@ export function LoopVideo({
   style?: React.CSSProperties;
   /** When false the clip stays paused (e.g. a hidden layer of a stage). */
   active?: boolean;
+  /** Test-only HQ encode, used when the page is opened with `?<flag>=hq` on desktop widths. */
+  hq?: { flag: string; src: string; poster: string };
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const activeRef = useRef(active);
   const syncRef = useRef<() => void>(() => {});
   useEffect(() => {
@@ -29,6 +33,15 @@ export function LoopVideo({
     if (!v) return;
     v.muted = true;
     v.defaultMuted = true;
+    if (
+      hq &&
+      new URLSearchParams(window.location.search).get(hq.flag) === "hq" &&
+      !window.matchMedia("(max-width: 767px)").matches
+    ) {
+      v.src = hq.src;
+      posterRef.current?.setAttribute("src", hq.poster);
+      v.load();
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let near = false;
     const sync = () => {
@@ -52,11 +65,13 @@ export function LoopVideo({
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        ref={posterRef}
         src={poster}
         alt=""
         aria-hidden="true"

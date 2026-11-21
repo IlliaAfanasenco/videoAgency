@@ -60,6 +60,12 @@ button {
   outline: 2px solid #e1e9ee;
   outline-offset: 5px;
 }
+/* Containers that are only focused programmatically (tabindex="-1": #contact-form after a CTA, <main> after
+   "skip to content") must not draw a ring around the whole block. Inputs, buttons and links keep theirs.
+   Unlayered on purpose: it has to beat the global :focus-visible above, which also beats Tailwind's outline-none. */
+:is(div, section, main)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
 import {
@@ -9,6 +9,7 @@ import {
   type ContactErrors,
   type ContactValues,
 } from "@/lib/contact-schema";
+import { findPricingItem } from "@/data/services-pricing";
 
 type Status = "idle" | "sending" | "success" | "error";
 const empty: ContactValues = {
@@ -63,6 +64,22 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
   const [failure, setFailure] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  // "Request a Project" on /pricing links here with ?service=<id>: preselect the type and name the service.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("service");
+    const found = id ? findPricingItem(id) : undefined;
+    if (!found) return;
+    // Deferred one frame: the URL is an external system, so state is set from a callback, not the effect body.
+    const raf = requestAnimationFrame(() =>
+      setValues((s) => ({
+        ...s,
+        projectType: s.projectType || found.category.projectType,
+        message:
+          s.message || `${t.pricing.requestPrefix}: ${found.item.name}\n`,
+      })),
+    );
+    return () => cancelAnimationFrame(raf);
+  }, [t.pricing.requestPrefix]);
   const set = <K extends keyof ContactValues>(k: K, v: ContactValues[K]) => {
     setValues((s) => ({ ...s, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));

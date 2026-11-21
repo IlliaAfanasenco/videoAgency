@@ -18,6 +18,16 @@ export function Header({
 }) {
   // Anchors resolve on the home page; from sub-pages they link back to it.
   const base = path ? `/${locale}` : "";
+  // Existing nav plus the Services & Pricing page right after "Services".
+  const navItems = t.nav.flatMap((label, i) => {
+    const item = {
+      label,
+      href: i === 3 ? `/${locale}/about` : `${base}#${anchors[i]}`,
+    };
+    return i === 2
+      ? [item, { label: t.pricing.nav, href: `/${locale}/pricing` }]
+      : [item];
+  });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
@@ -116,10 +126,10 @@ export function Header({
           <Logo />
         </a>
         <nav aria-label={t.menu} className="hidden items-center gap-7 xl:flex">
-          {t.nav.map((label, i) => (
+          {navItems.map(({ label, href }) => (
             <a
               key={label}
-              href={i === 3 ? `/${locale}/about` : `${base}#${anchors[i]}`}
+              href={href}
               className="text-[11px] text-white/60 transition hover:text-white"
             >
               {label}
@@ -166,11 +176,11 @@ export function Header({
           </button>
         </div>
         <nav aria-label={t.menu} className="mt-[12svh] flex flex-col gap-6">
-          {t.nav.map((label, i) => (
+          {navItems.map(({ label, href }, i) => (
             <a
               data-menu-link
               key={label}
-              href={i === 3 ? `/${locale}/about` : `${base}#${anchors[i]}`}
+              href={href}
               onClick={() => setOpen(false)}
               className="flex items-baseline gap-5 text-[clamp(2rem,7vw,4rem)] font-light tracking-tight"
             >

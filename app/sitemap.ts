@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/portfolio",
+    "/pricing",
     ...services.map((s) => `/services/${s.slug}`),
     ...getCases().map((c) => `/work/${c.slug}`),
   ].flatMap((path) =>
