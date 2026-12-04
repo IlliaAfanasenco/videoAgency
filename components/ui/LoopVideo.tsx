@@ -11,6 +11,8 @@ export function LoopVideo({
   src,
   mobileSrc,
   poster,
+  posterSet,
+  posterSizes,
   className = "",
   style,
   active = true,
@@ -19,6 +21,9 @@ export function LoopVideo({
   /** Optional lighter file for viewports below 768px. */
   mobileSrc?: string;
   poster: string;
+  /** Optional srcSet / sizes for the poster still (see lib/cover). */
+  posterSet?: { srcSet?: string };
+  posterSizes?: string;
   className?: string;
   style?: React.CSSProperties;
   /** When false the clip stays paused (e.g. a hidden layer of a stage). */
@@ -49,6 +54,8 @@ export function LoopVideo({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={poster}
+        {...posterSet}
+        sizes={posterSet?.srcSet ? posterSizes : undefined}
         alt=""
         aria-hidden="true"
         loading="lazy"

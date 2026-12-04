@@ -1,7 +1,7 @@
 export const de = {
   nav: ["Home", "Projekte", "Leistungen", "Über uns", "Kontakt"],
   request: "Projekt anfragen",
-  floatingCta: "Projekt besprechen",
+  floatingCta: "Kontakt aufnehmen",
   skip: "Zum Inhalt",
   menu: "Menü",
   close: "Schließen",
@@ -13,18 +13,19 @@ export const de = {
       "FRAME NO. 9 ist eine Creative Agency: Creative Strategy, Social Media, Foto- und Videoproduktion, Hotels & Business, Hochzeiten & Events, Drohnenaufnahmen.",
   },
   hero: {
+    start: "Projekt starten",
     label: "FRAME NO. 9 · CREATIVE AGENCY",
-    lines: ["We create", "what moves", "your brand."],
+    lines: ["Strategie.", "Kreativität.", "Visuelle Erlebnisse."],
     description:
-      "Creative Strategy, Social Media, Foto- und Videoproduktion – alles aus einer Hand.",
-    tags: ["Strategie", "Content", "Produktion"],
+      "Creative Agency für Social Media, Fotografie, Filmproduktion und professionelle Luftaufnahmen am Bodensee und darüber hinaus.",
+    tags: [],
     philosophy: ["One frame captures a moment.", "Nine frames tell a story."],
-    explore: "Projekte entdecken",
+    explore: "Portfolio entdecken",
   },
   work: {
     label: "UNSERE ARBEIT",
     title: "Our work speaks\nin stories.",
-    action: "Alle Projekte entdecken",
+    action: "Portfolio ansehen",
     cases: {
       intro: "Ausgewählte Projekte. Bild für Bild.",
       note: "Beispielprojekte · Platzhalter für kommende Fallstudien",
@@ -65,6 +66,10 @@ export const de = {
     },
     empty: "Ausgewählte Projekte folgen in Kürze.",
     gallery: {
+      services: "Leistungen",
+      photo: "Foto",
+      next: "Weiter",
+      prev: "Zurück",
       all: "Alle",
       filters: "Projekte filtern",
       play: "Video ansehen",
@@ -75,143 +80,37 @@ export const de = {
     },
   },
   portfolio: {
+    filters: {"all": "Alle Projekte", "commercial": "Commercial", "hotels": "Hotels & Hospitality", "tourism": "Tourism", "events": "Events", "weddings": "Weddings", "photography": "Photography", "social": "Social Media", "aerial": "Aerial Production"},
+    intro2: "Unterschiedliche Projekte. Individuelle Geschichten. Ein gemeinsamer Anspruch an Qualität.",
     label: "PORTFOLIO",
-    title: "Portfolio",
-    intro: "Ausgewählte Arbeiten aus allen sechs Bereichen.",
+    title: "Unsere Arbeit spricht für sich.",
+    intro: "Entdecke ausgewählte Projekte aus den Bereichen Film, Fotografie, Social Media, Tourismus, Events und Commercial Production.",
   },
   why: {
     label: "WARUM FRAME NO. 9",
     title: "Different perspectives.\nOne creative vision.",
     closing: "Your vision.\nOur perspective.",
     lead: "Kreatives Denken, filmische Handschrift, moderne Technik – Bildwelten, die zu deiner Marke passen.",
-    items: [
-      {
-        title: "Cinematic Storytelling",
-        text: "Wir erzählen in Bildern, Licht und Bewegung – nicht nur Aufnahmen, sondern Geschichten.",
-      },
-      {
-        title: "Professional Drone Technology",
-        text: "Moderne Drohnentechnik für Perspektiven, die vom Boden aus nicht möglich sind.",
-      },
-      {
-        title: "Creative Thinking",
-        text: "Neue Ideen statt Standardlösungen, für jedes Projekt neu gedacht.",
-      },
-      {
-        title: "Strategic Visual Communication",
-        text: "Jedes Bild verfolgt ein Ziel: Marke, Botschaft und Zielgruppe.",
-      },
-      {
-        title: "Attention to Detail",
-        text: "Von der Komposition bis zum letzten Schnitt.",
-      },
-      {
-        title: "Individual Creative Concepts",
-        text: "Maßgeschneidert für dich, nie von der Stange.",
-      },
-      {
-        title: "Authentic Visual Experiences",
-        text: "Echte Momente und ehrliche Bilder, die Menschen erreichen.",
-      },
-    ],
+    items: [{"title": "Kreativität mit Strategie.", "text": "Jede Idee verfolgt ein klares Ziel."}, {"title": "Qualität mit Charakter.", "text": "Individuelle Produktionen statt Standardlösungen."}, {"title": "Alles aus einer Hand.", "text": "Von der ersten Idee bis zum fertigen Ergebnis."}],
   },
   about: {
+    text: ["FRAME NO. 9 ist eine unabhängige Creative Agency am Bodensee. Wir verbinden Kreativität, Strategie und visuelle Kommunikation, um individuelle Ideen in außergewöhnliche Erlebnisse zu verwandeln.", "Von Fotografie und Filmproduktion über Social Media und professionelle Luftaufnahmen bis hin zu Hochzeiten, Events und Werbekampagnen schaffen wir Inhalte mit Charakter, Emotion und Wirkung."],
     label: "ABOUT / FRAME NO. 9",
-    title: "We create perspectives.",
+    title: "Wir machen Geschichten sichtbar.",
     slogan: "Kreativität trifft Strategie. Content, der bewegt.",
-    phrase: "Not just content. An experience.",
+    phrase: "Unser Anspruch: Qualität, Authentizität und Kreativität in jedem Projekt.",
     closingTitle: "Your story. Our vision.",
     closingText: "Cineastisches Storytelling für Marken, die auffallen wollen.",
-    action: "Projekte entdecken",
+    action: "Portfolio ansehen",
     page: {
       meta: "Über uns",
-      philosophy: {
-        label: "PHILOSOPHIE",
-        title: "Kreativität trifft Strategie.",
-        text: [
-          "Gute Bilder entstehen nicht zufällig: Was soll gesagt werden, wem und mit welchem Gefühl?",
-          "Die Idee gibt dem Bild Richtung, die Strategie gibt der Idee Wirkung.",
-        ],
-      },
-      perspective: {
-        label: "UNSERE PERSPEKTIVE",
-        title: "Wie wir auf Projekte schauen.",
-        items: [
-          {
-            title: "Individualität verstehen",
-            text: "Jede Marke hat einen eigenen Charakter. Wir hören zu, bevor wir drehen.",
-          },
-          {
-            title: "Kreative Ideen entwickeln",
-            text: "Aus deinen Zielen entstehen Konzepte, die zu dir passen – keine Standardlösungen.",
-          },
-          {
-            title: "Cinematische Ästhetik",
-            text: "Licht, Komposition und Bewegung geben jedem Projekt einen filmischen Look.",
-          },
-          {
-            title: "Visuelles Storytelling",
-            text: "Wir erzählen Geschichten, die Emotionen wecken und im Gedächtnis bleiben.",
-          },
-          {
-            title: "Liebe zum Detail",
-            text: "Von der ersten Einstellung bis zum letzten Schnitt.",
-          },
-        ],
-      },
-      hero: {
-        label: "BEHIND THE FRAME",
-        title: "Hinter jedem Frame.\nSteckt eine Geschichte.",
-        sub: "Die Menschen hinter der Perspektive.",
-        caption: "Das Team von FRAME NO. 9 am Set.",
-        scroll: "Scroll",
-      },
-      behind: {
-        label: "HINTER DEN KULISSEN",
-        title: "Echte Menschen.\nEchte Drehtage.",
-        clips: [
-          {
-            tag: "ON SET",
-            title: "Vor dem ersten Take",
-            text: "Licht, Abstimmung, ein Blick durch den Sucher.",
-          },
-          {
-            tag: "CREW",
-            title: "Teamarbeit",
-            text: "Jede Einstellung ist Zusammenarbeit.",
-          },
-          {
-            tag: "DETAIL",
-            title: "Der ruhige Moment",
-            text: "Zwischen zwei Takes entsteht das Gefühl.",
-          },
-        ],
-      },
-      craft: {
-        label: "DAS HANDWERK",
-        title: "Handwerk, das man sieht.",
-        clips: [
-          {
-            tag: "LICHT & BEWEGUNG",
-            title: "Licht.",
-            text: "Wir formen Licht, bis es erzählt – nicht nur beleuchtet.",
-          },
-          {
-            tag: "SCHNITT & RHYTHMUS",
-            title: "Rhythmus.",
-            text: "Im Schnitt entscheidet sich, ob ein Bild bleibt.",
-          },
-        ],
-      },
-      closing: {
-        label: "CLOSING FILM",
-        caption: "Hinter der Kamera beginnt dein Projekt.",
-        title: "Let's create something remarkable.",
-        action: "Projekt anfragen",
+      cta: {
+        action: "Unverbindlich anfragen",
       },
     },
   },
   services: {
+    portfolio: "Portfolio ansehen",
     label: "WAS WIR TUN",
     title: "Creative solutions.\nUnique perspectives.",
     more: "Mehr erfahren",
@@ -228,48 +127,32 @@ export const de = {
   process: {
     label: "ABLAUF",
     title: "From the first idea\nto the final frame.",
-    steps: [
-      {
-        title: "Discover",
-        text: "Wir verstehen Projekt, Ziele und Marke.",
-      },
-      {
-        title: "Create",
-        text: "Konzept, visuelle Richtung, Planung.",
-      },
-      {
-        title: "Produce",
-        text: "Aufnahmen und Umsetzung des Konzepts.",
-      },
-      {
-        title: "Deliver",
-        text: "Schnitt, Color Grading, Sound, Übergabe.",
-      },
-    ],
+    steps: [{"title": "Kennenlernen", "text": "Wir verstehen deine Ideen, Ziele und Wünsche."}, {"title": "Konzept", "text": "Wir entwickeln eine individuelle kreative Strategie."}, {"title": "Produktion", "text": "Wir setzen deine Vision professionell um."}, {"title": "Finalisierung", "text": "Wir liefern ein Ergebnis, das überzeugt."}],
   },
   pricing: {
+    intro2: "Entdecke unsere Leistungen oder fordere ein unverbindliches Angebot an.",
     nav: "Preise",
-    label: "LEISTUNGEN & PREISE",
-    title: "Leistungen & Preise.",
-    meta: "Leistungen & Preise",
+    label: "PREISE & PAKETE",
+    title: "Individuelle Projekte. Transparente Preise.",
+    meta: "Preise & Pakete",
     intro:
-      "Klare Startpreise für jede Art von Projekt. Jedes Projekt ist anders, daher stimmen wir das finale Angebot auf deine Ziele ab.",
+      "Jedes Projekt ist einzigartig. Deshalb bieten wir flexible Pakete und individuelle Lösungen, abgestimmt auf deine Ziele, Wünsche und dein Budget.",
     note: "Alle Preise sind Startpreise in Euro und können je nach Projektumfang variieren.",
     categories: "Kategorien",
-    from: "ab",
+    from: "Ab",
     month: "/ Monat",
     onRequest: "Auf Anfrage",
-    request: "Projekt anfragen",
+    request: "Angebot anfordern",
     requestPrefix: "Anfrage zur Leistung",
-    link: "Leistungen & Preise",
+    link: "Preise & Pakete",
     closingTitle: "Unsicher, welche Option passt?",
     closingText:
       "Erzähl uns von deiner Idee und wir empfehlen den passenden Weg.",
-    closingCta: "Projekt starten",
+    closingCta: "Unverbindliches Angebot anfordern",
   },
   contact: {
-    title: "Have a vision?\nLet's bring it to life.",
-    text: "Strategie, Social Media, Foto, Film oder Drohne – jedes Projekt beginnt mit einem Gespräch.",
+    title: "Deine Vision. Unser nächstes Projekt.",
+    text: "Du hast eine Idee? Lass uns gemeinsam etwas Besonderes daraus machen.",
     slogan: "Let's create something remarkable.",
     direct: "Direkt erreichbar",
     email: "E-Mail",
@@ -286,19 +169,11 @@ export const de = {
       privacyBefore: "Ich habe die ",
       privacyLink: "Datenschutzerklärung",
       privacyAfter: " zur Kenntnis genommen.",
-      submit: "Anfrage senden",
+      submit: "Unverbindlich anfragen",
       sending: "Wird gesendet …",
       successTitle: "Danke für deine Nachricht.",
       successText: "Wir melden uns so schnell wie möglich bei dir.",
-      types: [
-        "Social Media & Strategy",
-        "Hotels & Hospitality",
-        "Business & Commercial",
-        "Weddings & Events",
-        "Drone & Aerial",
-        "Photo & Video Production",
-        "Sonstiges",
-      ],
+      types: ["Social Media & Strategie", "Content Creation", "Drone & Aerial Production", "Fotografie & Filmproduktion", "Hotels & Hospitality", "Weddings & Events", "Business & Commercial", "Tourism & Destination Marketing", "Sonstiges"],
       errors: {
         required: "Bitte fülle dieses Feld aus.",
         email: "Bitte gib eine gültige E-Mail-Adresse ein.",
@@ -317,12 +192,14 @@ export const de = {
     },
   },
   footer: {
-    brand: "Creative Agency",
+    contact: "Kontakt",
+    services: "Strategie. Content. Aerial Production. Fotografie. Film.",
+    brand: "Creative Agency · Bodensee",
     slogan: "Ideas. Stories. Experiences.",
     nav: ["Home", "Über uns", "Leistungen", "Portfolio", "Kontakt"],
     navLabel: "Footer-Navigation",
     legal: "Impressum",
-    privacy: "Datenschutzerklärung",
+    privacy: "Datenschutz",
     social: "Social",
     copyright: "Alle Rechte vorbehalten.",
     top: "Nach oben",

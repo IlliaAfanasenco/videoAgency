@@ -7,7 +7,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/animation/Motion";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
-import { getCases } from "@/data/cases";
 import { PortfolioBrowser } from "@/components/ui/PortfolioBrowser";
 
 export async function generateMetadata({
@@ -50,17 +49,14 @@ export default async function PortfolioPage({
           <Heading className="text-[clamp(2.4rem,5vw,5rem)]">
             {t.portfolio.title}
           </Heading>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-white/60">
+          <p className="mt-6 max-w-xl text-sm leading-7 text-white/60">
             {t.portfolio.intro}
           </p>
+          <p className="mt-2 max-w-xl text-sm leading-7 text-white/60">
+            {t.portfolio.intro2}
+          </p>
         </div>
-        <PortfolioBrowser
-          cases={getCases()}
-          projects={projects}
-          locale={locale}
-          labels={t.work.gallery}
-          sampleLabel={t.work.cases.sample}
-        />
+        <PortfolioBrowser projects={projects} locale={locale} t={t} />
       </main>
       <Footer t={t} locale={locale} />
     </Motion>

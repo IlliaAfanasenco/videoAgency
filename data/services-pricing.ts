@@ -27,8 +27,8 @@ export type Price =
 export type PricingItem = {
   /** Stable id: used in the `?service=` link to the contact form. Never reuse or rename lightly. */
   id: string;
-  /** Brand-style English name, same in all languages (like the other service titles). */
-  name: string;
+  /** Brand-style English name (same in all languages) or a localized name. */
+  name: string | Localized<string>;
   description: Localized<string>;
   price: Price;
 };
@@ -37,15 +37,20 @@ export type PricingCategory = {
   id: string;
   /** Anchor id on the page (#id). */
   anchor: string;
-  /** Printed index, "01" … "07". */
+  /** Printed index, "01" … "08". */
   number: string;
-  title: string;
+  title: Localized<string>;
   /** Closest option of the existing contact-form "project type" select. */
   projectType: ProjectTypeId;
   /** Optional prominent note shown under the category title. */
   note?: Localized<string>;
   items: PricingItem[];
 };
+
+export const itemName = (item: PricingItem, locale: Locale) =>
+  typeof item.name === "string" ? item.name : item.name[locale];
+
+const same = (s: string): Localized<string> => ({ de: s, en: s, uk: s, el: s });
 
 const from = (amount: number, per?: "month"): Price => ({
   kind: "from",
@@ -55,11 +60,59 @@ const from = (amount: number, per?: "month"): Price => ({
 
 export const pricingCategories: PricingCategory[] = [
   {
+    id: "social-management",
+    anchor: "social-media-management",
+    number: "01",
+    title: { ...same("Social Media & Strategy"), de: "Social Media & Strategie" },
+    projectType: "social-media-strategy",
+    note: {
+      en: "Social Media Management does not automatically include photo and video production.",
+      de: "Social Media Management beinhaltet nicht automatisch Foto- und Videoproduktion.",
+      uk: "Ведення соцмереж автоматично не включає фото- та відеозйомку.",
+      el: "Η διαχείριση social media δεν περιλαμβάνει αυτόματα φωτογράφιση και παραγωγή βίντεο.",
+    },
+    items: [
+      {
+        id: "smm-basic",
+        name: "Basic",
+        price: from(490, "month"),
+        description: {
+          en: "A solid foundation for a regular presence on your social channels.",
+          de: "Eine solide Grundlage für einen regelmäßigen Auftritt auf deinen Social-Kanälen.",
+          uk: "Надійна основа для регулярної присутності у ваших соцмережах.",
+          el: "Μια σταθερή βάση για τακτική παρουσία στα κανάλια social media σας.",
+        },
+      },
+      {
+        id: "smm-growth",
+        name: "Growth",
+        price: from(990, "month"),
+        description: {
+          en: "For brands that want to develop their channels more actively.",
+          de: "Für Marken, die ihre Kanäle aktiver weiterentwickeln möchten.",
+          uk: "Для брендів, які хочуть активніше розвивати свої канали.",
+          el: "Για brands που θέλουν να αναπτύξουν πιο ενεργά τα κανάλια τους.",
+        },
+      },
+      {
+        id: "smm-premium",
+        name: "Premium",
+        price: from(1790, "month"),
+        description: {
+          en: "Comprehensive, hands-on support for your social media presence.",
+          de: "Umfassende, persönliche Betreuung deines Social-Media-Auftritts.",
+          uk: "Комплексний і персональний супровід вашої присутності в соцмережах.",
+          el: "Ολοκληρωμένη, προσωπική υποστήριξη της παρουσίας σας στα social media.",
+        },
+      },
+    ],
+  },
+  {
     id: "social-content",
     anchor: "social-media-content",
-    number: "01",
-    title: "Social Media & Content Production",
-    projectType: "social-media-strategy",
+    number: "02",
+    title: same("Content Creation"),
+    projectType: "content-creation",
     items: [
       {
         id: "social-media-content-session",
@@ -108,58 +161,131 @@ export const pricingCategories: PricingCategory[] = [
     ],
   },
   {
-    id: "social-management",
-    anchor: "social-media-management",
-    number: "02",
-    title: "Social Media Management",
-    projectType: "social-media-strategy",
-    note: {
-      en: "Social Media Management does not automatically include photo and video production.",
-      de: "Social Media Management beinhaltet nicht automatisch Foto- und Videoproduktion.",
-      uk: "Ведення соцмереж автоматично не включає фото- та відеозйомку.",
-      el: "Η διαχείριση social media δεν περιλαμβάνει αυτόματα φωτογράφιση και παραγωγή βίντεο.",
-    },
+    id: "fpv-drone",
+    anchor: "fpv-drone-cinematography",
+    number: "03",
+    title: same("Drone & Aerial Production"),
+    projectType: "drone-aerial",
     items: [
       {
-        id: "smm-basic",
-        name: "Basic",
-        price: from(490, "month"),
+        id: "drone-footage",
+        name: "Drone Footage",
+        price: from(350),
         description: {
-          en: "A solid foundation for a regular presence on your social channels.",
-          de: "Eine solide Grundlage für einen regelmäßigen Auftritt auf deinen Social-Kanälen.",
-          uk: "Надійна основа для регулярної присутності у ваших соцмережах.",
-          el: "Μια σταθερή βάση για τακτική παρουσία στα κανάλια social media σας.",
+          en: "Professional aerial footage for your project.",
+          de: "Professionelles Luftbildmaterial für dein Projekt.",
+          uk: "Професійні аерозйомки для вашого проєкту.",
+          el: "Επαγγελματικό εναέριο υλικό για το έργο σας.",
         },
       },
       {
-        id: "smm-growth",
-        name: "Growth",
-        price: from(990, "month"),
+        id: "fpv-production",
+        name: "FPV Production",
+        price: from(590),
         description: {
-          en: "For brands that want to develop their channels more actively.",
-          de: "Für Marken, die ihre Kanäle aktiver weiterentwickeln möchten.",
-          uk: "Для брендів, які хочуть активніше розвивати свої канали.",
-          el: "Για brands που θέλουν να αναπτύξουν πιο ενεργά τα κανάλια τους.",
+          en: "Dynamic FPV flights for immersive perspectives.",
+          de: "Dynamische FPV-Flüge für immersive Perspektiven.",
+          uk: "Динамічні FPV-польоти для захопливих ракурсів.",
+          el: "Δυναμικές πτήσεις FPV για καθηλωτικές προοπτικές.",
         },
       },
       {
-        id: "smm-premium",
-        name: "Premium",
-        price: from(1790, "month"),
+        id: "cinematic-aerial-production",
+        name: "Cinematic Aerial Production",
+        price: from(990),
         description: {
-          en: "Comprehensive, hands-on support for your social media presence.",
-          de: "Umfassende, persönliche Betreuung deines Social-Media-Auftritts.",
-          uk: "Комплексний і персональний супровід вашої присутності в соцмережах.",
-          el: "Ολοκληρωμένη, προσωπική υποστήριξη της παρουσίας σας στα social media.",
+          en: "Aerial production with a cinematic, story-driven approach.",
+          de: "Luftaufnahmen-Produktion mit cineastischem, erzählerischem Ansatz.",
+          uk: "Аеровиробництво з кінематографічним, сюжетним підходом.",
+          el: "Εναέρια παραγωγή με κινηματογραφική, αφηγηματική προσέγγιση.",
         },
+      },
+    ],
+  },
+  {
+    id: "photography",
+    anchor: "photography",
+    number: "04",
+    title: { ...same("Photography"), de: "Fotografie", uk: "Фотографія", el: "Φωτογραφία" },
+    projectType: "photo-video",
+    items: [
+      {
+        id: "portrait-photography",
+        name: "Portrait Photography",
+        price: from(190),
+        description: {
+          en: "Portraits with a natural, authentic look.",
+          de: "Porträts mit natürlichem, authentischem Look.",
+          uk: "Портрети з природним, автентичним виглядом.",
+          el: "Πορτρέτα με φυσικό, αυθεντικό αποτέλεσμα.",
+        },
+      },
+      {
+        id: "business-corporate-photography",
+        name: "Business & Corporate Photography",
+        price: from(290),
+        description: {
+          en: "Professional photography for companies, teams and business profiles.",
+          de: "Professionelle Fotografie für Unternehmen, Teams und Business-Profile.",
+          uk: "Професійна фотографія для компаній, команд і бізнес-профілів.",
+          el: "Επαγγελματική φωτογραφία για εταιρείες, ομάδες και επαγγελματικά προφίλ.",
+        },
+      },
+      {
+        id: "brand-lifestyle-photography",
+        name: "Brand & Lifestyle Photography",
+        price: from(390),
+        description: {
+          en: "Photographs that give your brand an authentic visual identity.",
+          de: "Fotografien, die deiner Marke eine authentische visuelle Identität geben.",
+          uk: "Фотографії, що надають вашому бренду автентичну візуальну ідентичність.",
+          el: "Φωτογραφίες που δίνουν στο brand σας αυθεντική οπτική ταυτότητα.",
+        },
+      },
+      {
+        id: "product-photography",
+        name: "Product Photography",
+        price: from(250),
+        description: {
+          en: "Clean, considered photography that presents your products.",
+          de: "Klare, durchdachte Fotografie, die deine Produkte in Szene setzt.",
+          uk: "Чиста, продумана фотографія, що представляє ваші продукти.",
+          el: "Καθαρή, προσεγμένη φωτογραφία που παρουσιάζει τα προϊόντα σας.",
+        },
+      },
+      {
+        id: "photography-event-photography",
+        name: "Event Photography",
+        price: from(490),
+        description: {
+          en: "Photographic coverage of events and celebrations.",
+          de: "Fotografische Begleitung von Events und Feiern.",
+          uk: "Фотосупровід подій та святкувань.",
+          el: "Φωτογραφική κάλυψη εκδηλώσεων και εορτασμών.",
+        },
+      },
+    ],
+  },
+  {
+    id: "hotels",
+    anchor: "hotels-hospitality",
+    number: "05",
+    title: { ...same("Hotels & Hospitality"), de: "Hotels & Hospitality" },
+    projectType: "hotels-hospitality",
+    items: [
+      {
+        id: "hotels-individual",
+        name: { de: "Individuelles Angebot", en: "Individual offer", uk: "Індивідуальна пропозиція", el: "Εξατομικευμένη προσφορά" },
+        price: { kind: "request" },
+        description: { de: "", en: "", uk: "", el: "" },
       },
     ],
   },
   {
     id: "events",
     anchor: "events-experiences",
-    number: "03",
-    title: "Events & Experiences",
+    number: "06",
+    title: same("Weddings & Events"),
     projectType: "weddings-events",
     items: [
       {
@@ -222,8 +348,8 @@ export const pricingCategories: PricingCategory[] = [
   {
     id: "commercial",
     anchor: "commercial-brand-films",
-    number: "04",
-    title: "Commercial & Brand Films",
+    number: "07",
+    title: same("Business & Commercial"),
     projectType: "business-commercial",
     items: [
       {
@@ -262,116 +388,25 @@ export const pricingCategories: PricingCategory[] = [
     ],
   },
   {
-    id: "fpv-drone",
-    anchor: "fpv-drone-cinematography",
-    number: "05",
-    title: "FPV & Drone Cinematography",
-    projectType: "drone-aerial",
+    id: "tourism",
+    anchor: "tourism-destination-marketing",
+    number: "08",
+    title: { ...same("Tourism & Destination Marketing"), de: "Tourism & Destination Marketing" },
+    projectType: "tourism-destination",
     items: [
       {
-        id: "drone-footage",
-        name: "Drone Footage",
-        price: from(350),
-        description: {
-          en: "Professional aerial footage for your project.",
-          de: "Professionelles Luftbildmaterial für dein Projekt.",
-          uk: "Професійні аерозйомки для вашого проєкту.",
-          el: "Επαγγελματικό εναέριο υλικό για το έργο σας.",
-        },
-      },
-      {
-        id: "fpv-production",
-        name: "FPV Production",
-        price: from(590),
-        description: {
-          en: "Dynamic FPV flights for immersive perspectives.",
-          de: "Dynamische FPV-Flüge für immersive Perspektiven.",
-          uk: "Динамічні FPV-польоти для захопливих ракурсів.",
-          el: "Δυναμικές πτήσεις FPV για καθηλωτικές προοπτικές.",
-        },
-      },
-      {
-        id: "cinematic-aerial-production",
-        name: "Cinematic Aerial Production",
-        price: from(990),
-        description: {
-          en: "Aerial production with a cinematic, story-driven approach.",
-          de: "Luftaufnahmen-Produktion mit cineastischem, erzählerischem Ansatz.",
-          uk: "Аеровиробництво з кінематографічним, сюжетним підходом.",
-          el: "Εναέρια παραγωγή με κινηματογραφική, αφηγηματική προσέγγιση.",
-        },
-      },
-    ],
-  },
-  {
-    id: "photography",
-    anchor: "photography",
-    number: "06",
-    title: "Photography",
-    projectType: "photo-video",
-    items: [
-      {
-        id: "portrait-photography",
-        name: "Portrait Photography",
-        price: from(190),
-        description: {
-          en: "Portraits with a natural, authentic look.",
-          de: "Porträts mit natürlichem, authentischem Look.",
-          uk: "Портрети з природним, автентичним виглядом.",
-          el: "Πορτρέτα με φυσικό, αυθεντικό αποτέλεσμα.",
-        },
-      },
-      {
-        id: "business-corporate-photography",
-        name: "Business & Corporate Photography",
-        price: from(290),
-        description: {
-          en: "Professional photography for companies, teams and business profiles.",
-          de: "Professionelle Fotografie für Unternehmen, Teams und Business-Profile.",
-          uk: "Професійна фотографія для компаній, команд і бізнес-профілів.",
-          el: "Επαγγελματική φωτογραφία για εταιρείες, ομάδες και επαγγελματικά προφίλ.",
-        },
-      },
-      {
-        id: "brand-lifestyle-photography",
-        name: "Brand & Lifestyle Photography",
-        price: from(390),
-        description: {
-          en: "Photographs that give your brand an authentic visual identity.",
-          de: "Fotografien, die deiner Marke eine authentische visuelle Identität geben.",
-          uk: "Фотографії, що надають вашому бренду автентичну візуальну ідентичність.",
-          el: "Φωτογραφίες που δίνουν στο brand σας αυθεντική οπτική ταυτότητα.",
-        },
-      },
-      {
-        id: "product-photography",
-        name: "Product Photography",
-        price: from(250),
-        description: {
-          en: "Clean, considered photography that presents your products.",
-          de: "Klare, durchdachte Fotografie, die deine Produkte in Szene setzt.",
-          uk: "Чиста, продумана фотографія, що представляє ваші продукти.",
-          el: "Καθαρή, προσεγμένη φωτογραφία που παρουσιάζει τα προϊόντα σας.",
-        },
-      },
-      {
-        id: "photography-event-photography",
-        name: "Event Photography",
-        price: from(490),
-        description: {
-          en: "Photographic coverage of events and celebrations.",
-          de: "Fotografische Begleitung von Events und Feiern.",
-          uk: "Фотосупровід подій та святкувань.",
-          el: "Φωτογραφική κάλυψη εκδηλώσεων και εορτασμών.",
-        },
+        id: "tourism-individual",
+        name: { de: "Individuelles Angebot", en: "Individual offer", uk: "Індивідуальна пропозиція", el: "Εξατομικευμένη προσφορά" },
+        price: { kind: "request" },
+        description: { de: "", en: "", uk: "", el: "" },
       },
     ],
   },
   {
     id: "additional",
     anchor: "additional-services",
-    number: "07",
-    title: "Additional Services",
+    number: "09",
+    title: same("Additional Services"),
     projectType: "other",
     items: [
       {
@@ -467,7 +502,8 @@ export const pricingCategories: PricingCategory[] = [
 ];
 
 /** Single access point. Swap the body for a CMS call later; callers stay unchanged. */
-export const getPricingCategories = (): PricingCategory[] => pricingCategories;
+export const getPricingCategories = (): PricingCategory[] =>
+  pricingCategories.filter((c) => c.id !== "additional");
 
 export const findPricingItem = (id: string) => {
   for (const category of getPricingCategories()) {

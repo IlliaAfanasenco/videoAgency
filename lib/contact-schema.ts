@@ -1,11 +1,13 @@
 // Validation shared by the browser form and the API route (single source of truth).
 export const projectTypeIds = [
   "social-media-strategy",
-  "hotels-hospitality",
-  "business-commercial",
-  "weddings-events",
+  "content-creation",
   "drone-aerial",
   "photo-video",
+  "hotels-hospitality",
+  "weddings-events",
+  "business-commercial",
+  "tourism-destination",
   "other",
 ] as const;
 export type ProjectTypeId = (typeof projectTypeIds)[number];

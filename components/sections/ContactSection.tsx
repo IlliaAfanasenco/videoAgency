@@ -19,9 +19,6 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
         <p className="mt-8 max-w-md text-base leading-8 text-white/65">
           {t.contact.text}
         </p>
-        <p className="mt-8 text-lg font-light text-white/90">
-          {t.contact.slogan}
-        </p>
         {hasInfo && (
           <div className="mt-10 border-t border-white/12 pt-6 text-sm">
             <p className="mb-3 text-[10px] tracking-[.2em] text-white/40">

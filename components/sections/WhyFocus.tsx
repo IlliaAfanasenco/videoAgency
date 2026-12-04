@@ -9,13 +9,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 // No pin, no scroll handler, no ScrollTrigger: nothing to clean up beyond the observers.
 export function WhyFocus({
   items,
-  closing,
   action,
   head,
   total,
 }: {
   items: Item[];
-  closing: string;
   action: string;
   head: React.ReactNode;
   total: number;
@@ -193,15 +191,7 @@ export function WhyFocus({
         </div>
 
         {/* Closing line: compact, not a full screen */}
-        <div className="mt-12 flex flex-col items-start gap-6 sm:mt-16 sm:flex-row sm:items-end sm:justify-between lg:pl-8">
-          <p
-            data-reveal
-            className="whitespace-pre-line text-[clamp(1.9rem,3vw+.5rem,3.4rem)] font-light leading-[1.08] tracking-[-.04em]"
-          >
-            {closing.split("\n")[0]}
-            {"\n"}
-            <span className="text-gold">{closing.split("\n")[1]}</span>
-          </p>
+        <div className="mt-12 flex flex-col items-start gap-6 sm:mt-16 lg:pl-8">
           <a
             href="#contact"
             className="group inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[.18em] text-white/80 transition-colors hover:text-gold"

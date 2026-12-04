@@ -5,16 +5,9 @@ import { Logo } from "@/components/ui/Logo";
 
 export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
   const base = `/${locale}`;
-  const nav = [
-    [t.footer.nav[0], base],
-    [t.footer.nav[1], `${base}/about`],
-    [t.footer.nav[2], `${base}#services`],
-    [t.footer.nav[3], `${base}/portfolio`],
-    [t.footer.nav[4], `${base}#contact`],
-  ];
   return (
     <footer className="border-t border-white/10 py-10 lg:py-14">
-      <div className="container-x grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr]">
         <div>
           <a href={base} aria-label="FRAME NO. 9 Home">
             <Logo variant="stack" />
@@ -22,22 +15,9 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
           <p className="mt-5 text-[10px] tracking-[.2em] text-white/45">
             {t.footer.brand.toUpperCase()}
           </p>
-          <p className="mt-6 text-sm text-white/65">{t.footer.slogan}</p>
+          <p className="mt-6 text-sm text-white/65">{t.footer.services}</p>
+          <p className="mt-2 text-sm text-white/65">{t.footer.slogan}</p>
         </div>
-        <nav aria-label={t.footer.navLabel}>
-          <ul className="space-y-1 text-sm text-white/65">
-            {nav.map(([label, href]) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="inline-flex min-h-11 items-center transition hover:text-white"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <div className="text-sm text-white/65">
           <ul className="space-y-1">
             {contactInfo.instagram && (
@@ -52,6 +32,14 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
                 </a>
               </li>
             )}
+            <li>
+              <a
+                href={`${base}#contact`}
+                className="inline-flex min-h-11 items-center transition hover:text-white"
+              >
+                {t.footer.contact}
+              </a>
+            </li>
             <li>
               <a
                 href={`${base}/impressum`}

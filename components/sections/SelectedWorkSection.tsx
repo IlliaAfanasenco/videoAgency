@@ -1,8 +1,8 @@
 import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
-import { getCases } from "@/data/cases";
+import { getFeaturedProjects } from "@/data/projects";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
-import { CaseCard } from "@/components/work/CaseCard";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { CaseSlider } from "@/components/work/CaseSlider";
 import { Button } from "@/components/ui/Button";
 
@@ -13,7 +13,7 @@ export function SelectedWorkSection({
   t: Messages;
   locale: Locale;
 }) {
-  const cases = getCases();
+  const projects = getFeaturedProjects();
   return (
     <section
       id="projects"
@@ -27,14 +27,20 @@ export function SelectedWorkSection({
             {t.work.cases.intro}
           </p>
         </div>
-        {cases.length > 0 ? (
-          <CaseSlider label={t.work.label}>
-            {cases.map((item, i) => (
+        {projects.length > 0 ? (
+          <CaseSlider
+            label={t.work.label}
+            prevLabel={t.work.gallery.prev}
+            nextLabel={t.work.gallery.next}
+            desktopClassName="md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-0 md:[grid-auto-rows:1px] lg:grid-cols-3"
+          >
+            {projects.map((p) => (
               <li
-                key={item.slug}
-                className="w-[86%] shrink-0 snap-start transition duration-500 ease-out max-lg:data-[dim]:opacity-60 max-lg:motion-safe:data-[dim]:scale-[.97] sm:w-[72%] md:w-[62%] lg:w-auto"
+                key={p.id}
+                data-reveal
+                className="shrink-0 transition duration-500 ease-out max-md:h-full max-md:w-full max-md:snap-center max-md:snap-always max-md:data-[dim]:opacity-50 max-md:motion-safe:data-[dim]:scale-[.96] md:w-auto"
               >
-                <CaseCard item={item} index={i} locale={locale} t={t} />
+                <ProjectCard project={p} locale={locale} t={t} rail />
               </li>
             ))}
           </CaseSlider>
@@ -43,10 +49,7 @@ export function SelectedWorkSection({
             {t.work.empty}
           </p>
         )}
-        <p className="mt-8 text-[10px] uppercase lg:mt-12 tracking-[.18em] text-white/40">
-          {t.work.cases.note}
-        </p>
-        <div className="mt-6">
+        <div className="mt-10 lg:mt-12">
           <Button href={`/${locale}/portfolio`}>{t.work.action}</Button>
         </div>
       </div>

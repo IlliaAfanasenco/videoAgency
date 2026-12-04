@@ -1,19 +1,34 @@
 import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
-import { services, serviceHref } from "@/data/services";
+import { services, portfolioHref } from "@/data/services";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 
-// Editorial composition on desktop: three rows of alternating wide/narrow cards (7/5, 5/7, 7/5);
-// the right-hand card of each row is offset downwards. Stacked, full-size cards below lg.
-const layout = [
-  "lg:col-span-7 lg:h-[600px]",
-  "lg:col-span-5 lg:h-[600px] lg:mt-16",
-  "lg:col-span-5 lg:h-[540px]",
-  "lg:col-span-7 lg:h-[540px] lg:mt-16",
-  "lg:col-span-7 lg:h-[600px]",
-  "lg:col-span-5 lg:h-[600px] lg:mt-16",
+// Editorial composition. Every card keeps the aspect ratio of its film (9:16 or 16:9), so the frames are
+// combined into two compact blocks whose heights match: from xl up, block A = portrait | portrait | two stacked
+// landscapes (items 1-4) and block B = two stacked landscapes | portrait | portrait (items 5-8). The column
+// ratio 365:365:550 makes two stacked 16:9 frames exactly as tall as one 9:16 frame, so nothing is left empty.
+// md-xl: two columns (portrait cards side by side, landscape cards full width). Below md: one column.
+const blocks = [
+  {
+    grid: "xl:grid-cols-[365fr_365fr_550fr] xl:grid-rows-2",
+    cards: [
+      "xl:col-start-1 xl:row-span-2",
+      "xl:col-start-2 xl:row-span-2",
+      "xl:col-start-3 xl:row-start-1",
+      "xl:col-start-3 xl:row-start-2",
+    ],
+  },
+  {
+    grid: "xl:grid-cols-[550fr_365fr_365fr] xl:grid-rows-2",
+    cards: [
+      "xl:col-start-1 xl:row-start-1",
+      "xl:col-start-2 xl:row-span-2",
+      "xl:col-start-3 xl:row-span-2",
+      "xl:col-start-1 xl:row-start-2",
+    ],
+  },
 ];
 
 export function ServicesSection({
@@ -29,17 +44,29 @@ export function ServicesSection({
         <SectionLabel index={2}>{t.services.label}</SectionLabel>
         <Heading>{t.services.title}</Heading>
       </div>
-      <div className="group/grid grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
-        {services.map((service, i) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            index={i}
-            locale={locale}
-            href={serviceHref(service, locale)}
-            more={t.services.more}
-            className={`h-[440px] sm:h-[520px] ${layout[i]}`}
-          />
+      <div className="group/grid flex flex-col gap-10 md:gap-8">
+        {blocks.map((block, bi) => (
+          <div
+            key={bi}
+            className={`grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 xl:items-start ${block.grid}`}
+          >
+            {services.slice(bi * 4, bi * 4 + 4).map((service, k) => {
+              const i = bi * 4 + k;
+              return (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  index={i}
+                  locale={locale}
+                  href={portfolioHref(service, locale)}
+                  portfolio={t.services.portfolio}
+                  play={t.work.gallery.play}
+                  close={t.work.gallery.close}
+                  className={`${service.orientation === "portrait" ? "mx-auto w-full max-w-md md:max-w-none" : "w-full md:col-span-2 xl:col-span-1"} ${block.cards[k]}`}
+                />
+              );
+            })}
+          </div>
         ))}
       </div>
       <div className="mt-10 lg:mt-12">

@@ -6,13 +6,15 @@ import {
 import { getMailConfig, sendContactMail } from "@/lib/mail";
 
 const TYPE_LABELS: Record<string, string> = {
-  "social-media-strategy": "Social Media & Strategy",
+  "social-media-strategy": "Social Media & Strategie",
+  "content-creation": "Content Creation",
+  "drone-aerial": "Drone & Aerial Production",
+  "photo-video": "Fotografie & Filmproduktion",
   "hotels-hospitality": "Hotels & Hospitality",
-  "business-commercial": "Business & Commercial",
   "weddings-events": "Weddings & Events",
-  "drone-aerial": "Drone & Aerial",
-  "photo-video": "Photo & Video Production",
-  other: "Other",
+  "business-commercial": "Business & Commercial",
+  "tourism-destination": "Tourism & Destination Marketing",
+  other: "Sonstiges",
 };
 
 // Best-effort limiter (per server instance). Use an edge/WAF limit in production as well.

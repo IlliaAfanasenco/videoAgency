@@ -9,7 +9,7 @@ import {
   type ContactErrors,
   type ContactValues,
 } from "@/lib/contact-schema";
-import { findPricingItem } from "@/data/services-pricing";
+import { findPricingItem, itemName } from "@/data/services-pricing";
 
 type Status = "idle" | "sending" | "success" | "error";
 const empty: ContactValues = {
@@ -75,11 +75,11 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
         ...s,
         projectType: s.projectType || found.category.projectType,
         message:
-          s.message || `${t.pricing.requestPrefix}: ${found.item.name}\n`,
+          s.message || `${t.pricing.requestPrefix}: ${itemName(found.item, locale)}\n`,
       })),
     );
     return () => cancelAnimationFrame(raf);
-  }, [t.pricing.requestPrefix]);
+  }, [t.pricing.requestPrefix, locale]);
   const set = <K extends keyof ContactValues>(k: K, v: ContactValues[K]) => {
     setValues((s) => ({ ...s, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));

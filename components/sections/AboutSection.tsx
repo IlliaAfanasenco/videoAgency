@@ -38,12 +38,11 @@ export function AboutSection({ t, locale }: { t: Messages; locale: Locale }) {
 
       <div className="container-x pt-(--section-y)">
         <div data-reveal className="max-w-3xl">
-          <h3 className="text-[clamp(1.9rem,4.4vw,4rem)] font-light leading-[1.05] tracking-[-.045em]">
-            {t.about.closingTitle}
-          </h3>
-          <p className="mt-4 text-base text-white/65 lg:text-lg">
-            {t.about.closingText}
-          </p>
+          {t.about.text.map((para) => (
+            <p key={para} className="mb-4 text-base text-white/65 lg:text-lg">
+              {para}
+            </p>
+          ))}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
             <Button href={`/${locale}/portfolio`} className="sm:w-auto">
               {t.about.action}

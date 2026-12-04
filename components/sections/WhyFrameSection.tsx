@@ -10,7 +10,6 @@ export function WhyFrameSection({ t }: { t: Messages }) {
     <section id="why" className="container-x relative py-(--section-y)">
       <WhyFocus
         items={t.why.items}
-        closing={t.why.closing}
         action={t.request}
         head={
           <>
@@ -19,9 +18,6 @@ export function WhyFrameSection({ t }: { t: Messages }) {
               <Heading className="text-[clamp(2.2rem,4.2vw,4.2rem)]">
                 {t.why.title}
               </Heading>
-              <p className="mt-6 max-w-md text-base leading-8 text-white/65 lg:mt-8">
-                {t.why.lead}
-              </p>
             </div>
           </>
         }

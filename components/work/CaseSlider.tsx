@@ -5,18 +5,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Mobile/tablet: native CSS scroll-snap rail (no autoplay, no library, vertical page scroll untouched)
  * with a "01 / 05" counter and a thin progress thumb. Focus is shown by dimming the other cards
  * (a data-dim attribute written straight to the DOM; no re-render while scrolling).
- * From lg up it is a plain vertical stack. Children must be <li> elements.
+ * From md up it becomes a masonry (2 columns from md, 3 from lg): every card keeps its own height and sits
+ * directly under the previous card of its column. Children must be <li> elements.
  */
 export function CaseSlider({
   children,
   label,
+  prevLabel = "Previous",
+  nextLabel = "Next",
+  desktopClassName = "md:block md:space-y-16",
 }: {
   children: React.ReactNode;
   label: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** Layout classes from md up (default: vertical stack). Masonry needs `md:grid md:[grid-auto-rows:1px]` and `md:gap-x-*`. */
+  desktopClassName?: string;
 }) {
   const rail = useRef<HTMLUListElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
   const [state, setState] = useState({ active: 0, count: 0 });
+  const activeRef = useRef(0);
+  const hinted = useRef(false);
 
   const measure = useCallback(() => {
     const el = rail.current;
@@ -46,6 +56,13 @@ export function CaseSlider({
       if (i === best) li.removeAttribute("data-dim");
       else li.setAttribute("data-dim", "");
     });
+    if (best !== activeRef.current) {
+      activeRef.current = best;
+      // A new project is in focus: pause whatever was playing in the others (position is kept).
+      items.forEach((li, i) => {
+        if (i !== best) li.querySelectorAll("video").forEach((v) => v.pause());
+      });
+    }
     setState((s) =>
       s.active === best && s.count === n ? s : { active: best, count: n },
     );
@@ -69,36 +86,158 @@ export function CaseSlider({
     };
   }, [measure]);
 
+  // Masonry from md up: the grid has 1px rows; each card gets an explicit column and row span equal to its own
+  // height (+ row gap), placed in the currently shortest column. Heights are fixed by the card's aspect ratio,
+  // so starting or stopping a video never moves anything; re-measured on resize / font load.
+  useEffect(() => {
+    const el = rail.current;
+    if (!el || !el.className.includes("[grid-auto-rows:1px]")) return;
+    const GAP = 48;
+    const mq3 = window.matchMedia("(min-width: 1024px)");
+    const mq2 = window.matchMedia("(min-width: 768px)");
+    const items = () => Array.from(el.children) as HTMLElement[];
+    const layout = () => {
+      const cols = mq3.matches ? 3 : mq2.matches ? 2 : 0;
+      for (const li of items()) {
+        li.style.gridColumn = "";
+        li.style.gridRow = "";
+      }
+      el.style.marginBottom = "";
+      if (!cols) return;
+      const heights = new Array(cols).fill(0);
+      for (const li of items()) {
+        const h = Math.ceil(li.firstElementChild?.getBoundingClientRect().height ?? 0) + GAP;
+        const c = heights.indexOf(Math.min(...heights));
+        li.style.gridColumn = String(c + 1);
+        li.style.gridRow = `${heights[c] + 1} / span ${h}`;
+        heights[c] += h;
+      }
+      el.style.marginBottom = `-${GAP}px`;
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(el);
+    items().forEach((li) => li.firstElementChild && ro.observe(li.firstElementChild));
+    mq3.addEventListener("change", layout);
+    mq2.addEventListener("change", layout);
+    return () => {
+      ro.disconnect();
+      mq3.removeEventListener("change", layout);
+      mq2.removeEventListener("change", layout);
+    };
+  }, []);
+
+  const go = useCallback((to: number) => {
+    const el = rail.current;
+    if (!el) return;
+    const items = Array.from(el.children) as HTMLElement[];
+    const li = items[Math.max(0, Math.min(items.length - 1, to))];
+    if (!li) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({
+      left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, []);
+
+  // One-time swipe hint: when the rail is first mostly on screen, the cards nudge sideways and settle back.
+  // Uses a transform (not scroll), so snapping and the page's own scrolling are never involved.
+  useEffect(() => {
+    const el = rail.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const mq = window.matchMedia("(max-width: 767px)");
+    let touched = false;
+    const stop = () => {
+      touched = true;
+    };
+    el.addEventListener("pointerdown", stop, { passive: true });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hinted.current) return;
+        hinted.current = true;
+        io.disconnect();
+        if (
+          !mq.matches ||
+          touched ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          el.scrollLeft > 4
+        )
+          return;
+        window.setTimeout(() => {
+          if (touched || el.scrollLeft > 4) return;
+          Array.from(el.children).forEach((li) =>
+            li.firstElementChild?.animate(
+              [
+                { transform: "translateX(0)" },
+                { transform: "translateX(-36px)", offset: 0.4 },
+                { transform: "translateX(0)" },
+              ],
+              { duration: 1100, easing: "cubic-bezier(.45,0,.2,1)" },
+            ),
+          );
+        }, 500);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      el.removeEventListener("pointerdown", stop);
+    };
+  }, []);
+
   const pad = (n: number) => String(n).padStart(2, "0");
+  const arrow =
+    "flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/60 text-base text-gold transition active:bg-gold active:text-black disabled:pointer-events-none disabled:opacity-25";
 
   return (
     <div>
       <ul
         ref={rail}
         aria-label={label}
-        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-1 [scrollbar-width:none] motion-safe:scroll-smooth sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:block lg:snap-none lg:space-y-16 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        className={`relative -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[8%] [scrollbar-width:none] max-md:h-[clamp(21rem,calc(100svh-var(--header-h)-10rem),42rem)] max-md:[-webkit-overflow-scrolling:touch] sm:-mx-8 md:mx-0 md:snap-none md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden ${desktopClassName}`}
       >
         {children}
       </ul>
       {state.count > 1 && (
-        <div className="mt-4 flex items-center gap-4 lg:hidden">
-          <p
-            className="text-xs tabular-nums tracking-[.16em] text-white/80"
-            aria-live="polite"
+        <div className="mt-4 flex items-center gap-3 md:hidden">
+          <button
+            type="button"
+            aria-label={prevLabel}
+            disabled={state.active === 0}
+            onClick={() => go(state.active - 1)}
+            className={arrow}
           >
-            <span className="text-gold">{pad(state.active + 1)}</span>
-            <span className="text-white/40"> / {pad(state.count)}</span>
-          </p>
-          <span
-            aria-hidden="true"
-            className="relative h-px flex-1 overflow-hidden bg-white/15"
-          >
+            ←
+          </button>
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <p
+              className="text-xs tabular-nums tracking-[.16em] text-white/80"
+              aria-live="polite"
+            >
+              <span className="text-gold">{pad(state.active + 1)}</span>
+              <span className="text-white/40"> / {pad(state.count)}</span>
+            </p>
             <span
-              ref={thumb}
-              className="absolute inset-y-0 left-0 bg-gold motion-safe:transition-transform motion-safe:duration-150"
-              style={{ width: `${100 / state.count}%` }}
-            />
-          </span>
+              aria-hidden="true"
+              className="relative h-px flex-1 overflow-hidden bg-white/15"
+            >
+              <span
+                ref={thumb}
+                className="absolute inset-y-0 left-0 bg-gold motion-safe:transition-transform motion-safe:duration-150"
+                style={{ width: `${100 / state.count}%` }}
+              />
+            </span>
+          </div>
+          <button
+            type="button"
+            aria-label={nextLabel}
+            disabled={state.active === state.count - 1}
+            onClick={() => go(state.active + 1)}
+            className={arrow}
+          >
+            →
+          </button>
         </div>
       )}
     </div>

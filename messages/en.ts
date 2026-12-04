@@ -1,8 +1,8 @@
 import type { Messages } from "./de";
 export const en: Messages = {
   nav: ["Home", "Projects", "Services", "About us", "Contact"],
-  request: "Start a project",
-  floatingCta: "Let's talk",
+  request: "Request a project",
+  floatingCta: "Get in touch",
   skip: "Skip to content",
   menu: "Menu",
   close: "Close",
@@ -14,18 +14,19 @@ export const en: Messages = {
       "FRAME NO. 9 is a creative agency: creative strategy, social media, photo and video production, hotels & business, weddings & events and drone footage.",
   },
   hero: {
+    start: "Start a project",
     label: "FRAME NO. 9 · CREATIVE AGENCY",
-    lines: ["We create", "what moves", "your brand."],
+    lines: ["Strategy.", "Creativity.", "Visual experiences."],
     description:
-      "Creative strategy, social media, photo & video production — all in one agency.",
-    tags: ["Strategy", "Content", "Production"],
+      "Creative agency for social media, photography, film production and professional aerial footage at Lake Constance and beyond.",
+    tags: [],
     philosophy: ["One frame captures a moment.", "Nine frames tell a story."],
-    explore: "Explore projects",
+    explore: "Discover portfolio",
   },
   work: {
     label: "OUR WORK",
     title: "Our work speaks\nin stories.",
-    action: "Explore all projects",
+    action: "View portfolio",
     cases: {
       intro: "Selected projects. Frame by frame.",
       note: "Example projects · placeholders for upcoming case studies",
@@ -66,6 +67,10 @@ export const en: Messages = {
     },
     empty: "Selected projects will follow soon.",
     gallery: {
+      services: "Services",
+      photo: "Photo",
+      next: "Next",
+      prev: "Previous",
       all: "All",
       filters: "Filter projects",
       play: "Watch video",
@@ -75,143 +80,37 @@ export const en: Messages = {
     },
   },
   portfolio: {
+    filters: {"all": "All projects", "commercial": "Commercial", "hotels": "Hotels & Hospitality", "tourism": "Tourism", "events": "Events", "weddings": "Weddings", "photography": "Photography", "social": "Social Media", "aerial": "Aerial Production"},
+    intro2: "Different projects. Individual stories. A shared commitment to quality.",
     label: "PORTFOLIO",
-    title: "Portfolio",
-    intro: "Selected work across all six disciplines.",
+    title: "Our work speaks for itself.",
+    intro: "Discover selected projects from film, photography, social media, tourism, events and commercial production.",
   },
   why: {
     label: "WHY FRAME NO. 9",
     title: "Different perspectives.\nOne creative vision.",
     closing: "Your vision.\nOur perspective.",
     lead: "Creative thinking, a cinematic hand and modern technology – visuals made for your brand.",
-    items: [
-      {
-        title: "Cinematic Storytelling",
-        text: "We tell stories in images, light and motion – not just footage.",
-      },
-      {
-        title: "Professional Drone Technology",
-        text: "Modern drone technology for perspectives that are impossible from the ground.",
-      },
-      {
-        title: "Creative Thinking",
-        text: "New ideas instead of standard solutions, rethought for every project.",
-      },
-      {
-        title: "Strategic Visual Communication",
-        text: "Every image serves a goal: brand, message and audience.",
-      },
-      {
-        title: "Attention to Detail",
-        text: "From the composition to the final cut.",
-      },
-      {
-        title: "Individual Creative Concepts",
-        text: "Tailored to you, never off the shelf.",
-      },
-      {
-        title: "Authentic Visual Experiences",
-        text: "Real moments and honest images that reach people.",
-      },
-    ],
+    items: [{"title": "Creativity with strategy.", "text": "Every idea pursues a clear goal."}, {"title": "Quality with character.", "text": "Individual productions instead of standard solutions."}, {"title": "Everything from a single source.", "text": "From the first idea to the finished result."}],
   },
   about: {
+    text: ["FRAME NO. 9 is an independent creative agency at Lake Constance. We combine creativity, strategy and visual communication to turn individual ideas into extraordinary experiences.", "From photography and film production to social media and professional aerial footage, as well as weddings, events and advertising campaigns, we create content with character, emotion and impact."],
     label: "ABOUT / FRAME NO. 9",
-    title: "We create perspectives.",
+    title: "We make stories visible.",
     slogan: "Creativity meets strategy. Content that moves.",
-    phrase: "Not just content. An experience.",
+    phrase: "Our commitment: quality, authenticity and creativity in every project.",
     closingTitle: "Your story. Our vision.",
     closingText: "Cinematic storytelling for brands that want to stand out.",
-    action: "Explore projects",
+    action: "View portfolio",
     page: {
       meta: "About us",
-      philosophy: {
-        label: "PHILOSOPHY",
-        title: "Creativity meets strategy.",
-        text: [
-          "Good images don't happen by chance: what should be said, to whom, and with what feeling?",
-          "The idea gives the image direction, the strategy gives the idea impact.",
-        ],
-      },
-      perspective: {
-        label: "OUR PERSPECTIVE",
-        title: "How we look at projects.",
-        items: [
-          {
-            title: "Understanding individuality",
-            text: "Every brand has its own character. We listen before we shoot.",
-          },
-          {
-            title: "Developing creative ideas",
-            text: "Your goals become concepts that fit you – not standard solutions.",
-          },
-          {
-            title: "Cinematic aesthetics",
-            text: "Light, composition and motion give every project a filmic look.",
-          },
-          {
-            title: "Visual storytelling",
-            text: "We tell stories that stir emotion and stay in mind.",
-          },
-          {
-            title: "Attention to detail",
-            text: "From the first shot to the final cut.",
-          },
-        ],
-      },
-      hero: {
-        label: "BEHIND THE FRAME",
-        title: "Behind every frame.\nThere's a story.",
-        sub: "The people behind the perspective.",
-        caption: "The FRAME NO. 9 team on set.",
-        scroll: "Scroll",
-      },
-      behind: {
-        label: "BEHIND THE SCENES",
-        title: "Real people.\nReal shoot days.",
-        clips: [
-          {
-            tag: "ON SET",
-            title: "Before the first take",
-            text: "Light, alignment, a look through the viewfinder.",
-          },
-          {
-            tag: "CREW",
-            title: "Teamwork",
-            text: "Every shot is collaboration.",
-          },
-          {
-            tag: "DETAIL",
-            title: "The quiet moment",
-            text: "The feeling is made between two takes.",
-          },
-        ],
-      },
-      craft: {
-        label: "THE CRAFT",
-        title: "Craft you can see.",
-        clips: [
-          {
-            tag: "LIGHT & MOTION",
-            title: "Light.",
-            text: "We shape light until it tells a story – not just illuminates.",
-          },
-          {
-            tag: "EDIT & RHYTHM",
-            title: "Rhythm.",
-            text: "The edit decides whether an image stays with you.",
-          },
-        ],
-      },
-      closing: {
-        label: "CLOSING FILM",
-        caption: "Your project begins behind the camera.",
-        title: "Let's create something remarkable.",
-        action: "Start a project",
+      cta: {
+        action: "Request without obligation",
       },
     },
   },
   services: {
+    portfolio: "View portfolio",
     label: "WHAT WE DO",
     title: "Creative solutions.\nUnique perspectives.",
     more: "Learn more",
@@ -228,48 +127,32 @@ export const en: Messages = {
   process: {
     label: "PROCESS",
     title: "From the first idea\nto the final frame.",
-    steps: [
-      {
-        title: "Discover",
-        text: "We understand project, goals and brand.",
-      },
-      {
-        title: "Create",
-        text: "Concept, visual direction, planning.",
-      },
-      {
-        title: "Produce",
-        text: "Filming and realising the concept.",
-      },
-      {
-        title: "Deliver",
-        text: "Editing, colour grading, sound, hand-over.",
-      },
-    ],
+    steps: [{"title": "Getting to know you", "text": "We understand your ideas, goals and wishes."}, {"title": "Concept", "text": "We develop an individual creative strategy."}, {"title": "Production", "text": "We professionally bring your vision to life."}, {"title": "Finalisation", "text": "We deliver a result that convinces."}],
   },
   pricing: {
+    intro2: "Explore our services or request a non-binding quote.",
     nav: "Pricing",
-    label: "SERVICES & PRICING",
-    title: "Services & Pricing.",
-    meta: "Services & Pricing",
+    label: "PRICES & PACKAGES",
+    title: "Individual projects. Transparent prices.",
+    meta: "Prices & packages",
     intro:
-      "Clear starting prices for every kind of project. Each project is different, so we tailor the final offer to your goals.",
+      "Every project is unique. That's why we offer flexible packages and individual solutions, tailored to your goals, wishes and budget.",
     note: "All prices are starting prices in euros and may vary depending on the scope of the project.",
     categories: "Categories",
     from: "From",
     month: "/ month",
     onRequest: "On request",
-    request: "Request a Project",
+    request: "Request a quote",
     requestPrefix: "Service request",
-    link: "Services & Pricing",
+    link: "Prices & packages",
     closingTitle: "Not sure which option fits?",
     closingText:
       "Tell us about your idea and we will recommend the right approach.",
-    closingCta: "Start a project",
+    closingCta: "Request a non-binding quote",
   },
   contact: {
-    title: "Have a vision?\nLet's bring it to life.",
-    text: "Strategy, social media, photo, film or drone – every project begins with a conversation.",
+    title: "Your vision. Our next project.",
+    text: "Got an idea? Let's turn it into something special together.",
     slogan: "Let's create something remarkable.",
     direct: "Get in touch",
     email: "Email",
@@ -286,19 +169,11 @@ export const en: Messages = {
       privacyBefore: "I have read the ",
       privacyLink: "privacy policy",
       privacyAfter: ".",
-      submit: "Send enquiry",
+      submit: "Enquire without obligation",
       sending: "Sending …",
       successTitle: "Thank you for your message.",
       successText: "We will get back to you as soon as possible.",
-      types: [
-        "Social Media & Strategy",
-        "Hotels & Hospitality",
-        "Business & Commercial",
-        "Weddings & Events",
-        "Drone & Aerial",
-        "Photo & Video Production",
-        "Other",
-      ],
+      types: ["Social Media & Strategy", "Content Creation", "Drone & Aerial Production", "Photography & Film Production", "Hotels & Hospitality", "Weddings & Events", "Business & Commercial", "Tourism & Destination Marketing", "Other"],
       errors: {
         required: "Please fill in this field.",
         email: "Please enter a valid email address.",
@@ -316,12 +191,14 @@ export const en: Messages = {
     },
   },
   footer: {
-    brand: "Creative Agency",
+    contact: "Contact",
+    services: "Strategy. Content. Aerial Production. Photography. Film.",
+    brand: "Creative Agency · Lake Constance",
     slogan: "Ideas. Stories. Experiences.",
     nav: ["Home", "About us", "Services", "Portfolio", "Contact"],
     navLabel: "Footer navigation",
     legal: "Legal notice",
-    privacy: "Privacy policy",
+    privacy: "Privacy",
     social: "Social",
     copyright: "All rights reserved.",
     top: "Back to top",
