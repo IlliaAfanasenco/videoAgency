@@ -21,7 +21,7 @@ export function SelectedWorkSection({
     >
       <div className="container-x">
         <div data-reveal className="mb-6 sm:mb-8 lg:mb-(--section-head-gap)">
-          <SectionLabel index={3}>{t.work.label}</SectionLabel>
+          <SectionLabel index={2}>{t.work.label}</SectionLabel>
           <Heading>{t.work.title}</Heading>
           <p className="mt-4 hidden max-w-xl text-sm leading-7 text-white/60 sm:block sm:text-base sm:leading-8">
             {t.work.cases.intro}

@@ -190,6 +190,55 @@ export const en: Messages = {
       },
     },
   },
+  certs: {
+    "home": {
+      "title": "Certified expertise. Professional standards.",
+      "items": [
+        "EU-certified remote pilot",
+        "STS qualification",
+        "Official general authorisation"
+      ]
+    },
+    "drone": {
+      "title": "Certified. Authorised. Professional.",
+      "items": [
+        {
+          "code": "A1/A3",
+          "title": "EU certificate of competency",
+          "sub": "Open Category"
+        },
+        {
+          "code": "A2",
+          "title": "EU remote pilot certificate",
+          "sub": "Open Category"
+        },
+        {
+          "code": "STS",
+          "title": "Remote pilot qualification",
+          "sub": "Specific Category"
+        },
+        {
+          "code": "LBA",
+          "title": "Registered UAS operator",
+          "sub": "German Federal Aviation Office"
+        }
+      ],
+      "authority": {
+        "label": "Official general authorisation",
+        "name": "Regierungspräsidium Stuttgart",
+        "scope": "Geographical general authorisation under § 21h LuftVO",
+        "validity": "Validity: 2 years"
+      },
+      "textTitle": "Professional aerial footage with certified expertise",
+      "text": [
+        "Our drone productions are based on European remote pilot qualifications for the Open and Specific Category, an official UAS operator registration with the German Federal Aviation Office (Luftfahrt-Bundesamt) and a geographical general authorisation from the Regierungspräsidium Stuttgart under § 21h LuftVO.",
+        "Within its scope and in compliance with the applicable conditions, this official authorisation allows us to carry out demanding drone productions in certain geographically regulated areas.",
+        "Any additional permits and clearances required are handled on a project basis.",
+        "Whether corporate film, architecture, real estate, tourism marketing, events or industrial projects: we combine innovative perspectives with professional flight planning and responsible execution.",
+        "Safety, precision, legal compliance and visual quality are at the heart of every production."
+      ]
+    }
+  },
   footer: {
     contact: "Contact",
     services: "Strategy. Content. Aerial Production. Photography. Film.",

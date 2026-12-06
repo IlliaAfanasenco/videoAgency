@@ -69,7 +69,7 @@ export function ServiceCard({
           <PlayButton
             onClick={start}
             label={`${play}: ${title}`}
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${service.orientation === "portrait" ? "xl:top-[32%]" : "xl:left-auto xl:right-6 xl:top-6 xl:size-14 xl:translate-x-0 xl:translate-y-0"}`}
+            className={`absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${service.orientation === "portrait" ? "xl:top-[32%]" : "xl:left-auto xl:right-6 xl:top-6 xl:size-14 xl:translate-x-0 xl:translate-y-0"}`}
           />
         )}
         {playing && (
@@ -82,7 +82,7 @@ export function ServiceCard({
         )}
       </div>
       <div
-        className={`px-1 pb-2 pt-5 transition-opacity duration-300 xl:absolute xl:inset-x-8 xl:bottom-8 xl:p-0 ${playing ? "xl:pointer-events-none xl:opacity-0" : ""}`}
+        className={`px-1 pb-2 pt-5 transition-opacity duration-300 xl:pointer-events-none xl:absolute xl:inset-x-8 xl:bottom-8 xl:p-0 ${playing ? "xl:opacity-0" : ""}`}
       >
         <h3 className="block text-[clamp(1.5rem,2.6vw,2.7rem)] font-light uppercase leading-[1.05] tracking-[-.02em] transition-transform duration-500 xl:group-hover:-translate-y-1">
           {title}
@@ -92,7 +92,7 @@ export function ServiceCard({
         </p>
         <Link
           href={href}
-          className="mt-3 flex min-h-11 w-fit items-center gap-3 text-[11px] tracking-[.14em] text-white/90 transition hover:text-white xl:mt-5"
+          className="mt-3 flex min-h-11 w-fit xl:pointer-events-auto items-center gap-3 text-[11px] tracking-[.14em] text-white/90 transition hover:text-white xl:mt-5"
         >
           {portfolio}
           <span

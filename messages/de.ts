@@ -191,6 +191,55 @@ export const de = {
       },
     },
   },
+  certs: {
+    "home": {
+      "title": "Zertifizierte Expertise. Professionelle Standards.",
+      "items": [
+        "EU-zertifizierter Fernpilot",
+        "STS-Qualifikation",
+        "Behördliche Allgemeinerlaubnis"
+      ]
+    },
+    "drone": {
+      "title": "Zertifiziert. Genehmigt. Professionell.",
+      "items": [
+        {
+          "code": "A1/A3",
+          "title": "EU-Kompetenznachweis",
+          "sub": "Open Category"
+        },
+        {
+          "code": "A2",
+          "title": "EU-Fernpilotenzeugnis",
+          "sub": "Open Category"
+        },
+        {
+          "code": "STS",
+          "title": "Fernpilotenqualifikation",
+          "sub": "Specific Category"
+        },
+        {
+          "code": "LBA",
+          "title": "Registrierter UAS-Betreiber",
+          "sub": "Luftfahrt-Bundesamt"
+        }
+      ],
+      "authority": {
+        "label": "Behördliche Allgemeinerlaubnis",
+        "name": "Regierungspräsidium Stuttgart",
+        "scope": "Geografische Allgemeinerlaubnis gemäß § 21h LuftVO",
+        "validity": "Geltungsdauer: 2 Jahre"
+      },
+      "textTitle": "Professionelle Luftaufnahmen mit zertifizierter Expertise",
+      "text": [
+        "Unsere Drohnenproduktionen basieren auf europäischen Fernpilotenqualifikationen für die Open und Specific Category, einer offiziellen UAS-Betreiberregistrierung beim Luftfahrt-Bundesamt sowie einer geografischen Allgemeinerlaubnis des Regierungspräsidiums Stuttgart gemäß § 21h LuftVO.",
+        "Diese behördliche Genehmigung ermöglicht uns, innerhalb ihres Geltungsbereichs und unter Einhaltung der jeweiligen Auflagen auch anspruchsvolle Drohnenproduktionen in bestimmten geografisch regulierten Gebieten zu realisieren.",
+        "Erforderliche zusätzliche Genehmigungen und Freigaben werden projektbezogen berücksichtigt.",
+        "Ob Unternehmensfilm, Architektur, Immobilien, Tourismusmarketing, Veranstaltungen oder industrielle Projekte: Wir verbinden innovative Perspektiven mit professioneller Flugplanung und verantwortungsvoller Umsetzung.",
+        "Sicherheit, Präzision, rechtliche Konformität und visuelle Qualität stehen bei jeder Produktion im Mittelpunkt."
+      ]
+    }
+  },
   footer: {
     contact: "Kontakt",
     services: "Strategie. Content. Aerial Production. Fotografie. Film.",

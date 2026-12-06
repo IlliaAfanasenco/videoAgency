@@ -41,9 +41,9 @@ export function PlayButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`group/play flex size-16 items-center justify-center rounded-full border border-white/50 bg-black/35 text-base text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black sm:size-20 ${className}`}
+      className={`group/play flex size-16 touch-manipulation items-center justify-center rounded-full border border-white/50 bg-black/35 text-base text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black sm:size-20 ${className}`}
     >
-      <span aria-hidden="true" className="ml-1">
+      <span aria-hidden="true" className="pointer-events-none ml-1">
         ▶
       </span>
     </button>

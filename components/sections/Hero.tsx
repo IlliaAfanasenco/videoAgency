@@ -116,7 +116,7 @@ export function Hero({ t }: { t: Messages }) {
       <div className="container-x absolute inset-x-0 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:bottom-12 flex items-center justify-between text-[10px] tracking-[.2em] text-white/50">
         <span />
         <a
-          href="#about"
+          href="#services"
           className="flex items-center gap-4 text-[9px] uppercase"
         >
           Scroll <span className="text-xl">↓</span>

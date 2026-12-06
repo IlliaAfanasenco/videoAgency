@@ -41,7 +41,7 @@ export function ServicesSection({
   return (
     <section id="services" className="container-x py-(--section-y)">
       <div data-reveal className="mb-(--section-head-gap)">
-        <SectionLabel index={2}>{t.services.label}</SectionLabel>
+        <SectionLabel index={1}>{t.services.label}</SectionLabel>
         <Heading>{t.services.title}</Heading>
       </div>
       <div className="group/grid flex flex-col gap-10 md:gap-8">

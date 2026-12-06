@@ -1,6 +1,5 @@
 import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
-import { contactInfo } from "@/data/contact";
 import { Logo } from "@/components/ui/Logo";
 
 export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
@@ -13,56 +12,50 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
             <Logo variant="stack" />
           </a>
           <p className="mt-5 text-[10px] tracking-[.2em] text-white/45">
-            {t.footer.brand.toUpperCase()}
+            CREATIVE AGENCY
           </p>
-          <p className="mt-6 text-sm text-white/65">{t.footer.services}</p>
-          <p className="mt-2 text-sm text-white/65">{t.footer.slogan}</p>
+          <p lang="de" className="mt-6 text-sm text-white/65">
+            Wir machen Geschichten sichtbar.
+          </p>
         </div>
-        <div className="text-sm text-white/65">
+        <nav aria-label={t.footer.navLabel} className="text-sm text-white/65">
           <ul className="space-y-1">
-            {contactInfo.instagram && (
-              <li>
-                <a
-                  href={contactInfo.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center transition hover:text-white"
-                >
-                  Instagram
-                </a>
-              </li>
-            )}
-            <li>
-              <a
-                href={`${base}#contact`}
-                className="inline-flex min-h-11 items-center transition hover:text-white"
-              >
-                {t.footer.contact}
-              </a>
-            </li>
             <li>
               <a
                 href={`${base}/impressum`}
+                lang="de"
                 className="inline-flex min-h-11 items-center transition hover:text-white"
               >
-                {t.footer.legal}
+                Impressum
               </a>
             </li>
             <li>
               <a
                 href={`${base}/datenschutz`}
+                lang="de"
                 className="inline-flex min-h-11 items-center transition hover:text-white"
               >
-                {t.footer.privacy}
+                Datenschutz
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${base}#contact`}
+                lang="de"
+                className="inline-flex min-h-11 items-center transition hover:text-white"
+              >
+                Kontakt
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
       </div>
       <div className="container-x mt-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/40">
-          <p>
-            © {new Date().getFullYear()} FRAME NO. 9 · {t.footer.copyright}
+          <p lang="en">
+            © 2026 FRAME NO. 9 | Creative Agency
+            <br />
+            All rights reserved.
           </p>
           <a
             href="#top"

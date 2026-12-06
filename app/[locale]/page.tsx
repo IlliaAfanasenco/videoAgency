@@ -8,6 +8,7 @@ import { Hero } from "@/components/sections/Hero";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WhyFrameSection } from "@/components/sections/WhyFrameSection";
 import { FloatingCta } from "@/components/ui/FloatingCta";
@@ -27,9 +28,10 @@ export default async function Home({
       <Header t={t} locale={locale} />
       <main id="main-content" tabIndex={-1}>
         <Hero t={t} />
-        <AboutSection t={t} locale={locale} />
         <ServicesSection t={t} locale={locale} />
+        <CertificationsSection t={t} />
         <SelectedWorkSection t={t} locale={locale} />
+        <AboutSection t={t} locale={locale} />
         <ProcessSection t={t} />
         <WhyFrameSection t={t} />
         <ContactSection t={t} locale={locale} />

@@ -11,7 +11,7 @@ export function AboutSection({ t, locale }: { t: Messages; locale: Locale }) {
     <section id="about" className="overflow-x-clip pt-(--section-y)">
       <div className="container-x">
         <div data-reveal>
-          <SectionLabel index={1}>{t.about.label}</SectionLabel>
+          <SectionLabel index={3}>{t.about.label}</SectionLabel>
         </div>
         <h2
           data-reveal

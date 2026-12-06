@@ -5,7 +5,8 @@ import { isLocale, getMessages } from "@/lib/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/animation/Motion";
-import { LegalPage } from "@/components/sections/LegalPage";
+import { ImpressumPage } from "@/components/sections/ImpressumPage";
+import { impressum } from "@/data/impressum";
 
 export async function generateMetadata({
   params,
@@ -17,7 +18,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: "/impressum",
-    title: getMessages(locale).legal.impressum.title,
+    title: impressum.title,
     noindex: true,
   });
 }
@@ -34,7 +35,7 @@ export default async function Page({
     <Motion>
       <Header t={t} locale={locale} path="/impressum" />
       <div id="top" />
-      <LegalPage t={t} locale={locale} doc={t.legal.impressum} />
+      <ImpressumPage locale={locale} />
       <Footer t={t} locale={locale} />
     </Motion>
   );

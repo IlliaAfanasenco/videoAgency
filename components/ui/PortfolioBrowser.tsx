@@ -8,6 +8,7 @@ import {
   type PortfolioFilter,
   type Project,
 } from "@/data/projects";
+import { DroneCertifications } from "@/components/sections/DroneCertifications";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 
 type Active = "all" | PortfolioFilter[];
@@ -81,6 +82,9 @@ export function PortfolioBrowser({
           </button>
         ))}
       </div>
+      {active !== "all" && active.length === 1 && active[0] === "aerial" && (
+        <DroneCertifications t={t} />
+      )}
       {visible.length === 0 ? (
         <p className="border border-white/10 px-6 py-10 text-sm text-white/55">
           {t.work.gallery.emptyFiltered}
