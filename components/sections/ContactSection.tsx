@@ -3,9 +3,9 @@ import type { Locale } from "@/lib/i18n";
 import { contactInfo } from "@/data/contact";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/ui/ContactForm";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 
 export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
-  const hasInfo = contactInfo.email || contactInfo.instagram;
   return (
     <section
       id="contact"
@@ -19,37 +19,24 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
         <p className="mt-8 max-w-md text-base leading-8 text-white/65">
           {t.contact.text}
         </p>
-        {hasInfo && (
-          <div className="mt-10 border-t border-white/12 pt-6 text-sm">
-            <p className="mb-3 text-[10px] tracking-[.2em] text-white/40">
-              {t.contact.direct.toUpperCase()}
-            </p>
-            <ul className="space-y-1">
-              {contactInfo.email && (
-                <li>
-                  <a
-                    href={`mailto:${contactInfo.email}`}
-                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                  >
-                    {contactInfo.email}
-                  </a>
-                </li>
-              )}
-              {contactInfo.instagram && (
-                <li>
-                  <a
-                    href={contactInfo.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                  >
-                    {t.contact.instagram}
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-        )}
+        <div className="mt-10 border-t border-white/12 pt-6 text-sm">
+          <p className="mb-3 text-[10px] tracking-[.2em] text-white/40">
+            {t.contact.direct.toUpperCase()}
+          </p>
+          <ul className="space-y-1">
+            {contactInfo.email && (
+              <li>
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                >
+                  {contactInfo.email}
+                </a>
+              </li>
+            )}
+            <ContactLinks instagramLabel={t.contact.instagram} />
+          </ul>
+        </div>
       </div>
       {/* id: target of the floating CTA (scroll-padding on <html> keeps it clear of the header).
           Kept outside the data-reveal wrapper so its position is not offset by the reveal transform. */}

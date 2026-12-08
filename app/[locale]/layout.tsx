@@ -19,6 +19,11 @@ const geist = localFont({
   ],
   display: "swap",
   variable: "--font-geist-sans",
+  // These files hold only a few Greek glyphs, and "ω" is mapped to the "Ω" shape.
+  // Skip the Greek blocks so all Greek text comes from the fallback font.
+  declarations: [
+    { prop: "unicode-range", value: "U+0000-036F, U+0400-1EFF, U+2000-10FFFF" },
+  ],
 });
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

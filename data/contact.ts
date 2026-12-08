@@ -1,9 +1,13 @@
 /**
- * Public contact details. Intentionally empty until the client supplies them:
- * nothing is rendered (no fake links) while a value is missing.
- * Set in the deployment environment, e.g. NEXT_PUBLIC_CONTACT_EMAIL=hello@example.de
+ * Public contact details, shown in the footer and the contact section.
+ * The e-mail address comes from the deployment environment
+ * (NEXT_PUBLIC_CONTACT_EMAIL=hello@example.de); nothing is rendered while it is missing.
  */
 export const contactInfo = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || null,
+  phone: { display: "+49 176 57600686", href: "tel:+4917657600686" },
+  instagram: {
+    handle: "@frameno9.agency",
+    url: "https://www.instagram.com/frameno9.agency/",
+  },
 };

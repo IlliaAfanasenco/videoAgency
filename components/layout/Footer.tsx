@@ -1,12 +1,13 @@
 import type { Messages } from "@/messages/de";
 import type { Locale } from "@/lib/i18n";
 import { Logo } from "@/components/ui/Logo";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 
 export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
   const base = `/${locale}`;
   return (
     <footer className="border-t border-white/10 py-10 lg:py-14">
-      <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr]">
+      <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr_auto]">
         <div>
           <a href={base} aria-label="FRAME NO. 9 Home">
             <Logo variant="stack" />
@@ -49,6 +50,9 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
             </li>
           </ul>
         </nav>
+        <ul className="space-y-1 text-sm text-white/65">
+          <ContactLinks instagramLabel={t.contact.instagram} />
+        </ul>
       </div>
       <div className="container-x mt-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/40">
