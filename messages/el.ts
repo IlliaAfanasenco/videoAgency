@@ -161,6 +161,8 @@ export const el: Messages = {
     direct: "Επικοινωνήστε μαζί μας",
     email: "Email",
     instagram: "Instagram",
+    whatsappNote: "Μόνο μηνύματα μέσω WhatsApp – όχι κλήσεις",
+    whatsappButton: "Στείλτε μας μήνυμα στο WhatsApp",
     form: {
       name: "Ονοματεπώνυμο",
       company: "Εταιρεία",

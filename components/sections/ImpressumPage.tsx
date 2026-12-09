@@ -1,14 +1,25 @@
 import type { Locale } from "@/lib/i18n";
 import { impressum } from "@/data/impressum";
+import { contactInfo } from "@/data/contact";
+import { WhatsAppIcon } from "@/components/ui/ContactLinks";
 import { Fragment } from "react";
 import { Heading } from "@/components/ui/SectionLabel";
 
-const LINK = /(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
+const { whatsapp } = contactInfo;
+const LINK = new RegExp(
+  `(https?://[^\\s]+|[\\w.+-]+@[\\w-]+\\.[\\w.-]+|${whatsapp.display.replace("+", "\\+")})`,
+  "g",
+);
 
 function linkify(text: string) {
   return text.split(LINK).map((part, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
-    const href = part.includes("@") ? `mailto:${part}` : part;
+    const isPhone = part === whatsapp.display;
+    const href = isPhone
+      ? whatsapp.url
+      : part.includes("@")
+        ? `mailto:${part}`
+        : part;
     return (
       <a
         key={i}
@@ -18,6 +29,11 @@ function linkify(text: string) {
           : {})}
         className="underline decoration-white/30 underline-offset-4 transition hover:text-white"
       >
+        {isPhone && (
+          <span className="mr-1.5 inline-block align-[-3px]">
+            <WhatsAppIcon />
+          </span>
+        )}
         {part}
       </a>
     );

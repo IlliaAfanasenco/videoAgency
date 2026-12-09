@@ -23,7 +23,7 @@ export const impressum: { title: string; sections: ImpressumSection[] } = {
     {
       heading: "Kontakt",
       paragraphs: [
-        "Telefon: +49 176 57600686\nE-Mail: studio@frame-no9.com\nWebsite: https://www.frame-no9.com",
+        "Telefon: +49 176 57600686\nNur WhatsApp-Nachrichten – keine Anrufe\nE-Mail: studio@frame-no9.com\nWebsite: https://www.frame-no9.com",
       ],
     },
     {

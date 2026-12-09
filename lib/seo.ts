@@ -39,6 +39,8 @@ export function pageMetadata({
   return {
     title: fullTitle,
     description: desc,
+    // Stops iOS from turning the WhatsApp-only number into a call link.
+    formatDetection: { telephone: false },
     ...(siteOrigin
       ? {
           metadataBase: new URL(siteOrigin),

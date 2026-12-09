@@ -39,7 +39,7 @@ npm start
 Nothing below is invented; empty places render nothing or an honest empty state.
 
 - **Portfolio**: `published` in `data/projects.ts` is empty. Add one object per confirmed project (see the comment there) and put files in `public/portfolio/`. `NEXT_PUBLIC_PORTFOLIO_DEMO=1` shows labelled demo tiles for layout testing only.
-- **Contact details**: phone and Instagram are set in `data/contact.ts`; set `NEXT_PUBLIC_CONTACT_EMAIL` for the public e-mail address.
+- **Contact details**: e-mail, WhatsApp number and Instagram are set in `data/contact.ts`. The number is for WhatsApp messages only, so it is never linked with `tel:`.
 - **Legal pages**: Impressum and Datenschutz need operator data and reviewed legal text.
 - **Service media**: entries with `placeholder: true` in `data/services.ts` borrow footage from other categories until original material exists.
 - **Allgemeinpraxis — Meckenbeuren**: prepared in `data/cases.ts` (`published: false`); add real media/brief/results, then remove the flag.

@@ -2,17 +2,37 @@ import type { ReactNode } from "react";
 import { contactInfo } from "@/data/contact";
 
 /**
- * Phone and Instagram list items, shared by the footer and the contact section.
+ * E-mail, WhatsApp and Instagram list items, shared by the footer and the contact section.
  * Render inside a <ul>.
  */
-export function ContactLinks({ instagramLabel }: { instagramLabel: string }) {
-  const { phone, instagram } = contactInfo;
+export function ContactLinks({
+  instagramLabel,
+  whatsappNote,
+}: {
+  instagramLabel: string;
+  whatsappNote: string;
+}) {
+  const { email, whatsapp, instagram } = contactInfo;
   return (
     <>
       <li>
-        <ContactLink href={phone.href} icon={<PhoneIcon />}>
-          {phone.display}
+        <ContactLink href={`mailto:${email}`} icon={<MailIcon />}>
+          {email}
         </ContactLink>
+      </li>
+      <li>
+        <ContactLink
+          href={whatsapp.url}
+          icon={<WhatsAppIcon />}
+          label={`WhatsApp: ${whatsapp.display}`}
+          external
+        >
+          {whatsapp.display}
+        </ContactLink>
+        {/* Indented to line up with the number: icon circle (size-9) + gap-3. */}
+        <p className="-mt-1 mb-2 max-w-64 text-balance pl-12 text-[11px] leading-5 text-white/45">
+          {whatsappNote}
+        </p>
       </li>
       <li>
         <ContactLink
@@ -68,10 +88,20 @@ const iconProps = {
   className: "size-4",
 } as const;
 
-function PhoneIcon() {
+function MailIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M5 4h3.5l1.7 4.5-2.3 1.6a12 12 0 0 0 6 6l1.6-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4Z" />
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+export function WhatsAppIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.2l-4.5 1.3Z" />
+      <path d="M9 8.2c.3-.4 1-.4 1.2 0l.8 1.8-.8 1a6 6 0 0 0 2.8 2.8l1-.8 1.8.8c.4.2.4.9 0 1.2-.6.7-1.6 1-2.5.7-2.5-.8-4.2-2.5-5-5-.3-.9 0-1.9.7-2.5Z" />
     </svg>
   );
 }

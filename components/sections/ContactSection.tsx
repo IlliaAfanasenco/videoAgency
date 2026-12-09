@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { contactInfo } from "@/data/contact";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { ContactLinks } from "@/components/ui/ContactLinks";
+import { ContactLinks, WhatsAppIcon } from "@/components/ui/ContactLinks";
 
 export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
   return (
@@ -24,18 +24,20 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
             {t.contact.direct.toUpperCase()}
           </p>
           <ul className="space-y-1">
-            {contactInfo.email && (
-              <li>
-                <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                >
-                  {contactInfo.email}
-                </a>
-              </li>
-            )}
-            <ContactLinks instagramLabel={t.contact.instagram} />
+            <ContactLinks
+              instagramLabel={t.contact.instagram}
+              whatsappNote={t.contact.whatsappNote}
+            />
           </ul>
+          <a
+            href={contactInfo.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full border border-white/30 px-6 py-3 text-xs transition duration-300 hover:border-gold hover:text-gold"
+          >
+            <WhatsAppIcon />
+            {t.contact.whatsappButton}
+          </a>
         </div>
       </div>
       {/* id: target of the floating CTA (scroll-padding on <html> keeps it clear of the header).

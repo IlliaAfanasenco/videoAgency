@@ -159,6 +159,8 @@ export const uk: Messages = {
     direct: "Зв’яжіться з нами",
     email: "Ел. пошта",
     instagram: "Instagram",
+    whatsappNote: "Лише повідомлення у WhatsApp — без дзвінків",
+    whatsappButton: "Написати у WhatsApp",
     form: {
       name: "Ім’я та прізвище",
       company: "Компанія",

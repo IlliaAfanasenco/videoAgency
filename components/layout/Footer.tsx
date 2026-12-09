@@ -51,7 +51,10 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
           </ul>
         </nav>
         <ul className="space-y-1 text-sm text-white/65">
-          <ContactLinks instagramLabel={t.contact.instagram} />
+          <ContactLinks
+            instagramLabel={t.contact.instagram}
+            whatsappNote={t.contact.whatsappNote}
+          />
         </ul>
       </div>
       <div className="container-x mt-10">

@@ -157,6 +157,8 @@ export const en: Messages = {
     direct: "Get in touch",
     email: "Email",
     instagram: "Instagram",
+    whatsappNote: "WhatsApp messages only – no calls",
+    whatsappButton: "Message us on WhatsApp",
     form: {
       name: "Full name",
       company: "Company",

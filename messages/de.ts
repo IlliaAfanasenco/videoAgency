@@ -157,6 +157,8 @@ export const de = {
     direct: "Direkt erreichbar",
     email: "E-Mail",
     instagram: "Instagram",
+    whatsappNote: "Nur WhatsApp-Nachrichten – keine Anrufe",
+    whatsappButton: "Auf WhatsApp schreiben",
     form: {
       name: "Name und Nachname",
       company: "Unternehmen",
