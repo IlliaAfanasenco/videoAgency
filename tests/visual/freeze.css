@@ -1,0 +1,7 @@
+/* Screenshots only: a playing film or an endlessly spinning drone never looks the same twice.
+   The poster under every film stays visible, so layout and framing are still compared. */
+video,
+[data-drone],
+[data-drone-follow] {
+  visibility: hidden !important;
+}
