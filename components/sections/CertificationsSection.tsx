@@ -24,7 +24,10 @@ export function CertificationsSection({ t }: { t: Messages }) {
         </h2>
         <ul className="mt-7 grid gap-5 sm:grid-cols-3 sm:gap-8 lg:mt-0 lg:gap-12">
           {items.map((label, i) => (
-            <li key={label} className="flex items-center gap-4 sm:max-w-[13rem]">
+            <li
+              key={label}
+              className="flex items-center gap-4 sm:max-w-[13rem]"
+            >
               <CertIcon kind={icons[i]} />
               <span className="text-sm leading-6 text-white/70">{label}</span>
             </li>

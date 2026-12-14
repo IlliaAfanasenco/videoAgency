@@ -1,20 +1,17 @@
-import type { Locale } from "@/lib/i18n";
-import type { PortfolioFilter } from "@/data/projects";
+import type { Locale, Localized } from "@/lib/locales";
+import { getMessages } from "@/lib/i18n";
+import type { PortfolioFilter } from "@/data/portfolio-filters";
 
-type Localized<T> = Record<Locale, T>;
-
-/** Stable ids. Projects, pricing and the contact form refer to these. Order = display order (client-approved). */
-export const serviceIds = [
-  "social-media-strategy",
-  "content-creation",
-  "drone-aerial",
-  "photo-video",
-  "hotels-hospitality",
-  "weddings-events",
-  "business-commercial",
-  "tourism-destination",
-] as const;
-export type ServiceId = (typeof serviceIds)[number];
+/** Stable ids. Projects, pricing and the contact form refer to these. */
+export type ServiceId =
+  | "social-media-strategy"
+  | "content-creation"
+  | "drone-aerial"
+  | "photo-video"
+  | "hotels-hospitality"
+  | "weddings-events"
+  | "business-commercial"
+  | "tourism-destination";
 
 export type Service = {
   id: ServiceId;
@@ -38,19 +35,24 @@ export type Service = {
   filters: PortfolioFilter[];
 };
 
-const en = (title: string) => ({ de: title, en: title, uk: title, el: title });
+const title = (id: ServiceId): Localized<string> => ({
+  de: getMessages("de").contact.form.types[id],
+  en: getMessages("en").contact.form.types[id],
+  uk: getMessages("uk").contact.form.types[id],
+  el: getMessages("el").contact.form.types[id],
+});
 
 export const services: Service[] = [
   {
     id: "social-media-strategy",
     slug: "social-media-strategy",
-    title: { ...en("Social Media & Strategy"), de: "Social Media & Strategie" },
+    title: title("social-media-strategy"),
     short: "Social Media",
     description: {
       de: "Wir entwickeln Strategien, erstellen relevanten Content und stärken die digitale Präsenz deiner Marke.",
       en: "We develop strategies, create relevant content and strengthen your brand's digital presence.",
       uk: "Ми розробляємо стратегії, створюємо релевантний контент і посилюємо цифрову присутність вашого бренду.",
-      el: "Αναπτύσσουμε στρατηγικές, δημιουργούμε σχετικό περιεχόμενο και ενισχύουμε την ψηφιακή παρουσία του brand σας.",
+      el: "Αναπτύσσουμε στρατηγικές, δημιουργούμε σχετικό περιεχόμενο και ενισχύουμε την ψηφιακή παρουσία της επωνυμίας σας.",
     },
     image: "/portfolio/covers/s-social.webp",
     video: "/portfolio/loops/s-social.mp4",
@@ -61,13 +63,13 @@ export const services: Service[] = [
   {
     id: "content-creation",
     slug: "content-creation",
-    title: en("Content Creation"),
+    title: title("content-creation"),
     short: "Content Creation",
     description: {
       de: "Kreative Ideen. Starke Bilder. Individueller Content, der Aufmerksamkeit schafft und verbindet.",
-      en: "Creative ideas. Strong visuals. Individual content that attracts attention and connects.",
-      uk: "Креативні ідеї. Сильні візуальні образи. Індивідуальний контент, який привертає увагу та об'єднує.",
-      el: "Δημιουργικές ιδέες. Δυνατές εικόνες. Εξατομικευμένο περιεχόμενο που τραβά την προσοχή και συνδέει.",
+      en: "Creative ideas. Strong visuals. Tailored content that draws attention and engages your audience.",
+      uk: "Креативні ідеї. Сильні візуальні образи. Контент, створений для вас, привертає увагу й залучає аудиторію.",
+      el: "Δημιουργικές ιδέες. Δυνατές εικόνες. Εξατομικευμένο περιεχόμενο που τραβά την προσοχή και φέρνει το κοινό πιο κοντά.",
     },
     image: "/portfolio/covers/s-content.webp",
     video: "/portfolio/loops/s-content.mp4",
@@ -78,7 +80,7 @@ export const services: Service[] = [
   {
     id: "drone-aerial",
     slug: "drone-aerial",
-    title: en("Drone & Aerial Production"),
+    title: title("drone-aerial"),
     short: "Drone & Aerial",
     description: {
       de: "Professionelle Luftaufnahmen und außergewöhnliche Perspektiven für anspruchsvolle Projekte.",
@@ -95,10 +97,7 @@ export const services: Service[] = [
   {
     id: "photo-video",
     slug: "photo-video-production",
-    title: {
-      ...en("Photography & Film Production"),
-      de: "Fotografie & Filmproduktion",
-    },
+    title: title("photo-video"),
     short: "Photo & Film",
     description: {
       de: "Authentische Fotografie und cineastische Filme, die Geschichten erzählen und Emotionen transportieren.",
@@ -115,7 +114,7 @@ export const services: Service[] = [
   {
     id: "hotels-hospitality",
     slug: "hotels-hospitality",
-    title: en("Hotels & Hospitality"),
+    title: title("hotels-hospitality"),
     short: "Hotels",
     description: {
       de: "Wir machen Atmosphäre sichtbar und schaffen visuelle Erlebnisse, die Gäste inspirieren.",
@@ -132,7 +131,7 @@ export const services: Service[] = [
   {
     id: "weddings-events",
     slug: "weddings-events",
-    title: en("Weddings & Events"),
+    title: title("weddings-events"),
     short: "Weddings & Events",
     description: {
       de: "Besondere Momente. Echte Emotionen. Erinnerungen, die bleiben.",
@@ -149,13 +148,13 @@ export const services: Service[] = [
   {
     id: "business-commercial",
     slug: "business-commercial",
-    title: en("Business & Commercial"),
+    title: title("business-commercial"),
     short: "Business",
     description: {
       de: "Individuelle Werbefilme und visuelle Kampagnen, die Unternehmen und Marken wirkungsvoll präsentieren.",
       en: "Custom commercials and visual campaigns that present companies and brands with impact.",
       uk: "Індивідуальні рекламні фільми та візуальні кампанії, що ефектно презентують компанії та бренди.",
-      el: "Εξατομικευμένες διαφημιστικές ταινίες και οπτικές καμπάνιες που παρουσιάζουν αποτελεσματικά εταιρείες και brands.",
+      el: "Εξατομικευμένες διαφημιστικές ταινίες και οπτικές καμπάνιες που παρουσιάζουν αποτελεσματικά εταιρείες και επωνυμίες.",
     },
     image: "/portfolio/covers/s-business.webp",
     video: "/portfolio/loops/s-business.mp4",
@@ -166,13 +165,13 @@ export const services: Service[] = [
   {
     id: "tourism-destination",
     slug: "tourism-destination-marketing",
-    title: en("Tourism & Destination Marketing"),
+    title: title("tourism-destination"),
     short: "Tourism",
     description: {
       de: "Wir erzählen die Geschichten besonderer Orte und machen Destinationen emotional erlebbar.",
       en: "We tell the stories of special places and make destinations emotionally tangible.",
-      uk: "Ми розповідаємо історії особливих місць і робимо напрями емоційно відчутними.",
-      el: "Αφηγούμαστε τις ιστορίες ξεχωριστών τόπων και κάνουμε τους προορισμούς συναισθηματικά βιωματικούς.",
+      uk: "Ми розповідаємо історії особливих місць і передаємо їхню атмосферу.",
+      el: "Αφηγούμαστε τις ιστορίες ξεχωριστών τόπων και μεταφέρουμε την ατμόσφαιρά τους.",
     },
     image: "/portfolio/covers/s-tourism.webp",
     video: "/portfolio/loops/s-tourism.mp4",

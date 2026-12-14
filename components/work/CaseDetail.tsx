@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { formatPrice, type PublishedCase } from "@/data/cases";
 import { getService } from "@/data/services";
 import { Button } from "@/components/ui/Button";
@@ -80,7 +80,7 @@ export function CaseDetail({
         <dl className="grid grid-cols-2 gap-6 lg:grid-cols-5">
           <Fact label={d.project}>{item.client ?? item.title}</Fact>
           <Fact label={d.services}>
-            {item.services.map((id) => getService(id).title).join(", ")}
+            {item.services.map((id) => getService(id).title[locale]).join(", ")}
           </Fact>
           {item.location && (
             <Fact label={d.location}>{item.location[locale]}</Fact>

@@ -1,5 +1,5 @@
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { Logo } from "@/components/ui/Logo";
 import { ContactLinks } from "@/components/ui/ContactLinks";
 
@@ -9,14 +9,14 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
     <footer className="border-t border-white/10 py-10 lg:py-14">
       <div className="container-x grid gap-10 md:grid-cols-[1.6fr_1fr_auto]">
         <div>
-          <a href={base} aria-label="FRAME NO. 9 Home">
+          <a href={base} aria-label={`FRAME NO. 9 – ${t.nav.home}`}>
             <Logo variant="stack" />
           </a>
-          <p className="mt-5 text-[10px] tracking-[.2em] text-white/45">
-            CREATIVE AGENCY
+          <p className="mt-5 text-[10px] uppercase tracking-[.2em] text-white/50">
+            {t.footer.agency}
           </p>
-          <p lang="de" className="mt-6 text-sm text-white/65">
-            Wir machen Geschichten sichtbar.
+          <p className="mt-6 text-sm text-white/65">
+            {t.about.title}
           </p>
         </div>
         <nav aria-label={t.footer.navLabel} className="text-sm text-white/65">
@@ -24,28 +24,26 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
             <li>
               <a
                 href={`${base}/impressum`}
-                lang="de"
+                hrefLang="de"
                 className="inline-flex min-h-11 items-center transition hover:text-white"
               >
-                Impressum
+                {t.footer.legal}
               </a>
             </li>
             <li>
               <a
                 href={`${base}/datenschutz`}
-                lang="de"
                 className="inline-flex min-h-11 items-center transition hover:text-white"
               >
-                Datenschutz
+                {t.footer.privacy}
               </a>
             </li>
             <li>
               <a
                 href={`${base}#contact`}
-                lang="de"
                 className="inline-flex min-h-11 items-center transition hover:text-white"
               >
-                Kontakt
+                {t.footer.contact}
               </a>
             </li>
           </ul>
@@ -58,11 +56,11 @@ export function Footer({ t, locale }: { t: Messages; locale: Locale }) {
         </ul>
       </div>
       <div className="container-x mt-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/40">
-          <p lang="en">
-            © 2026 FRAME NO. 9 | Creative Agency
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/50">
+          <p>
+            © 2026 FRAME NO. 9 | {t.footer.agency}
             <br />
-            All rights reserved.
+            {t.footer.copyright}
           </p>
           <a
             href="#top"

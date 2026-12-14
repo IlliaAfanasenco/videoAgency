@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { isLocale, getMessages } from "@/lib/i18n";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { getMessages } from "@/lib/i18n";
+import { isLocale } from "@/lib/locales";
+import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 
 export async function generateMetadata({
@@ -40,9 +39,7 @@ export default async function AboutPage({
   const t = getMessages(locale);
   const a = t.about;
   return (
-    <Motion>
-      <Header t={t} locale={locale} path="/about" />
-      <div id="top" />
+    <PageShell locale={locale} path="/about">
       <main id="main-content" tabIndex={-1} className="overflow-x-clip">
         <section className="container-x pb-12 pt-(--page-top) lg:pb-20">
           <div className="grid gap-x-16 gap-y-7 lg:grid-cols-12 lg:[grid-template-rows:1fr_auto_auto_1fr] lg:gap-y-0">
@@ -80,7 +77,10 @@ export default async function AboutPage({
               className="max-lg:order-first lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:pb-8"
             >
               <p className="mb-5 flex items-center gap-4 text-xs uppercase tracking-[.18em] text-gold lg:mb-7">
-                <span aria-hidden="true" className="h-px w-10 bg-gold/60 sm:w-16" />
+                <span
+                  aria-hidden="true"
+                  className="h-px w-10 bg-gold/60 sm:w-16"
+                />
                 {a.label}
               </p>
               <h1 className="text-[clamp(2.5rem,5.2vw,5.2rem)] font-light leading-[1.02] tracking-[-.055em] [text-wrap:balance]">
@@ -111,7 +111,6 @@ export default async function AboutPage({
           </div>
         </section>
       </main>
-      <Footer t={t} locale={locale} />
-    </Motion>
+    </PageShell>
   );
 }

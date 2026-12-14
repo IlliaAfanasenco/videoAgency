@@ -8,7 +8,6 @@ import {
   useInlinePlayer,
 } from "@/components/ui/InlineVideo";
 import type { Service } from "@/data/services";
-import type { Locale } from "@/lib/i18n";
 
 /**
  * Cinematic card whose frame follows the film's own aspect ratio (9:16 or 16:9): preview loop, cover and the
@@ -18,25 +17,26 @@ import type { Locale } from "@/lib/i18n";
  */
 export function ServiceCard({
   service,
+  title,
+  description,
   index,
-  locale,
   href,
   portfolio,
   play,
   close,
   className = "",
 }: {
-  service: Service;
+  service: Pick<Service, "image" | "video" | "film" | "orientation">;
+  title: string;
+  description: string;
   index: number;
-  locale: Locale;
   href: string;
   portfolio: string;
   play: string;
   close: string;
   className?: string;
 }) {
-  const { playing, start, stop } = useInlinePlayer();
-  const title = service.title[locale];
+  const { playing, start, stop, playButton } = useInlinePlayer();
   const aspect =
     service.orientation === "portrait" ? "aspect-[9/16]" : "aspect-video";
   return (
@@ -67,6 +67,7 @@ export function ServiceCard({
         </span>
         {!playing && (
           <PlayButton
+            ref={playButton}
             onClick={start}
             label={`${play}: ${title}`}
             className={`absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${service.orientation === "portrait" ? "xl:top-[32%]" : "xl:left-auto xl:right-6 xl:top-6 xl:size-14 xl:translate-x-0 xl:translate-y-0"}`}
@@ -88,7 +89,7 @@ export function ServiceCard({
           {title}
         </h3>
         <p className="mt-3 block max-w-md text-sm leading-6 text-white/75">
-          {service.description[locale]}
+          {description}
         </p>
         <Link
           href={href}

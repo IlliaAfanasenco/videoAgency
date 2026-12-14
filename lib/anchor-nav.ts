@@ -1,3 +1,4 @@
+import { takeLocaleScroll } from "@/lib/locale-scroll";
 import { ScrollTrigger } from "@/lib/gsap";
 import { scrollToY, targetScrollTop } from "@/lib/scroll";
 
@@ -24,16 +25,22 @@ export function initAnchorNav(): () => void {
   const align = (el: Element) => scrollToY(targetScrollTop(el), true);
 
   let release: (() => void) | null = null;
-  const lock = (el: Element) => {
+  const lock = (realign: () => void) => {
     release?.();
-    const realign = () => align(el);
-    const ro = new ResizeObserver(realign);
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(realign);
+    };
+    const ro = new ResizeObserver(schedule);
     ro.observe(document.body);
-    ScrollTrigger.addEventListener("refresh", realign);
+    ScrollTrigger.addEventListener("refresh", schedule);
+    schedule();
     const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
     const stop = () => {
+      cancelAnimationFrame(frame);
       ro.disconnect();
-      ScrollTrigger.removeEventListener("refresh", realign);
+      ScrollTrigger.removeEventListener("refresh", schedule);
       inputs.forEach((n) => window.removeEventListener(n, stop));
       if (release === stop) release = null;
     };
@@ -50,23 +57,26 @@ export function initAnchorNav(): () => void {
     Promise.all([document.fonts?.ready, loaded]).then(() => {
       if (release !== stop) return; // user already took over
       ScrollTrigger.refresh();
-      align(el);
+      schedule();
       // Not released here: ScrollTrigger runs its own refresh after "load", which can still move
       // the target. The lock ends on the first user input (or the next navigation).
     });
   };
 
   const previousRestoration = history.scrollRestoration;
+  const restored = takeLocaleScroll();
   const initial = resolve(location.hash);
-  if (initial) {
+  const position = restored ?? (initial && (() => targetScrollTop(initial)));
+  if (position) {
     history.scrollRestoration = "manual";
     ScrollTrigger.refresh();
-    align(initial);
-    lock(initial);
+    const realign = () => scrollToY(position(), true);
+    realign();
+    lock(realign);
   }
 
   const go = (el: HTMLElement, url: URL) => {
-    const run = () => {
+    const run = (immediate: boolean) => {
       release?.();
       if (location.hash !== url.hash)
         history.pushState(
@@ -74,17 +84,23 @@ export function initAnchorNav(): () => void {
           "",
           url.pathname + url.search + url.hash,
         );
-      scrollToY(targetScrollTop(el), false);
+      scrollToY(targetScrollTop(el), immediate);
       // Contact: move keyboard/screen-reader focus into the form (no scroll, no visible ring).
       if (el.id === "contact")
         document.getElementById("contact-form")?.focus({ preventScroll: true });
+      // "Skip to content" and the like: taking over the click also took away the browser's focus move.
+      else if (el.tabIndex === -1 && el.hasAttribute("tabindex"))
+        el.focus({ preventScroll: true });
     };
-    // The mobile menu is a modal <dialog> that locks body scroll: scroll once it has closed.
+    // The mobile menu is a modal <dialog> that locks body scroll: scroll once it has closed. The menu covered
+    // the page, so jump there: in WebKit (iPhone-sized, Playwright) a smooth Lenis scroll started as the
+    // dialog closes stopped for good part-way through the pinned sections.
     const menu = document.getElementById(
       "mobile-menu",
     ) as HTMLDialogElement | null;
-    if (menu?.open) menu.addEventListener("close", run, { once: true });
-    else run();
+    if (menu?.open)
+      menu.addEventListener("close", () => run(true), { once: true });
+    else run(false);
   };
 
   const onClick = (e: MouseEvent) => {

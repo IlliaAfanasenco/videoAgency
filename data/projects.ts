@@ -1,27 +1,10 @@
-import type { Locale } from "@/lib/i18n";
-import type { ServiceId } from "@/data/services";
-
-type Localized<T> = Record<Locale, T>;
-
-/** Portfolio filter ids, in the client-approved order (labels: messages `portfolio.filters`). */
-export const portfolioFilters = [
-  "commercial",
-  "hotels",
-  "tourism",
-  "events",
-  "weddings",
-  "photography",
-  "social",
-  "aerial",
-] as const;
-export type PortfolioFilter = (typeof portfolioFilters)[number];
-
-export const isPortfolioFilter = (v: string): v is PortfolioFilter =>
-  (portfolioFilters as readonly string[]).includes(v);
+import type { Locale, Localized } from "@/lib/locales";
+import type { PortfolioFilter } from "@/data/portfolio-filters";
+import { getService, type ServiceId } from "@/data/services";
 
 export type Photo = { src: string; thumb: string; width: number; height: number };
 
-export type Project = {
+type Project = {
   id: string;
   /** Portfolio categories (a project may belong to several). */
   categories: PortfolioFilter[];
@@ -30,16 +13,38 @@ export type Project = {
   title: Localized<string>;
   location?: Localized<string>;
   description: Localized<string>;
-  kind: "video" | "photo";
   orientation: "landscape" | "portrait";
   /** Unique cover (video poster, or first photo). */
   cover: string;
-  /** Optimised H.264 MP4. Only requested after Play is pressed. */
-  video?: string;
-  photos?: Photo[];
   featured: boolean;
   /** Lower numbers come first. */
   order: number;
+} & (
+  | {
+      kind: "video";
+      /** Optimised H.264 MP4. Only requested after Play is pressed. */
+      video: string;
+    }
+  | { kind: "photo"; photos: Photo[] }
+);
+
+/** What a project card shows, in one language: the only project data that is sent to the browser. */
+export type ProjectView = {
+  id: string;
+  categories: PortfolioFilter[];
+  title: string;
+  location?: string;
+  description: string;
+  /** Service titles, ready to print. */
+  services: string;
+  media:
+    | {
+        kind: "video";
+        src: string;
+        poster: string;
+        orientation: "landscape" | "portrait";
+      }
+    | { kind: "photo"; photos: Photo[] };
 };
 
 const t = (de: string, en: string, uk: string, el: string): Localized<string> => ({
@@ -298,8 +303,8 @@ const published: Project[] = [
     description: t(
       "Ein atmosphärischer Werbefilm, der Genuss, Ambiente und mediterranes Lebensgefühl verbindet.",
       "An atmospheric commercial that combines enjoyment, ambience and the Mediterranean way of life.",
-      "Атмосферний рекламний фільм, що поєднує задоволення, ambience та середземноморський стиль життя.",
-      "Μια ατμοσφαιρική διαφημιστική ταινία που συνδυάζει απόλαυση, ambiance και μεσογειακό τρόπο ζωής.",
+      "Атмосферний рекламний фільм, що поєднує насолоду, затишок і середземноморський стиль життя.",
+      "Μια ατμοσφαιρική διαφημιστική ταινία που συνδυάζει απόλαυση, όμορφο περιβάλλον και μεσογειακό τρόπο ζωής.",
     ),
     kind: "video",
     orientation: "portrait",
@@ -420,5 +425,24 @@ const published: Project[] = [
 
 const all = [...published].sort((a, b) => a.order - b.order);
 
-export const getProjects = () => all;
-export const getFeaturedProjects = () => all.filter((p) => p.featured);
+const view = (p: Project, locale: Locale): ProjectView => ({
+  id: p.id,
+  categories: p.categories,
+  title: p.title[locale],
+  location: p.location?.[locale],
+  description: p.description[locale],
+  services: p.services.map((id) => getService(id).title[locale]).join(" · "),
+  media:
+    p.kind === "video"
+      ? {
+          kind: "video",
+          src: p.video,
+          poster: p.cover,
+          orientation: p.orientation,
+        }
+      : { kind: "photo", photos: p.photos },
+});
+
+export const getProjects = (locale: Locale) => all.map((p) => view(p, locale));
+export const getFeaturedProjects = (locale: Locale) =>
+  all.filter((p) => p.featured).map((p) => view(p, locale));

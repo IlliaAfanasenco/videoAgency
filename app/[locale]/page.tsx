@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { isLocale, getMessages } from "@/lib/i18n";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { getMessages } from "@/lib/i18n";
+import { isLocale } from "@/lib/locales";
+import { PageShell } from "@/components/layout/PageShell";
+import { DroneFollow } from "@/components/animation/DroneFollow";
 import { Preloader, PreloaderBoot } from "@/components/ui/Preloader";
 import { Hero } from "@/components/sections/Hero";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
@@ -13,6 +13,9 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WhyFrameSection } from "@/components/sections/WhyFrameSection";
 import { FloatingCta } from "@/components/ui/FloatingCta";
 import { ContactSection } from "@/components/sections/ContactSection";
+// Only the four languages: any other first segment is a 404 without being rendered (and cached) on demand.
+export const dynamicParams = false;
+
 export default async function Home({
   params,
 }: {
@@ -22,10 +25,9 @@ export default async function Home({
   if (!isLocale(locale)) notFound();
   const t = getMessages(locale);
   return (
-    <Motion>
+    <PageShell locale={locale}>
       <PreloaderBoot />
-      <Preloader />
-      <Header t={t} locale={locale} />
+      <Preloader label={t.preloader} />
       <main id="main-content" tabIndex={-1}>
         <Hero t={t} />
         <ServicesSection t={t} locale={locale} />
@@ -36,8 +38,8 @@ export default async function Home({
         <WhyFrameSection t={t} />
         <ContactSection t={t} locale={locale} />
       </main>
-      <Footer t={t} locale={locale} />
+      <DroneFollow />
       <FloatingCta label={t.floatingCta} />
-    </Motion>
+    </PageShell>
   );
 }

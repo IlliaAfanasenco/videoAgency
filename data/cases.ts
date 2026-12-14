@@ -1,7 +1,5 @@
-import { intlLocales, type Locale } from "@/lib/i18n";
+import { intlLocales, type Locale, type Localized } from "@/lib/locales";
 import type { ServiceId } from "@/data/services";
-
-type Localized<T> = Record<Locale, T>;
 
 /**
  * CASE STUDIES.
@@ -58,12 +56,7 @@ export type CaseStudy = {
 
 export type PublishedCase = CaseStudy & { image: string };
 
-export const sample = (c: Omit<CaseStudy, "mock"> & { image: string }): CaseStudy => ({
-  ...c,
-  mock: true,
-});
-
-export const cases: CaseStudy[] = [
+const cases: CaseStudy[] = [
   /**
    * REAL PROJECT, material pending. work for a medical practice.
    * Fill in photos/videos, brief, delivered services and results when the client provides them,
@@ -92,8 +85,6 @@ const isPublished = (c: CaseStudy): c is PublishedCase =>
 export const getCases = (): PublishedCase[] => cases.filter(isPublished);
 export const getCase = (slug: string) =>
   getCases().find((c) => c.slug === slug);
-/** Entries still waiting for material (for the content checklist). */
-export const getPendingCases = () => cases.filter((c) => !isPublished(c));
 
 export const formatPrice = (amount: number, locale: Locale) =>
   `${new Intl.NumberFormat(intlLocales[locale]).format(amount)} €`;

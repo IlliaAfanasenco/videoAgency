@@ -1,8 +1,11 @@
 import { notFound, redirect } from "next/navigation";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/locales";
 import { getServiceBySlug, portfolioHref, services } from "@/data/services";
 
 type Params = Promise<{ locale: string; slug: string }>;
+
+// Anything not listed below is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>

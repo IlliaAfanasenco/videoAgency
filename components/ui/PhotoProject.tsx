@@ -39,10 +39,20 @@ export function PhotoProject({
         />
         {n > 1 && (
           <>
-            <button type="button" aria-label={labels.prev} onClick={() => go(-1)} className={`${btn} left-3`}>
+            <button
+              type="button"
+              aria-label={labels.prev}
+              onClick={() => go(-1)}
+              className={`${btn} left-3`}
+            >
               ←
             </button>
-            <button type="button" aria-label={labels.next} onClick={() => go(1)} className={`${btn} right-3`}>
+            <button
+              type="button"
+              aria-label={labels.next}
+              onClick={() => go(1)}
+              className={`${btn} right-3`}
+            >
               →
             </button>
             <span className="absolute bottom-3 right-3 z-10 text-[10px] tabular-nums tracking-[.2em] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,.8)]">
@@ -63,7 +73,13 @@ export function PhotoProject({
                 className={`block size-14 overflow-hidden border transition ${idx === i ? "border-gold" : "border-white/15 opacity-60 hover:opacity-100"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                <img
+                  src={p.thumb}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
               </button>
             </li>
           ))}

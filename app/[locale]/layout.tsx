@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
-import { isLocale, locales, getMessages } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
 import "../globals.css";
 const geist = localFont({

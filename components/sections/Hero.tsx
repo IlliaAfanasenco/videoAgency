@@ -18,7 +18,7 @@ export function Hero({ t }: { t: Messages }) {
       <div className="absolute inset-0 -z-20 bg-linear-to-t from-[#050505] via-transparent to-black/20" />
       <div className="absolute inset-x-0 top-0 -z-20 h-40 bg-linear-to-b from-black/55 to-transparent" />
       <svg
-        data-hero-svg="desktop"
+        data-hero-svg
         aria-hidden="true"
         viewBox="0 0 1440 900"
         className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full lg:block"
@@ -119,7 +119,7 @@ export function Hero({ t }: { t: Messages }) {
           href="#services"
           className="flex items-center gap-4 text-[9px] uppercase"
         >
-          Scroll <span className="text-xl">↓</span>
+          {t.hero.scroll} <span className="text-xl">↓</span>
         </a>
       </div>
     </section>

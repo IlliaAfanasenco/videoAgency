@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { isLocale, locales, getMessages } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/locales";
 import { getCase, getCases } from "@/data/cases";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { PageShell } from "@/components/layout/PageShell";
 import { CaseDetail } from "@/components/work/CaseDetail";
 
 type Params = Promise<{ locale: string; slug: string }>;
+
+// Anything not listed below is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -40,16 +42,13 @@ export default async function CasePage({ params }: { params: Params }) {
   const all = getCases();
   const next = all[(all.findIndex((c) => c.slug === slug) + 1) % all.length];
   return (
-    <Motion>
-      <Header t={t} locale={locale} path={`/work/${slug}`} />
-      <div id="top" />
+    <PageShell locale={locale} path={`/work/${slug}`}>
       <CaseDetail
         item={item}
         next={next.slug === slug ? undefined : next}
         locale={locale}
         t={t}
       />
-      <Footer t={t} locale={locale} />
-    </Motion>
+    </PageShell>
   );
 }

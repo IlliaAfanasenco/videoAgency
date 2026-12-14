@@ -1,5 +1,5 @@
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { services, portfolioHref } from "@/data/services";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
@@ -55,9 +55,15 @@ export function ServicesSection({
               return (
                 <ServiceCard
                   key={service.id}
-                  service={service}
+                  service={{
+                    image: service.image,
+                    video: service.video,
+                    film: service.film,
+                    orientation: service.orientation,
+                  }}
+                  title={service.title[locale]}
+                  description={service.description[locale]}
                   index={i}
-                  locale={locale}
                   href={portfolioHref(service, locale)}
                   portfolio={t.services.portfolio}
                   play={t.work.gallery.play}

@@ -112,18 +112,16 @@ export function ProcessSection({ t }: { t: Messages }) {
         <div data-reveal className="mb-8">
           <Head t={t} />
         </div>
-        <ol
-          data-pj-list
-          className="relative ml-1 space-y-12 pl-7 md:space-y-14"
-        >
+        {/* The rail ends one card gap above the list's end (mb-*), next to the last card. */}
+        <div data-pj-list className="relative ml-1 pl-7">
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-0 top-0 w-px bg-white/15"
+            className="absolute bottom-0 left-0 top-0 mb-12 w-px bg-white/15 md:mb-14"
           />
           <span
             data-pj-mfill
             aria-hidden="true"
-            className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gold"
+            className="absolute bottom-0 left-0 top-0 mb-12 w-px origin-top bg-gold md:mb-14"
             style={{ transform: "scaleY(0)" }}
           />
           <div
@@ -133,39 +131,41 @@ export function ProcessSection({ t }: { t: Messages }) {
           >
             <Drone className="size-full select-none opacity-90 drop-shadow-[0_3px_6px_rgb(0_0_0/.6)]" />
           </div>
-          {steps.map((s, i) => (
-            <li
-              key={s.title}
-              data-pj-card
-              className="relative md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8"
-            >
-              <span
-                data-pj-node
-                className="absolute -left-[31px] top-2 size-[7px] rounded-full bg-white/35"
-              />
-              <div
-                data-pj-media
-                className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#0a0a0a] ring-1 ring-white/10"
+          <ol className="space-y-12 md:space-y-14">
+            {steps.map((s, i) => (
+              <li
+                key={s.title}
+                data-pj-card
+                className="relative md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8"
               >
-                <ProcessScene index={i} variant="mobile" />
-              </div>
-              <div data-pj-step className="mt-5 md:mt-0">
                 <span
-                  data-pj-num
-                  className="block text-[10px] tracking-[.2em] text-white/40 transition-colors duration-500"
+                  data-pj-node
+                  className="absolute -left-[31px] top-2 size-[7px] rounded-full bg-white/35"
+                />
+                <div
+                  data-pj-media
+                  className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#0a0a0a] ring-1 ring-white/10"
                 >
-                  0{i + 1}
-                </span>
-                <h3 className="mt-2 text-[clamp(1.8rem,7vw,2.6rem)] font-light uppercase leading-none tracking-[-.03em]">
-                  {s.title}
-                </h3>
-                <p className="mt-3 max-w-xs text-sm leading-6 text-white/55">
-                  {s.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                  <ProcessScene index={i} variant="mobile" />
+                </div>
+                <div data-pj-step className="mt-5 md:mt-0">
+                  <span
+                    data-pj-num
+                    className="block text-[10px] tracking-[.2em] text-white/40 transition-colors duration-500"
+                  >
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-2 text-[clamp(1.8rem,7vw,2.6rem)] font-light uppercase leading-none tracking-[-.03em]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/55">
+                    {s.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

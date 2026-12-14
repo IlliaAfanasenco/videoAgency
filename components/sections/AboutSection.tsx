@@ -1,5 +1,5 @@
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { ShowcaseVideo } from "@/components/ui/ShowcaseVideo";

@@ -34,17 +34,20 @@ export function SectionLabel({
   );
 }
 export function Heading({
+  as: Tag = "h2",
   children,
   className = "",
 }: {
+  /** "h1" on pages whose title this is. */
+  as?: "h1" | "h2";
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <h2
+    <Tag
       className={`whitespace-pre-line text-[clamp(2.1rem,3.5vw,3.65rem)] font-light leading-[1.08] tracking-[-.045em] ${className}`}
     >
       {children}
-    </h2>
+    </Tag>
   );
 }

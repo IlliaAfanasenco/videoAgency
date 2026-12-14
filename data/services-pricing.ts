@@ -1,12 +1,11 @@
-import type { Locale } from "@/lib/i18n";
-import { intlLocales } from "@/lib/i18n";
+import { intlLocales, type Locale, type Localized } from "@/lib/locales";
+import { getService } from "@/data/services";
 import type { ProjectTypeId } from "@/lib/contact-schema";
-
-type Localized<T> = Record<Locale, T>;
 
 /**
  * SERVICES & PRICING: the single source of truth for the /pricing page and for the
  * "Request a Project" prefill of the contact form.
+ * Server-side data: the browser only gets the finished strings (lib/pricing-view.ts).
  *
  * To change a price, a name or a description, edit ONLY this file. Everything here is plain,
  * serialisable data (no JSX), so it can later be replaced by a CMS fetch: keep the shapes of
@@ -27,7 +26,7 @@ export type Price =
 export type PricingItem = {
   /** Stable id: used in the `?service=` link to the contact form. Never reuse or rename lightly. */
   id: string;
-  /** Brand-style English name (same in all languages) or a localized name. */
+  /** Package tier or localized service name. */
   name: string | Localized<string>;
   description: Localized<string>;
   price: Price;
@@ -50,7 +49,12 @@ export type PricingCategory = {
 export const itemName = (item: PricingItem, locale: Locale) =>
   typeof item.name === "string" ? item.name : item.name[locale];
 
-const same = (s: string): Localized<string> => ({ de: s, en: s, uk: s, el: s });
+const label = (
+  en: string,
+  de: string,
+  uk: string,
+  el: string,
+): Localized<string> => ({ de, en, uk, el });
 
 const from = (amount: number, per?: "month"): Price => ({
   kind: "from",
@@ -58,18 +62,18 @@ const from = (amount: number, per?: "month"): Price => ({
   ...(per ? { per } : {}),
 });
 
-export const pricingCategories: PricingCategory[] = [
+const pricingCategories: PricingCategory[] = [
   {
     id: "social-management",
     anchor: "social-media-management",
     number: "01",
-    title: { ...same("Social Media & Strategy"), de: "Social Media & Strategie" },
+    title: getService("social-media-strategy").title,
     projectType: "social-media-strategy",
     note: {
       en: "Social Media Management does not automatically include photo and video production.",
       de: "Social Media Management beinhaltet nicht automatisch Foto- und Videoproduktion.",
       uk: "Ведення соцмереж автоматично не включає фото- та відеозйомку.",
-      el: "Η διαχείριση social media δεν περιλαμβάνει αυτόματα φωτογράφιση και παραγωγή βίντεο.",
+      el: "Η διαχείριση κοινωνικών δικτύων δεν περιλαμβάνει αυτόματα φωτογράφιση και παραγωγή βίντεο.",
     },
     items: [
       {
@@ -80,7 +84,7 @@ export const pricingCategories: PricingCategory[] = [
           en: "A solid foundation for a regular presence on your social channels.",
           de: "Eine solide Grundlage für einen regelmäßigen Auftritt auf deinen Social-Kanälen.",
           uk: "Надійна основа для регулярної присутності у ваших соцмережах.",
-          el: "Μια σταθερή βάση για τακτική παρουσία στα κανάλια social media σας.",
+          el: "Μια σταθερή βάση για τακτική παρουσία στα κοινωνικά σας δίκτυα.",
         },
       },
       {
@@ -91,7 +95,7 @@ export const pricingCategories: PricingCategory[] = [
           en: "For brands that want to develop their channels more actively.",
           de: "Für Marken, die ihre Kanäle aktiver weiterentwickeln möchten.",
           uk: "Для брендів, які хочуть активніше розвивати свої канали.",
-          el: "Για brands που θέλουν να αναπτύξουν πιο ενεργά τα κανάλια τους.",
+          el: "Για επωνυμίες που θέλουν να αναπτύξουν πιο ενεργά τα κανάλια τους.",
         },
       },
       {
@@ -111,23 +115,33 @@ export const pricingCategories: PricingCategory[] = [
     id: "social-content",
     anchor: "social-media-content",
     number: "02",
-    title: same("Content Creation"),
+    title: getService("content-creation").title,
     projectType: "content-creation",
     items: [
       {
         id: "social-media-content-session",
-        name: "Social Media Content Session",
+        name: label(
+          "Social Media Content Session",
+          "Dreh für Social Media",
+          "Зйомка для соцмереж",
+          "Γύρισμα για κοινωνικά δίκτυα",
+        ),
         price: from(690),
         description: {
           en: "A focused shoot for fresh social media content, tailored to your brand.",
           de: "Ein fokussierter Dreh für frische Social-Media-Inhalte, abgestimmt auf deine Marke.",
           uk: "Цілеспрямована зйомка свіжого контенту для соцмереж, створена під ваш бренд.",
-          el: "Στοχευμένο γύρισμα για φρέσκο περιεχόμενο social media, προσαρμοσμένο στο brand σας.",
+          el: "Στοχευμένο γύρισμα για φρέσκο περιεχόμενο για κοινωνικά δίκτυα, προσαρμοσμένο στην επωνυμία σας.",
         },
       },
       {
         id: "content-day",
-        name: "Content Day",
+        name: label(
+          "Content Day",
+          "Drehtag für Social Media",
+          "Знімальний день для соцмереж",
+          "Ημέρα γυρισμάτων για κοινωνικά δίκτυα",
+        ),
         price: from(1290),
         description: {
           en: "A full day of shooting to build up content for your channels.",
@@ -138,7 +152,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "monthly-content-production",
-        name: "Monthly Content Production",
+        name: label(
+          "Monthly Content Production",
+          "Monatliche Content-Produktion",
+          "Щомісячне виробництво контенту",
+          "Μηνιαία παραγωγή περιεχομένου",
+        ),
         price: from(1490, "month"),
         description: {
           en: "Ongoing content production for a consistent presence, month after month.",
@@ -149,7 +168,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "full-content-campaign",
-        name: "Full Content Campaign",
+        name: label(
+          "Full Content Campaign",
+          "Komplette Content-Kampagne",
+          "Повна контент-кампанія",
+          "Ολοκληρωμένη καμπάνια περιεχομένου",
+        ),
         price: from(2490),
         description: {
           en: "A complete content campaign, from the idea to the finished visuals.",
@@ -164,12 +188,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "fpv-drone",
     anchor: "fpv-drone-cinematography",
     number: "03",
-    title: same("Drone & Aerial Production"),
+    title: getService("drone-aerial").title,
     projectType: "drone-aerial",
     items: [
       {
         id: "drone-footage",
-        name: "Drone Footage",
+        name: label(
+          "Drone Footage",
+          "Drohnenaufnahmen",
+          "Зйомка дроном",
+          "Λήψεις με drone",
+        ),
         price: from(350),
         description: {
           en: "Professional aerial footage for your project.",
@@ -180,7 +209,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "fpv-production",
-        name: "FPV Production",
+        name: label(
+          "FPV Production",
+          "FPV-Aufnahmen",
+          "Зйомка FPV",
+          "Λήψεις FPV",
+        ),
         price: from(590),
         description: {
           en: "Dynamic FPV flights for immersive perspectives.",
@@ -191,7 +225,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "cinematic-aerial-production",
-        name: "Cinematic Aerial Production",
+        name: label(
+          "Cinematic Aerial Production",
+          "Filmische Luftaufnahmen",
+          "Кінематографічна аерозйомка",
+          "Κινηματογραφικές εναέριες λήψεις",
+        ),
         price: from(990),
         description: {
           en: "Aerial production with a cinematic, story-driven approach.",
@@ -206,12 +245,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "photography",
     anchor: "photography",
     number: "04",
-    title: { ...same("Photography"), de: "Fotografie", uk: "Фотографія", el: "Φωτογραφία" },
+    title: label("Photography", "Fotografie", "Фотографія", "Φωτογραφία"),
     projectType: "photo-video",
     items: [
       {
         id: "portrait-photography",
-        name: "Portrait Photography",
+        name: label(
+          "Portrait Photography",
+          "Porträtfotografie",
+          "Портретна фотографія",
+          "Φωτογράφιση πορτρέτου",
+        ),
         price: from(190),
         description: {
           en: "Portraits with a natural, authentic look.",
@@ -222,7 +266,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "business-corporate-photography",
-        name: "Business & Corporate Photography",
+        name: label(
+          "Business & Corporate Photography",
+          "Unternehmensfotografie",
+          "Корпоративна фотографія",
+          "Εταιρική φωτογράφιση",
+        ),
         price: from(290),
         description: {
           en: "Professional photography for companies, teams and business profiles.",
@@ -233,18 +282,28 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "brand-lifestyle-photography",
-        name: "Brand & Lifestyle Photography",
+        name: label(
+          "Brand & Lifestyle Photography",
+          "Marken- und Lifestyle-Fotografie",
+          "Фотографія для брендів і лайфстайл-зйомка",
+          "Φωτογράφιση επωνυμίας και τρόπου ζωής",
+        ),
         price: from(390),
         description: {
           en: "Photographs that give your brand an authentic visual identity.",
           de: "Fotografien, die deiner Marke eine authentische visuelle Identität geben.",
           uk: "Фотографії, що надають вашому бренду автентичну візуальну ідентичність.",
-          el: "Φωτογραφίες που δίνουν στο brand σας αυθεντική οπτική ταυτότητα.",
+          el: "Φωτογραφίες που δίνουν στην επωνυμία σας αυθεντική οπτική ταυτότητα.",
         },
       },
       {
         id: "product-photography",
-        name: "Product Photography",
+        name: label(
+          "Product Photography",
+          "Produktfotografie",
+          "Предметна фотографія",
+          "Φωτογράφιση προϊόντων",
+        ),
         price: from(250),
         description: {
           en: "Clean, considered photography that presents your products.",
@@ -255,7 +314,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "photography-event-photography",
-        name: "Event Photography",
+        name: label(
+          "Event Photography",
+          "Veranstaltungsfotografie",
+          "Фотозйомка подій",
+          "Φωτογράφιση εκδηλώσεων",
+        ),
         price: from(490),
         description: {
           en: "Photographic coverage of events and celebrations.",
@@ -270,12 +334,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "hotels",
     anchor: "hotels-hospitality",
     number: "05",
-    title: { ...same("Hotels & Hospitality"), de: "Hotels & Hospitality" },
+    title: getService("hotels-hospitality").title,
     projectType: "hotels-hospitality",
     items: [
       {
         id: "hotels-individual",
-        name: { de: "Individuelles Angebot", en: "Individual offer", uk: "Індивідуальна пропозиція", el: "Εξατομικευμένη προσφορά" },
+        name: {
+          de: "Individuelles Angebot",
+          en: "Individual offer",
+          uk: "Індивідуальна пропозиція",
+          el: "Εξατομικευμένη προσφορά",
+        },
         price: { kind: "request" },
         description: { de: "", en: "", uk: "", el: "" },
       },
@@ -285,12 +354,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "events",
     anchor: "events-experiences",
     number: "06",
-    title: same("Weddings & Events"),
+    title: getService("weddings-events").title,
     projectType: "weddings-events",
     items: [
       {
         id: "event-photography",
-        name: "Event Photography",
+        name: label(
+          "Event Photography",
+          "Veranstaltungsfotografie",
+          "Фотозйомка подій",
+          "Φωτογράφιση εκδηλώσεων",
+        ),
         price: from(490),
         description: {
           en: "Photographic coverage that captures the atmosphere and key moments of your event.",
@@ -301,7 +375,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "event-videography",
-        name: "Event Videography",
+        name: label(
+          "Event Videography",
+          "Videoaufnahmen für Veranstaltungen",
+          "Відеозйомка подій",
+          "Βιντεοσκόπηση εκδηλώσεων",
+        ),
         price: from(890),
         description: {
           en: "Video coverage that brings your event to life in motion.",
@@ -312,7 +391,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "event-film",
-        name: "Event Film",
+        name: label(
+          "Event Film",
+          "Veranstaltungsfilm",
+          "Фільм про подію",
+          "Ταινία εκδήλωσης",
+        ),
         price: from(1290),
         description: {
           en: "A cinematic film that tells the story of your event.",
@@ -323,7 +407,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "event-photo-video",
-        name: "Event Photo & Video",
+        name: label(
+          "Event Photo & Video",
+          "Foto und Video für Veranstaltungen",
+          "Фото- та відеозйомка подій",
+          "Φωτογράφιση και βίντεο εκδηλώσεων",
+        ),
         price: from(1490),
         description: {
           en: "Photo and video coverage combined, from a single team.",
@@ -334,7 +423,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "premium-event-production",
-        name: "Premium Event Production",
+        name: label(
+          "Premium Event Production",
+          "Premium-Veranstaltungsproduktion",
+          "Преміумзйомка подій",
+          "Παραγωγή εκδηλώσεων Premium",
+        ),
         price: from(2490),
         description: {
           en: "Our most comprehensive event production, with a cinematic approach.",
@@ -349,12 +443,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "commercial",
     anchor: "commercial-brand-films",
     number: "07",
-    title: same("Business & Commercial"),
+    title: getService("business-commercial").title,
     projectType: "business-commercial",
     items: [
       {
         id: "brand-video",
-        name: "Brand Video",
+        name: label(
+          "Brand Video",
+          "Markenvideo",
+          "Відео для бренду",
+          "Βίντεο για την επωνυμία",
+        ),
         price: from(1490),
         description: {
           en: "A video that presents your brand, its values and its character.",
@@ -365,7 +464,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "commercial-film",
-        name: "Commercial Film",
+        name: label(
+          "Commercial Film",
+          "Werbefilm",
+          "Рекламний фільм",
+          "Διαφημιστική ταινία",
+        ),
         price: from(2490),
         description: {
           en: "A professionally produced film for advertising and communication.",
@@ -376,7 +480,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "premium-brand-production",
-        name: "Premium Brand Production",
+        name: label(
+          "Premium Brand Production",
+          "Premium-Produktion für Marken",
+          "Преміумпродакшн для брендів",
+          "Παραγωγή Premium για επωνυμίες",
+        ),
         price: from(3990),
         description: {
           en: "Our most extensive production for brands with high creative standards.",
@@ -391,12 +500,17 @@ export const pricingCategories: PricingCategory[] = [
     id: "tourism",
     anchor: "tourism-destination-marketing",
     number: "08",
-    title: { ...same("Tourism & Destination Marketing"), de: "Tourism & Destination Marketing" },
+    title: getService("tourism-destination").title,
     projectType: "tourism-destination",
     items: [
       {
         id: "tourism-individual",
-        name: { de: "Individuelles Angebot", en: "Individual offer", uk: "Індивідуальна пропозиція", el: "Εξατομικευμένη προσφορά" },
+        name: {
+          de: "Individuelles Angebot",
+          en: "Individual offer",
+          uk: "Індивідуальна пропозиція",
+          el: "Εξατομικευμένη προσφορά",
+        },
         price: { kind: "request" },
         description: { de: "", en: "", uk: "", el: "" },
       },
@@ -406,12 +520,22 @@ export const pricingCategories: PricingCategory[] = [
     id: "additional",
     anchor: "additional-services",
     number: "09",
-    title: same("Additional Services"),
+    title: label(
+      "Additional Services",
+      "Zusatzleistungen",
+      "Додаткові послуги",
+      "Πρόσθετες υπηρεσίες",
+    ),
     projectType: "other",
     items: [
       {
         id: "additional-reel",
-        name: "Additional Reel",
+        name: label(
+          "Additional Reel",
+          "Zusätzliches Reel",
+          "Додаткове коротке відео",
+          "Πρόσθετο σύντομο βίντεο",
+        ),
         price: from(150),
         description: {
           en: "An extra short-form reel to extend your content.",
@@ -422,7 +546,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "additional-shooting-hour",
-        name: "Additional Shooting Hour",
+        name: label(
+          "Additional Shooting Hour",
+          "Zusätzliche Drehstunde",
+          "Додаткова година зйомки",
+          "Πρόσθετη ώρα γυρισμάτων",
+        ),
         price: from(150),
         description: {
           en: "Extra shooting time when your project needs more.",
@@ -433,7 +562,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "additional-photo-package",
-        name: "Additional Photo Package",
+        name: label(
+          "Additional Photo Package",
+          "Zusätzliches Fotopaket",
+          "Додатковий фотопакет",
+          "Πρόσθετο πακέτο φωτογραφιών",
+        ),
         price: from(90),
         description: {
           en: "An extra photo package to complement your booking.",
@@ -444,7 +578,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "creative-concept-script",
-        name: "Creative Concept & Script",
+        name: label(
+          "Creative Concept & Script",
+          "Kreativkonzept & Drehbuch",
+          "Креативна концепція та сценарій",
+          "Δημιουργική ιδέα και σενάριο",
+        ),
         price: from(250),
         description: {
           en: "Concept development and scripting for your video or campaign.",
@@ -455,7 +594,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "express-editing",
-        name: "Express Editing",
+        name: label(
+          "Express Editing",
+          "Express-Schnitt",
+          "Терміновий монтаж",
+          "Ταχεία επεξεργασία βίντεο",
+        ),
         price: { kind: "surcharge", minPercent: 25, maxPercent: 40 },
         description: {
           en: "Faster turnaround for time-critical projects, charged as a surcharge.",
@@ -466,7 +610,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "additional-location",
-        name: "Additional Location",
+        name: label(
+          "Additional Location",
+          "Zusätzlicher Drehort",
+          "Додаткова локація для зйомки",
+          "Πρόσθετη τοποθεσία γυρισμάτων",
+        ),
         price: { kind: "request" },
         description: {
           en: "An extra shooting location, priced individually.",
@@ -477,7 +626,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "raw-footage-delivery",
-        name: "Raw Footage Delivery",
+        name: label(
+          "Raw Footage Delivery",
+          "Übergabe des Rohmaterials",
+          "Передача вихідних матеріалів",
+          "Παράδοση αμοντάριστου υλικού",
+        ),
         price: { kind: "request" },
         description: {
           en: "Delivery of the unedited source material.",
@@ -488,7 +642,12 @@ export const pricingCategories: PricingCategory[] = [
       },
       {
         id: "extended-usage-rights",
-        name: "Extended Usage Rights",
+        name: label(
+          "Extended Usage Rights",
+          "Erweiterte Nutzungsrechte",
+          "Розширені права використання",
+          "Εκτεταμένα δικαιώματα χρήσης",
+        ),
         price: { kind: "request" },
         description: {
           en: "Extended usage rights beyond the standard scope.",
@@ -505,54 +664,32 @@ export const pricingCategories: PricingCategory[] = [
 export const getPricingCategories = (): PricingCategory[] =>
   pricingCategories.filter((c) => c.id !== "additional");
 
-export const findPricingItem = (id: string) => {
-  for (const category of getPricingCategories()) {
-    const item = category.items.find((i) => i.id === id);
-    if (item) return { item, category };
-  }
-  return undefined;
-};
-
 export type PriceLabels = {
   from: string;
   month: string;
   onRequest: string;
 };
 
-/** Display parts: a small prefix ("From"), the main figure and a suffix ("/ month"). */
-export function formatPriceParts(
+/** One-line price, e.g. "From €690", "Ab 490 € / Monat", "+25–40%". */
+export function formatPriceText(
   price: Price,
   locale: Locale,
   labels: PriceLabels,
-): { prefix: string; main: string; suffix: string } {
+): string {
   switch (price.kind) {
-    case "from":
-      return {
-        prefix: labels.from,
-        main: new Intl.NumberFormat(intlLocales[locale], {
-          style: "currency",
-          currency: "EUR",
-          maximumFractionDigits: 0,
-        }).format(price.amount),
-        suffix: price.per === "month" ? labels.month : "",
-      };
+    case "from": {
+      const amount = new Intl.NumberFormat(intlLocales[locale], {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0,
+      }).format(price.amount);
+      return [labels.from, amount, price.per === "month" && labels.month]
+        .filter(Boolean)
+        .join(" ");
+    }
     case "surcharge":
-      return {
-        prefix: "",
-        main: `+${price.minPercent}–${price.maxPercent}%`,
-        suffix: "",
-      };
+      return `+${price.minPercent}–${price.maxPercent}%`;
     case "request":
-      return { prefix: "", main: labels.onRequest, suffix: "" };
+      return labels.onRequest;
   }
 }
-
-/** One-line plain text, e.g. "From €690", "ab 690 €", "490 € / Monat". */
-export const formatPriceText = (
-  price: Price,
-  locale: Locale,
-  labels: PriceLabels,
-) => {
-  const p = formatPriceParts(price, locale, labels);
-  return [p.prefix, p.main, p.suffix].filter(Boolean).join(" ");
-};

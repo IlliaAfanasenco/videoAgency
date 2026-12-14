@@ -11,16 +11,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export function CaseSlider({
   children,
   label,
-  prevLabel = "Previous",
-  nextLabel = "Next",
-  desktopClassName = "md:block md:space-y-16",
+  prevLabel,
+  nextLabel,
+  className,
 }: {
   children: React.ReactNode;
   label: string;
-  prevLabel?: string;
-  nextLabel?: string;
-  /** Layout classes from md up (default: vertical stack). Masonry needs `md:grid md:[grid-auto-rows:1px]` and `md:gap-x-*`. */
-  desktopClassName?: string;
+  prevLabel: string;
+  nextLabel: string;
+  /** Grid classes from md up; the masonry needs `md:grid md:[grid-auto-rows:1px]` and its column counts. */
+  className: string;
 }) {
   const rail = useRef<HTMLUListElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
@@ -91,7 +91,7 @@ export function CaseSlider({
   // so starting or stopping a video never moves anything; re-measured on resize / font load.
   useEffect(() => {
     const el = rail.current;
-    if (!el || !el.className.includes("[grid-auto-rows:1px]")) return;
+    if (!el) return;
     const GAP = 48;
     const mq3 = window.matchMedia("(min-width: 1024px)");
     const mq2 = window.matchMedia("(min-width: 768px)");
@@ -104,9 +104,15 @@ export function CaseSlider({
       }
       el.style.marginBottom = "";
       if (!cols) return;
-      const heights = new Array(cols).fill(0);
-      for (const li of items()) {
-        const h = Math.ceil(li.firstElementChild?.getBoundingClientRect().height ?? 0) + GAP;
+      // All reads before all writes: a card's height depends on the column width only, not on its place.
+      const cards = items().map((li) => ({
+        li,
+        h:
+          Math.ceil(li.firstElementChild?.getBoundingClientRect().height ?? 0) +
+          GAP,
+      }));
+      const heights = new Array<number>(cols).fill(0);
+      for (const { li, h } of cards) {
         const c = heights.indexOf(Math.min(...heights));
         li.style.gridColumn = String(c + 1);
         li.style.gridRow = `${heights[c] + 1} / span ${h}`;
@@ -115,12 +121,28 @@ export function CaseSlider({
       el.style.marginBottom = `-${GAP}px`;
     };
     layout();
-    const ro = new ResizeObserver(layout);
+    // layout() sets the rail's own height. Run inside the observer callback, that resizes an observed
+    // element during delivery ("ResizeObserver loop completed with undelivered notifications"), so it runs
+    // in the next frame; and the rail's height alone, being its result, is no reason to run it again.
+    let width = el.getBoundingClientRect().width;
+    let frame = 0;
+    const ro = new ResizeObserver((entries) => {
+      const rail = entries.find((e) => e.target === el);
+      const cardChanged = entries.some((e) => e.target !== el);
+      const railWidth = rail?.borderBoxSize?.[0]?.inlineSize ?? width;
+      if (!cardChanged && railWidth === width) return;
+      width = railWidth;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    });
     ro.observe(el);
-    items().forEach((li) => li.firstElementChild && ro.observe(li.firstElementChild));
+    items().forEach(
+      (li) => li.firstElementChild && ro.observe(li.firstElementChild),
+    );
     mq3.addEventListener("change", layout);
     mq2.addEventListener("change", layout);
     return () => {
+      cancelAnimationFrame(frame);
       ro.disconnect();
       mq3.removeEventListener("change", layout);
       mq2.removeEventListener("change", layout);
@@ -133,7 +155,9 @@ export function CaseSlider({
     const items = Array.from(el.children) as HTMLElement[];
     const li = items[Math.max(0, Math.min(items.length - 1, to))];
     if (!li) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     el.scrollTo({
       left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2,
       behavior: reduce ? "auto" : "smooth",
@@ -144,9 +168,10 @@ export function CaseSlider({
   // Uses a transform (not scroll), so snapping and the page's own scrolling are never involved.
   useEffect(() => {
     const el = rail.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el) return;
     const mq = window.matchMedia("(max-width: 767px)");
     let touched = false;
+    let timer = 0;
     const stop = () => {
       touched = true;
     };
@@ -163,7 +188,7 @@ export function CaseSlider({
           el.scrollLeft > 4
         )
           return;
-        window.setTimeout(() => {
+        timer = window.setTimeout(() => {
           if (touched || el.scrollLeft > 4) return;
           Array.from(el.children).forEach((li) =>
             li.firstElementChild?.animate(
@@ -182,6 +207,7 @@ export function CaseSlider({
     io.observe(el);
     return () => {
       io.disconnect();
+      window.clearTimeout(timer);
       el.removeEventListener("pointerdown", stop);
     };
   }, []);
@@ -195,7 +221,7 @@ export function CaseSlider({
       <ul
         ref={rail}
         aria-label={label}
-        className={`relative -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[8%] [scrollbar-width:none] max-md:h-[clamp(21rem,calc(100svh-var(--header-h)-10rem),42rem)] max-md:[-webkit-overflow-scrolling:touch] sm:-mx-8 md:mx-0 md:snap-none md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden ${desktopClassName}`}
+        className={`relative -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[8%] [scrollbar-width:none] max-md:h-[clamp(21rem,calc(100svh-var(--header-h)-10rem),42rem)] max-md:[-webkit-overflow-scrolling:touch] sm:-mx-8 md:mx-0 md:snap-none md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden ${className}`}
       >
         {children}
       </ul>

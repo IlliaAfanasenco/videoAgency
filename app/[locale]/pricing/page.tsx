@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { contactHref } from "@/lib/contact-link";
 import { pageMetadata } from "@/lib/seo";
-import { isLocale, getMessages } from "@/lib/i18n";
-import { getPricingCategories } from "@/data/services-pricing";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { getMessages } from "@/lib/i18n";
+import { isLocale } from "@/lib/locales";
+import { getPricingRows } from "@/lib/pricing-view";
+import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { PricingExplorer } from "@/components/pricing/PricingExplorer";
@@ -36,11 +35,8 @@ export default async function PricingPage({
   if (!isLocale(locale)) notFound();
   const t = getMessages(locale);
   const p = t.pricing;
-  const categories = getPricingCategories();
   return (
-    <Motion>
-      <Header t={t} locale={locale} path="/pricing" />
-      <div id="top" />
+    <PageShell locale={locale} path="/pricing">
       <main id="main-content" tabIndex={-1} className="overflow-x-clip">
         <section className="container-x pb-8 pt-(--page-top) lg:pb-12">
           <SectionLabel>{p.label}</SectionLabel>
@@ -56,7 +52,10 @@ export default async function PricingPage({
         </section>
 
         <div className="container-x pb-14 lg:pb-20">
-          <PricingExplorer categories={categories} locale={locale} labels={p} />
+          <PricingExplorer
+            rows={getPricingRows(locale, p)}
+            requestLabel={p.request}
+          />
         </div>
 
         <section className="border-t border-white/10 py-14 text-center lg:py-20">
@@ -72,7 +71,6 @@ export default async function PricingPage({
           </div>
         </section>
       </main>
-      <Footer t={t} locale={locale} />
-    </Motion>
+    </PageShell>
   );
 }

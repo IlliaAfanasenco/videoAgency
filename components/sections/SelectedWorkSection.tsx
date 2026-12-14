@@ -1,5 +1,5 @@
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { getFeaturedProjects } from "@/data/projects";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -13,7 +13,7 @@ export function SelectedWorkSection({
   t: Messages;
   locale: Locale;
 }) {
-  const projects = getFeaturedProjects();
+  const projects = getFeaturedProjects(locale);
   return (
     <section
       id="projects"
@@ -32,7 +32,7 @@ export function SelectedWorkSection({
             label={t.work.label}
             prevLabel={t.work.gallery.prev}
             nextLabel={t.work.gallery.next}
-            desktopClassName="md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-0 md:[grid-auto-rows:1px] lg:grid-cols-3"
+            className="md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-0 md:[grid-auto-rows:1px] lg:grid-cols-3"
           >
             {projects.map((p) => (
               <li
@@ -40,7 +40,7 @@ export function SelectedWorkSection({
                 data-reveal
                 className="shrink-0 transition duration-500 ease-out max-md:h-full max-md:w-full max-md:snap-center max-md:snap-always max-md:data-[dim]:opacity-50 max-md:motion-safe:data-[dim]:scale-[.96] md:w-auto"
               >
-                <ProjectCard project={p} locale={locale} t={t} rail />
+                <ProjectCard project={p} labels={t.work.gallery} rail />
               </li>
             ))}
           </CaseSlider>

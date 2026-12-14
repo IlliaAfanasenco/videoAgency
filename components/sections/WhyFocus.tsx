@@ -11,12 +11,10 @@ export function WhyFocus({
   items,
   action,
   head,
-  total,
 }: {
   items: Item[];
   action: string;
   head: React.ReactNode;
-  total: number;
 }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
@@ -88,7 +86,7 @@ export function WhyFocus({
               ))}
             </span>
             <span className="pb-2 text-sm tabular-nums tracking-[.2em] text-white/35">
-              / {pad(total)}
+              / {pad(items.length)}
             </span>
           </div>
           <div className="mt-6 flex gap-2">
@@ -147,27 +145,29 @@ export function WhyFocus({
                     aria-hidden="true"
                     className={`absolute bottom-[-1px] left-0 h-px w-full origin-left bg-gold transition-transform duration-700 ease-out lg:hidden ${on ? "scale-x-100" : "scale-x-0"}`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => focusRow(i)}
-                    aria-current={on ? "true" : undefined}
-                    className="flex w-full items-baseline gap-4 text-left sm:gap-6"
-                  >
-                    <span
-                      className={`w-8 shrink-0 text-xs tabular-nums tracking-[.2em] transition-colors duration-500 sm:text-sm ${on ? "text-gold" : "text-white/35"}`}
+                  <h3>
+                    <button
+                      type="button"
+                      onClick={() => focusRow(i)}
+                      aria-current={on ? "true" : undefined}
+                      className="flex w-full items-baseline gap-4 text-left sm:gap-6"
                     >
-                      {pad(i + 1)}
-                    </span>
-                    <h3
-                      className={`text-[clamp(1.45rem,2.1vw+.6rem,2.6rem)] font-light leading-[1.1] tracking-[-.03em] transition-[color,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
-                        on
-                          ? "text-white lg:translate-x-3"
-                          : "text-white/80 lg:text-white/30"
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
-                  </button>
+                      <span
+                        className={`w-8 shrink-0 text-xs tabular-nums tracking-[.2em] transition-colors duration-500 sm:text-sm ${on ? "text-gold" : "text-white/35"}`}
+                      >
+                        {pad(i + 1)}
+                      </span>
+                      <span
+                        className={`text-[clamp(1.45rem,2.1vw+.6rem,2.6rem)] font-light leading-[1.1] tracking-[-.03em] transition-[color,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
+                          on
+                            ? "text-white lg:translate-x-3"
+                            : "text-white/80 lg:text-white/30"
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                    </button>
+                  </h3>
                   {/* Description: always visible on mobile; expands on desktop for the active row */}
                   <div
                     className={`grid pl-12 transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] sm:pl-14 lg:pl-14 ${
