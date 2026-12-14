@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import {
-  defaultLocale,
-  getMessages,
-  locales,
-  ogLocales,
-  type Locale,
-} from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
+import { defaultLocale, locales, ogLocales, type Locale } from "@/lib/locales";
+import { launchOrThrow } from "@/lib/launch.mjs";
 
-/** Verified public origin. Without it nothing is canonicalised or indexed (same rule as robots.ts). */
-export const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+/**
+ * Read at build time (pages are prerendered). A mistake fails the build, see lib/launch.mjs.
+ * `origin` gives canonical and hreflang URLs on any stage; `indexable` alone opens the site to search
+ * engines (robots.txt, sitemap, robots meta, X-Robots-Tag in next.config.ts).
+ */
+export const launch = launchOrThrow(process.env);
+export const siteOrigin = launch.origin;
 
 /** Locale-prefixed path. `path` is "" for the home page, otherwise e.g. "/about". */
-export const localizedPath = (locale: Locale, path = "") => `/${locale}${path}`;
+const localizedPath = (locale: Locale, path = "") => `/${locale}${path}`;
 
 type Options = {
   locale: Locale;
@@ -35,7 +36,7 @@ export function pageMetadata({
   const t = getMessages(locale);
   const fullTitle = title ? `${title} | FRAME NO. 9` : t.meta.title;
   const desc = description ?? t.meta.description;
-  const index = Boolean(siteOrigin) && !noindex;
+  const index = launch.indexable && !noindex;
   return {
     title: fullTitle,
     description: desc,

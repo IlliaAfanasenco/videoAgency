@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 import { impressum } from "@/data/impressum";
 import { contactInfo } from "@/data/contact";
 import { WhatsAppIcon } from "@/components/ui/ContactLinks";
@@ -51,9 +51,14 @@ export function ImpressumPage({ locale }: { locale: Locale }) {
       className="container-x pb-16 pt-(--page-top)"
     >
       <div className="mx-auto max-w-[900px]">
-        <Heading className="text-[clamp(2.2rem,5vw,4.5rem)]">{title}</Heading>
+        <Heading as="h1" className="text-[clamp(2.2rem,5vw,4.5rem)]">
+          {title}
+        </Heading>
         {sections.length === 0 ? (
-          <p className="mt-10 inline-block border border-amber-200/50 px-3 py-1.5 text-[10px] tracking-[.18em] text-amber-100/90">
+          <p
+            data-legal-draft
+            className="mt-10 inline-block border border-amber-200/50 px-3 py-1.5 text-[10px] tracking-[.18em] text-amber-100/90"
+          >
             ENTWURF · TEXT WIRD VOM BETREIBER ERGÄNZT
           </p>
         ) : (

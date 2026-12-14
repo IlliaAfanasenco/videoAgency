@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { isLocale, getMessages } from "@/lib/i18n";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { isLocale } from "@/lib/locales";
+import { PageShell } from "@/components/layout/PageShell";
 import { ImpressumPage } from "@/components/sections/ImpressumPage";
 import { impressum } from "@/data/impressum";
 
@@ -30,13 +28,9 @@ export default async function Page({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const t = getMessages(locale);
   return (
-    <Motion>
-      <Header t={t} locale={locale} path="/impressum" />
-      <div id="top" />
+    <PageShell locale={locale} path="/impressum">
       <ImpressumPage locale={locale} />
-      <Footer t={t} locale={locale} />
-    </Motion>
+    </PageShell>
   );
 }

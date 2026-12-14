@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { isLocale, getMessages } from "@/lib/i18n";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Motion } from "@/components/animation/Motion";
+import { getMessages } from "@/lib/i18n";
+import { isLocale } from "@/lib/locales";
+import { PageShell } from "@/components/layout/PageShell";
 import { LegalPage } from "@/components/sections/LegalPage";
 
 export async function generateMetadata({
@@ -31,11 +30,8 @@ export default async function Page({
   if (!isLocale(locale)) notFound();
   const t = getMessages(locale);
   return (
-    <Motion>
-      <Header t={t} locale={locale} path="/datenschutz" />
-      <div id="top" />
+    <PageShell locale={locale} path="/datenschutz">
       <LegalPage t={t} locale={locale} doc={t.legal.datenschutz} />
-      <Footer t={t} locale={locale} />
-    </Motion>
+    </PageShell>
   );
 }

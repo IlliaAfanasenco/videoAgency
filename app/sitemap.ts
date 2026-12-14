@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { defaultLocale, locales } from "@/lib/i18n";
+import { defaultLocale, locales } from "@/lib/locales";
+import { launch } from "@/lib/seo";
 import { getCases } from "@/data/cases";
 
-// Only published once the verified public origin is configured (same rule as robots.ts).
+// Only indexable pages, and only when the site may be indexed at all (same rule as robots.ts).
+// Legal pages are noindex and stay out; case studies appear once published.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  if (!origin) return [];
+  const { origin, indexable } = launch;
+  if (!origin || !indexable) return [];
   return [
     "",
     "/about",
