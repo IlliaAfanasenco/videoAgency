@@ -9,23 +9,18 @@ import { manageVideo } from "@/lib/video-manager";
  */
 export function LoopVideo({
   src,
-  mobileSrc,
   poster,
   posterSet,
   posterSizes,
   className = "",
-  style,
   active = true,
 }: {
   src: string;
-  /** Optional lighter file for viewports below 768px. */
-  mobileSrc?: string;
   poster: string;
   /** Optional srcSet / sizes for the poster still (see lib/cover). */
   posterSet?: { srcSet?: string };
   posterSizes?: string;
   className?: string;
-  style?: React.CSSProperties;
   /** When false the clip stays paused (e.g. a hidden layer of a stage). */
   active?: boolean;
 }) {
@@ -40,15 +35,12 @@ export function LoopVideo({
     const v = ref.current;
     if (!v) return;
     const h = manageVideo(v, {
-      resolveSrc: () =>
-        mobileSrc && window.matchMedia("(max-width: 767px)").matches
-          ? mobileSrc
-          : src,
+      resolveSrc: () => src,
       canPlay: () => activeRef.current,
     });
     syncRef.current = h.sync;
     return () => h.destroy();
-  }, [src, mobileSrc]);
+  }, [src]);
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -60,12 +52,10 @@ export function LoopVideo({
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        style={style}
         className={className}
       />
       <video
         ref={ref}
-        style={style}
         className={className}
         muted
         loop

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { manageVideo, pickSrc } from "@/lib/video-manager";
+import { manageVideo, pickSrc, releaseMediaQueries } from "@/lib/video-manager";
 
 // Desktop: the existing About Car HQ encode (10 Mbit/s cap). Mobile: the existing mobile encode.
 const DESKTOP = {
@@ -24,7 +24,11 @@ export function ShowcaseVideo() {
     const h = manageVideo(v, {
       resolveSrc: () => pickSrc(DESKTOP.src, MOBILE.src),
     });
-    return () => h.destroy();
+    const root = v.parentElement;
+    return () => {
+      h.destroy();
+      releaseMediaQueries(root);
+    };
   }, []);
 
   return (

@@ -28,22 +28,21 @@ export function PreloaderBoot() {
  * end in the same graceful path: dissolve onto the already-visible hero poster and keep loading the video.
  * No percentages: the line is an honest indeterminate animation.
  */
-export function Preloader({
-  label = "Preparing the experience",
-}: {
-  label?: string;
-}) {
+export function Preloader({ label }: { label: string }) {
   useEffect(() => {
     const html = document.documentElement;
     if (!html.classList.contains("f9-loading")) {
       markRevealed();
       return;
     }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const t0 = (window as unknown as { __f9t0?: number }).__f9t0 ?? 0;
     const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-    const poster = document.querySelector<HTMLImageElement>("[data-hero-poster]");
+    const poster =
+      document.querySelector<HTMLImageElement>("[data-hero-poster]");
     const posterReady = !poster
       ? Promise.resolve()
       : new Promise<void>((resolve) => {
@@ -55,7 +54,8 @@ export function Preloader({
             poster.addEventListener("error", () => resolve(), { once: true });
           }
         });
-    const fontsReady = document.fonts?.ready.then(() => {}) ?? Promise.resolve();
+    const fontsReady =
+      document.fonts?.ready.then(() => {}) ?? Promise.resolve();
 
     const ready = Promise.all([posterReady, fontsReady, heroReady]);
     const remaining = Math.max(800, CAP_MS - (performance.now() - t0));
@@ -65,7 +65,6 @@ export function Preloader({
       await Promise.race([ready, wait(remaining)]);
       await wait(reduced ? 0 : Math.max(0, MIN_MS - (performance.now() - t0)));
       if (dead) return;
-      performance.mark("f9:reveal");
       html.classList.add("f9-reveal"); // overlay dissolves over the hero
       markRevealed(); // hero copy starts its own intro now
       await wait(reduced ? 20 : FADE_MS);

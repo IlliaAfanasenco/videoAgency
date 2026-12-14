@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { manageVideo } from "@/lib/video-manager";
+import { onFirstFrame } from "@/lib/hero-playback";
+import { manageVideo, releaseMediaQueries } from "@/lib/video-manager";
 import { settleHero } from "@/lib/preload";
 
-// Desktop: the existing HQ-Lite encode (CRF 20, ~7.7 Mbit/s) and its matching poster.
-// Mobile: the existing mobile encode, unchanged.
+// Desktop: encoded from hero-loop-desktop-hq.mp4 (x264 slow, CRF 25, ~5 Mbit/s, 12.8 MB instead of the
+// 19.8 MB HQ-Lite file; SSIM against the HQ source 0.981 vs 0.984), with the poster of the same footage.
+// Mobile: the existing mobile encode, unchanged. A changed file always gets a new name (long caching).
 const DESKTOP = {
-  src: "/videos/hero-loop-desktop-hq-lite.mp4",
+  src: "/videos/hero-loop-desktop-1080p-crf25.mp4",
   poster: "/videos/hero-loop-desktop-hq-poster.jpg",
 };
 const MOBILE = {
@@ -30,45 +32,39 @@ export function HeroVideo() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handle = manageVideo(v, { eager: true });
 
-    let settled = false;
-    const settle = () => {
-      if (settled) return;
-      settled = true;
-      performance.mark("f9:hero-settled");
-      settleHero();
-    };
+    const events = new AbortController();
+    const once = { once: true, signal: events.signal };
+    let cancelFirstFrame = () => {};
 
     if (reduced.matches) {
-      // Poster only: no decoding of a 20 MB loop for someone who asked for less motion.
-      settle();
+      settleHero(); // poster only: no <source> matches, so no film is requested either
+      // Setting switched off later: let the browser choose a <source> again.
+      reduced.addEventListener("change", () => v.load(), once);
     } else {
-      // First presented frame. Chrome/Safari decode and paint frame 0 on `loadeddata` even while autoplay
-      // still waits for more buffer, so that is the earliest honest "first frame" signal: wait two rAFs so it is
-      // really on screen. rVFC (where supported) and `playing` are the other routes to the same moment.
-      const frameShown = () => {
+      cancelFirstFrame = onFirstFrame(v, () => {
         v.dataset.shown = "1";
-        performance.mark("f9:hero-first-frame");
-        settle();
-      };
-      const onData = () =>
-        requestAnimationFrame(() => requestAnimationFrame(frameShown));
-      if (v.readyState >= 2) onData();
-      else v.addEventListener("loadeddata", onData, { once: true });
-      if (typeof v.requestVideoFrameCallback === "function")
-        v.requestVideoFrameCallback(frameShown);
-      else v.addEventListener("playing", frameShown, { once: true });
-      v.addEventListener("error", settle, { once: true });
+        settleHero();
+      });
       v.play().catch(() => {
-        // Autoplay refused (low-power mode, data saver): keep the poster, retry on the first gesture.
-        settle();
+        // Unmounting pauses the film, which rejects too: not a reason to release the preloader.
+        if (events.signal.aborted) return;
+        // Autoplay refused (low-power mode, data saver) or no playable file: keep the poster, retry on
+        // the first gesture.
+        settleHero();
         const retry = () => {
           if (!reduced.matches) v.play().catch(() => {});
         };
-        window.addEventListener("pointerdown", retry, { once: true });
-        window.addEventListener("touchstart", retry, { once: true });
+        window.addEventListener("pointerdown", retry, once);
+        window.addEventListener("touchstart", retry, once);
       });
     }
-    return () => handle.destroy();
+    const root = v.parentElement;
+    return () => {
+      events.abort();
+      cancelFirstFrame();
+      handle.destroy();
+      releaseMediaQueries(root);
+    };
   }, []);
 
   return (
@@ -96,8 +92,17 @@ export function HeroVideo() {
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src={MOBILE.src} media="(max-width: 767px)" type="video/mp4" />
-        <source src={DESKTOP.src} type="video/mp4" />
+        {/* No match with reduced motion: the browser then downloads no film at all. */}
+        <source
+          src={MOBILE.src}
+          media="(max-width: 767px) and (prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
+        <source
+          src={DESKTOP.src}
+          media="(prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
       </video>
     </div>
   );

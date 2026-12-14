@@ -18,20 +18,15 @@ import { isRevealed, onReveal, preloaderActive } from "@/lib/preload";
  *            hand-over happens exactly once (CSS fades the video in) and buffering never flashes the poster.
  *            waiting/stalled only change the state; they never touch the global preloader.
  */
-export type VideoState =
-  | "idle"
-  | "loading"
-  | "ready"
-  | "playing"
-  | "buffering"
-  | "error";
+type VideoState =
+  "idle" | "loading" | "ready" | "playing" | "buffering" | "error";
 
 const MAX_LOADING = 2;
 const MAX_PLAYING = 3;
 const SLOT_TIMEOUT = 12000;
 const MIN_RATIO = 0.1;
 
-export type ManagedOptions = {
+type ManagedOptions = {
   /** Resolves the single file for this viewport (called once, when loading starts). Omit if the element already has a src/<source>. */
   resolveSrc?: () => string | undefined;
   /** Extra play gate (e.g. a hidden layer of a stage). */
@@ -44,8 +39,6 @@ type Entry = {
   el: HTMLVideoElement;
   opts: ManagedOptions;
   warmed: boolean;
-  queued: boolean;
-  visible: boolean;
   ratio: number;
   release: (() => void) | null;
   cleanup: () => void;
@@ -60,7 +53,8 @@ let playIO: IntersectionObserver | null = null;
 let globalsBound = false;
 let dir: 1 | -1 = 1;
 
-const reducedQuery = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+const prefersReduced = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const saveData = () =>
   Boolean(
     (navigator as Navigator & { connection?: { saveData?: boolean } })
@@ -101,7 +95,6 @@ function pump() {
 
 function start(e: Entry) {
   queue.delete(e);
-  e.queued = false;
   if (e.warmed) return;
   e.warmed = true;
   const { el, opts } = e;
@@ -136,8 +129,7 @@ function start(e: Entry) {
 }
 
 function syncPlay() {
-  const reduced = reducedQuery().matches;
-  const blocked = reduced || document.hidden;
+  const blocked = prefersReduced() || document.hidden;
   const pool: Entry[] = [];
   entries.forEach((e) => {
     const allowed = !blocked && (e.opts.canPlay?.() ?? true);
@@ -167,11 +159,9 @@ function ensureObservers() {
         if (!e || e.warmed || e.opts.eager) return;
         if (!item.isIntersecting) {
           queue.delete(e);
-          e.queued = false;
           return;
         }
-        if (reducedQuery().matches || saveData()) return; // only load what is actually shown
-        e.queued = true;
+        if (prefersReduced() || saveData()) return; // only load what is actually shown
         queue.add(e);
       });
       pump();
@@ -183,7 +173,6 @@ function ensureObservers() {
       list.forEach((item) => {
         const e = entries.get(item.target as HTMLVideoElement);
         if (!e) return;
-        e.visible = item.isIntersecting;
         e.ratio = item.isIntersecting ? item.intersectionRatio : 0;
       });
       syncPlay();
@@ -206,7 +195,9 @@ function bindGlobals() {
     { passive: true },
   );
   document.addEventListener("visibilitychange", syncPlay);
-  reducedQuery().addEventListener("change", syncPlay);
+  window
+    .matchMedia("(prefers-reduced-motion: reduce)")
+    .addEventListener("change", syncPlay);
   if (!isRevealed()) onReveal(pump);
 }
 
@@ -224,8 +215,6 @@ export function manageVideo(el: HTMLVideoElement, opts: ManagedOptions = {}) {
     el,
     opts,
     warmed: Boolean(opts.eager),
-    queued: false,
-    visible: false,
     ratio: 0,
     release: null,
     cleanup: () => {},
@@ -239,7 +228,10 @@ export function manageVideo(el: HTMLVideoElement, opts: ManagedOptions = {}) {
     return () => el.removeEventListener(name, fn);
   };
   const offs = [
-    on("loadstart", () => el.dataset.state === "idle" && setState(e, "loading")),
+    on(
+      "loadstart",
+      () => el.dataset.state === "idle" && setState(e, "loading"),
+    ),
     on("loadeddata", () => {
       markShown(e);
       if (el.paused) setState(e, "ready");
@@ -275,3 +267,16 @@ export function manageVideo(el: HTMLVideoElement, opts: ManagedOptions = {}) {
 /** Picks the file for the current viewport: `mobile` below 768px, otherwise `desktop`. */
 export const pickSrc = (desktop: string, mobile?: string) =>
   mobile && window.matchMedia("(max-width: 767px)").matches ? mobile : desktop;
+
+/**
+ * Call when a component with `<source media>` (in <picture> or <video>) unmounts. Chromium keeps a media-query /
+ * viewport listener for such <source> and <img> elements alive after they have left the document, and through
+ * them the whole old page: about 2,900 DOM nodes per client-side visit to the home page (heap snapshot,
+ * .artifacts/production-readiness/perf/leak.txt). Taking the <source> elements out makes the browser re-select
+ * without media queries, which releases those listeners. Only for nodes already out of the page: nothing visible.
+ */
+export function releaseMediaQueries(root: Element | null | undefined) {
+  // Still in the page (StrictMode re-running effects, a hidden <Activity>): keep the markup untouched.
+  if (!root || root.isConnected) return;
+  root.querySelectorAll("source[media]").forEach((s) => s.remove());
+}

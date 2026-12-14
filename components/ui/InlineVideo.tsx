@@ -12,6 +12,8 @@ let stopCurrent: (() => void) | null = null;
 
 export function useInlinePlayer() {
   const [playing, setPlaying] = useState(false);
+  const playButton = useRef<HTMLButtonElement>(null);
+  const wasPlaying = useRef(false);
   const stop = useCallback(() => setPlaying(false), []);
   const start = useCallback(() => {
     if (stopCurrent && stopCurrent !== stop) stopCurrent();
@@ -24,20 +26,33 @@ export function useInlinePlayer() {
     },
     [stop],
   );
-  return { playing, start, stop };
+  // Closing removes the focused element; hand focus back to Play unless something else already took it.
+  useEffect(() => {
+    if (
+      wasPlaying.current &&
+      !playing &&
+      document.activeElement === document.body
+    )
+      playButton.current?.focus({ preventScroll: true });
+    wasPlaying.current = playing;
+  }, [playing]);
+  return { playing, start, stop, playButton };
 }
 
 export function PlayButton({
+  ref,
   onClick,
   label,
   className = "",
 }: {
+  ref?: React.Ref<HTMLButtonElement>;
   onClick: () => void;
   label: string;
   className?: string;
 }) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       aria-label={label}
@@ -66,6 +81,8 @@ export function VideoLayer({
   useEffect(() => {
     // Started from a click: sound is allowed. If a browser still refuses, the native controls remain.
     ref.current?.play().catch(() => {});
+    // The Play button is gone now: keyboard users continue on the player's own controls.
+    ref.current?.focus({ preventScroll: true });
   }, []);
   return (
     <>
@@ -110,7 +127,7 @@ export function InlineVideo({
   /** Mobile rail only (below md): size the frame to fit its parent's height, keeping the film's proportions. */
   fit?: boolean;
 }) {
-  const { playing, start, stop } = useInlinePlayer();
+  const { playing, start, stop, playButton } = useInlinePlayer();
   return (
     <div
       className={`relative w-full overflow-hidden ${fit ? "max-md:bg-transparent md:bg-[#111]" : "bg-[#111]"} ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${fit && orientation === "portrait" ? "max-md:h-full max-md:w-auto" : ""}`}
@@ -130,6 +147,7 @@ export function InlineVideo({
       />
       {!playing && (
         <PlayButton
+          ref={playButton}
           onClick={start}
           label={`${playLabel}: ${title}`}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
