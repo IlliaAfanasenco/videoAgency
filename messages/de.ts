@@ -1,5 +1,11 @@
 export const de = {
-  nav: ["Home", "Projekte", "Leistungen", "Über uns", "Kontakt"],
+  nav: {
+    home: "Startseite",
+    projects: "Projekte",
+    services: "Leistungen",
+    about: "Über uns",
+    contact: "Kontakt",
+  },
   request: "Projekt anfragen",
   floatingCta: "Kontakt aufnehmen",
   skip: "Zum Inhalt",
@@ -12,7 +18,9 @@ export const de = {
     description:
       "FRAME NO. 9 ist eine Creative Agency: Creative Strategy, Social Media, Foto- und Videoproduktion, Hotels & Business, Hochzeiten & Events, Drohnenaufnahmen.",
   },
+  preloader: "Das Erlebnis wird vorbereitet",
   hero: {
+    scroll: "Scrollen",
     start: "Projekt starten",
     label: "FRAME NO. 9 · CREATIVE AGENCY",
     lines: ["Strategie.", "Kreativität.", "Visuelle Erlebnisse."],
@@ -24,7 +32,7 @@ export const de = {
   },
   work: {
     label: "UNSERE ARBEIT",
-    title: "Our work speaks\nin stories.",
+    title: "Unsere Arbeit\nerzählt Geschichten.",
     action: "Portfolio ansehen",
     cases: {
       intro: "Ausgewählte Projekte. Bild für Bild.",
@@ -80,25 +88,54 @@ export const de = {
     },
   },
   portfolio: {
-    filters: {"all": "Alle Projekte", "commercial": "Commercial", "hotels": "Hotels & Hospitality", "tourism": "Tourism", "events": "Events", "weddings": "Weddings", "photography": "Photography", "social": "Social Media", "aerial": "Aerial Production"},
-    intro2: "Unterschiedliche Projekte. Individuelle Geschichten. Ein gemeinsamer Anspruch an Qualität.",
+    filters: {
+      all: "Alle Projekte",
+      commercial: "Werbung",
+      hotels: "Hotellerie",
+      tourism: "Tourismus",
+      events: "Veranstaltungen",
+      weddings: "Hochzeiten",
+      photography: "Fotografie",
+      social: "Social Media",
+      aerial: "Luftaufnahmen",
+    },
+    intro2:
+      "Unterschiedliche Projekte. Individuelle Geschichten. Ein gemeinsamer Anspruch an Qualität.",
     label: "PORTFOLIO",
     title: "Unsere Arbeit spricht für sich.",
-    intro: "Entdecke ausgewählte Projekte aus den Bereichen Film, Fotografie, Social Media, Tourismus, Events und Commercial Production.",
+    intro:
+      "Entdecke ausgewählte Projekte aus Film, Fotografie, Social Media, Tourismus, Veranstaltungen und Werbung.",
   },
   why: {
     label: "WARUM FRAME NO. 9",
     title: "Different perspectives.\nOne creative vision.",
     closing: "Your vision.\nOur perspective.",
     lead: "Kreatives Denken, filmische Handschrift, moderne Technik – Bildwelten, die zu deiner Marke passen.",
-    items: [{"title": "Kreativität mit Strategie.", "text": "Jede Idee verfolgt ein klares Ziel."}, {"title": "Qualität mit Charakter.", "text": "Individuelle Produktionen statt Standardlösungen."}, {"title": "Alles aus einer Hand.", "text": "Von der ersten Idee bis zum fertigen Ergebnis."}],
+    items: [
+      {
+        title: "Kreativität mit Strategie.",
+        text: "Jede Idee verfolgt ein klares Ziel.",
+      },
+      {
+        title: "Qualität mit Charakter.",
+        text: "Individuelle Produktionen statt Standardlösungen.",
+      },
+      {
+        title: "Alles aus einer Hand.",
+        text: "Von der ersten Idee bis zum fertigen Ergebnis.",
+      },
+    ],
   },
   about: {
-    text: ["FRAME NO. 9 ist eine unabhängige Creative Agency am Bodensee. Wir verbinden Kreativität, Strategie und visuelle Kommunikation, um individuelle Ideen in außergewöhnliche Erlebnisse zu verwandeln.", "Von Fotografie und Filmproduktion über Social Media und professionelle Luftaufnahmen bis hin zu Hochzeiten, Events und Werbekampagnen schaffen wir Inhalte mit Charakter, Emotion und Wirkung."],
+    text: [
+      "FRAME NO. 9 ist eine unabhängige Creative Agency am Bodensee. Wir verbinden Kreativität, Strategie und visuelle Kommunikation, um individuelle Ideen in außergewöhnliche Erlebnisse zu verwandeln.",
+      "Von Fotografie und Filmproduktion über Social Media und professionelle Luftaufnahmen bis hin zu Hochzeiten, Events und Werbekampagnen schaffen wir Inhalte mit Charakter, Emotion und Wirkung.",
+    ],
     label: "ABOUT / FRAME NO. 9",
     title: "Wir machen Geschichten sichtbar.",
     slogan: "Kreativität trifft Strategie. Content, der bewegt.",
-    phrase: "Unser Anspruch: Qualität, Authentizität und Kreativität in jedem Projekt.",
+    phrase:
+      "Unser Anspruch: Qualität, Authentizität und Kreativität in jedem Projekt.",
     closingTitle: "Your story. Our vision.",
     closingText: "Cineastisches Storytelling für Marken, die auffallen wollen.",
     action: "Portfolio ansehen",
@@ -127,10 +164,28 @@ export const de = {
   process: {
     label: "ABLAUF",
     title: "From the first idea\nto the final frame.",
-    steps: [{"title": "Kennenlernen", "text": "Wir verstehen deine Ideen, Ziele und Wünsche."}, {"title": "Konzept", "text": "Wir entwickeln eine individuelle kreative Strategie."}, {"title": "Produktion", "text": "Wir setzen deine Vision professionell um."}, {"title": "Finalisierung", "text": "Wir liefern ein Ergebnis, das überzeugt."}],
+    steps: [
+      {
+        title: "Kennenlernen",
+        text: "Wir verstehen deine Ideen, Ziele und Wünsche.",
+      },
+      {
+        title: "Konzept",
+        text: "Wir entwickeln eine individuelle kreative Strategie.",
+      },
+      {
+        title: "Produktion",
+        text: "Wir setzen deine Vision professionell um.",
+      },
+      {
+        title: "Finalisierung",
+        text: "Wir liefern ein Ergebnis, das überzeugt.",
+      },
+    ],
   },
   pricing: {
-    intro2: "Entdecke unsere Leistungen oder fordere ein unverbindliches Angebot an.",
+    intro2:
+      "Entdecke unsere Leistungen oder fordere ein unverbindliches Angebot an.",
     nav: "Preise",
     label: "PREISE & PAKETE",
     title: "Individuelle Projekte. Transparente Preise.",
@@ -173,85 +228,106 @@ export const de = {
       privacyAfter: " zur Kenntnis genommen.",
       submit: "Unverbindlich anfragen",
       sending: "Wird gesendet …",
+      noScript:
+        "Das Formular benötigt JavaScript. Schreib uns gern direkt per E-Mail:",
       successTitle: "Danke für deine Nachricht.",
       successText: "Wir melden uns so schnell wie möglich bei dir.",
-      types: ["Social Media & Strategie", "Content Creation", "Drone & Aerial Production", "Fotografie & Filmproduktion", "Hotels & Hospitality", "Weddings & Events", "Business & Commercial", "Tourism & Destination Marketing", "Sonstiges"],
+      types: {
+        "social-media-strategy": "Social Media & Strategie",
+        "content-creation": "Content-Produktion",
+        "drone-aerial": "Drohnen- und Luftaufnahmen",
+        "photo-video": "Fotografie & Filmproduktion",
+        "hotels-hospitality": "Hotellerie & Gastgewerbe",
+        "weddings-events": "Hochzeiten & Veranstaltungen",
+        "business-commercial": "Unternehmen & Werbung",
+        "tourism-destination": "Tourismusmarketing",
+        other: "Sonstiges",
+      },
       errors: {
+        name: "Bitte gib einen Namen mit mindestens einem Buchstaben ein.",
         required: "Bitte fülle dieses Feld aus.",
         email: "Bitte gib eine gültige E-Mail-Adresse ein.",
-        phone: "Bitte gib eine gültige Telefonnummer ein.",
+        phone:
+          "Bitte gib eine vollständige Telefonnummer ein, z. B. +49 30 12345678.",
         messageShort: "Bitte beschreibe dein Projekt in mindestens 10 Zeichen.",
         tooLong: "Der Text ist zu lang.",
         privacy: "Bitte bestätige die Kenntnisnahme der Datenschutzerklärung.",
         summary: "Bitte prüfe die markierten Felder.",
+        blocked:
+          "Die Anfrage wurde blockiert. Kopiere deine Nachricht und lade die Seite neu oder kontaktiere uns per E-Mail.",
         notConfigured:
           "Das Kontaktformular ist noch nicht eingerichtet. Deine Nachricht wurde nicht gesendet.",
         sendFailed:
           "Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.",
         rateLimited: "Zu viele Anfragen. Bitte versuche es später erneut.",
         network: "Keine Verbindung. Bitte prüfe deine Internetverbindung.",
+        temporary:
+          "Der Versand ist gerade gestört. Bitte versuche es in ein paar Minuten erneut – deine Nachricht wird dabei nicht doppelt gesendet.",
+        timeout:
+          "Keine Antwort vom Server. Deine Nachricht ist möglicherweise schon angekommen; erneutes Senden verschickt sie nicht doppelt.",
       },
     },
   },
   certs: {
-    "home": {
-      "title": "Zertifizierte Expertise. Professionelle Standards.",
-      "items": [
+    home: {
+      title: "Zertifizierte Expertise. Professionelle Standards.",
+      items: [
         "EU-zertifizierter Fernpilot",
         "STS-Qualifikation",
-        "Behördliche Allgemeinerlaubnis"
-      ]
-    },
-    "drone": {
-      "title": "Zertifiziert. Genehmigt. Professionell.",
-      "items": [
-        {
-          "code": "A1/A3",
-          "title": "EU-Kompetenznachweis",
-          "sub": "Open Category"
-        },
-        {
-          "code": "A2",
-          "title": "EU-Fernpilotenzeugnis",
-          "sub": "Open Category"
-        },
-        {
-          "code": "STS",
-          "title": "Fernpilotenqualifikation",
-          "sub": "Specific Category"
-        },
-        {
-          "code": "LBA",
-          "title": "Registrierter UAS-Betreiber",
-          "sub": "Luftfahrt-Bundesamt"
-        }
+        "Behördliche Allgemeinerlaubnis",
       ],
-      "authority": {
-        "label": "Behördliche Allgemeinerlaubnis",
-        "name": "Regierungspräsidium Stuttgart",
-        "scope": "Geografische Allgemeinerlaubnis gemäß § 21h LuftVO",
-        "validity": "Geltungsdauer: 2 Jahre"
+    },
+    drone: {
+      title: "Zertifiziert. Genehmigt. Professionell.",
+      items: [
+        {
+          code: "A1/A3",
+          title: "EU-Kompetenznachweis",
+          sub: "Open Category",
+        },
+        {
+          code: "A2",
+          title: "EU-Fernpilotenzeugnis",
+          sub: "Open Category",
+        },
+        {
+          code: "STS",
+          title: "Fernpilotenqualifikation",
+          sub: "Specific Category",
+        },
+        {
+          code: "LBA",
+          title: "Registrierter UAS-Betreiber",
+          sub: "Luftfahrt-Bundesamt",
+        },
+      ],
+      authority: {
+        label: "Behördliche Allgemeinerlaubnis",
+        name: "Regierungspräsidium Stuttgart",
+        scope: "Geografische Allgemeinerlaubnis gemäß § 21h LuftVO",
+        validity: "Geltungsdauer: 2 Jahre",
       },
-      "textTitle": "Professionelle Luftaufnahmen mit zertifizierter Expertise",
-      "text": [
+      textTitle: "Professionelle Luftaufnahmen mit zertifizierter Expertise",
+      text: [
         "Unsere Drohnenproduktionen basieren auf europäischen Fernpilotenqualifikationen für die Open und Specific Category, einer offiziellen UAS-Betreiberregistrierung beim Luftfahrt-Bundesamt sowie einer geografischen Allgemeinerlaubnis des Regierungspräsidiums Stuttgart gemäß § 21h LuftVO.",
         "Diese behördliche Genehmigung ermöglicht uns, innerhalb ihres Geltungsbereichs und unter Einhaltung der jeweiligen Auflagen auch anspruchsvolle Drohnenproduktionen in bestimmten geografisch regulierten Gebieten zu realisieren.",
         "Erforderliche zusätzliche Genehmigungen und Freigaben werden projektbezogen berücksichtigt.",
         "Ob Unternehmensfilm, Architektur, Immobilien, Tourismusmarketing, Veranstaltungen oder industrielle Projekte: Wir verbinden innovative Perspektiven mit professioneller Flugplanung und verantwortungsvoller Umsetzung.",
-        "Sicherheit, Präzision, rechtliche Konformität und visuelle Qualität stehen bei jeder Produktion im Mittelpunkt."
-      ]
-    }
+        "Sicherheit, Präzision, rechtliche Konformität und visuelle Qualität stehen bei jeder Produktion im Mittelpunkt.",
+      ],
+    },
   },
   footer: {
+    agency: "Kreativagentur",
     contact: "Kontakt",
-    services: "Strategie. Content. Aerial Production. Fotografie. Film.",
-    brand: "Creative Agency · Bodensee",
-    slogan: "Ideas. Stories. Experiences.",
-    nav: ["Home", "Über uns", "Leistungen", "Portfolio", "Kontakt"],
-    navLabel: "Footer-Navigation",
+    services: "Strategie. Inhalte. Luftaufnahmen. Fotografie. Film.",
+    brand: "Kreativagentur · Bodensee",
+    slogan: "Ideen. Geschichten. Erlebnisse.",
+    nav: ["Startseite", "Über uns", "Leistungen", "Portfolio", "Kontakt"],
+    navLabel: "Navigation im Fußbereich",
     legal: "Impressum",
     privacy: "Datenschutz",
-    social: "Social",
+    social: "Soziale Medien",
     copyright: "Alle Rechte vorbehalten.",
     top: "Nach oben",
   },

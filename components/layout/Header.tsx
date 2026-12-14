@@ -1,33 +1,37 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import type { Messages } from "@/messages/de";
-import { locales, type Locale } from "@/lib/i18n";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { locales, type Locale } from "@/lib/locales";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
+import { localeDestination } from "@/lib/locale-scroll";
 import { gsap } from "@/lib/gsap";
-const anchors = ["top", "projects", "services", "about", "contact"];
 export function Header({
-  t,
+  labels,
   locale,
   path = "",
 }: {
-  t: Messages;
+  labels: {
+    nav: Record<"home" | "projects" | "services" | "about" | "contact", string>;
+    pricing: string;
+    menu: string;
+    close: string;
+    language: string;
+    request: string;
+  };
   locale: Locale;
   /** Sub-path of the current page (e.g. "/portfolio"); empty on the home page. */
   path?: string;
 }) {
   // Anchors resolve on the home page; from sub-pages they link back to it.
   const base = path ? `/${locale}` : "";
-  // Existing nav plus the Services & Pricing page right after "Services".
-  const navItems = t.nav.flatMap((label, i) => {
-    const item = {
-      label,
-      href: i === 3 ? `/${locale}/about` : `${base}#${anchors[i]}`,
-    };
-    return i === 2
-      ? [item, { label: t.pricing.nav, href: `/${locale}/pricing` }]
-      : [item];
-  });
+  const navItems = [
+    { label: labels.nav.home, href: `${base}#top` },
+    { label: labels.nav.projects, href: `${base}#projects` },
+    { label: labels.nav.services, href: `${base}#services` },
+    { label: labels.pricing, href: `/${locale}/pricing` },
+    { label: labels.nav.about, href: `/${locale}/about` },
+    { label: labels.nav.contact, href: `${base}#contact` },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
@@ -81,10 +85,33 @@ export function Header({
       opener?.focus();
     };
   }, [open]);
+  const keepState = (event: { currentTarget: HTMLAnchorElement }) => {
+    const link = event.currentTarget;
+    const destination = localeDestination(link.href);
+    link.href = destination.url.href;
+    return destination;
+  };
+  const changeLanguage = (event: MouseEvent<HTMLAnchorElement>) => {
+    const destination = keepState(event);
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (destination.url.pathname === location.pathname) {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+    destination.remember();
+  };
   const languages = (mobile: boolean) => (
     <div
       role="group"
-      aria-label={t.language}
+      aria-label={labels.language}
       className={
         mobile
           ? "grid grid-cols-4 gap-2 text-xs"
@@ -95,6 +122,9 @@ export function Header({
         <a
           key={l}
           href={`/${l}${path}`}
+          onPointerEnter={keepState}
+          onFocus={keepState}
+          onClick={changeLanguage}
           lang={l}
           hrefLang={l}
           aria-current={locale === l ? "page" : undefined}
@@ -109,7 +139,7 @@ export function Header({
                 : "text-white"
               : mobile
                 ? "border-white/15 text-white/50 hover:text-white"
-                : "text-white/40 hover:text-white"
+                : "text-white/50 hover:text-white"
           }`}
         >
           {l.toUpperCase()}
@@ -122,10 +152,13 @@ export function Header({
       className={`fixed inset-x-0 top-0 z-40 transition duration-500 ${scrolled ? "border-b border-white/10 bg-[#050505]/85 backdrop-blur-xl" : "bg-transparent"}`}
     >
       <div className="container-x flex h-20 items-center justify-between">
-        <a href={`${base}#top`} aria-label="FRAME NO. 9 Home">
+        <a href={`${base}#top`} aria-label={`FRAME NO. 9 – ${labels.nav.home}`}>
           <Logo />
         </a>
-        <nav aria-label={t.menu} className="hidden items-center gap-7 xl:flex">
+        <nav
+          aria-label={labels.menu}
+          className="hidden items-center gap-7 xl:flex"
+        >
           {navItems.map(({ label, href }) => (
             <a
               key={label}
@@ -142,13 +175,13 @@ export function Header({
             href={`${base}#contact`}
             className="min-h-9 px-4 py-2 text-[10px]"
           >
-            {t.request}
+            {labels.request}
           </Button>
         </div>
         <button
           ref={toggle}
           onClick={() => setOpen(true)}
-          aria-label={t.menu}
+          aria-label={labels.menu}
           aria-expanded={open}
           aria-controls="mobile-menu"
           className="flex size-11 flex-col items-center justify-center gap-1.5 xl:hidden"
@@ -158,7 +191,7 @@ export function Header({
         </button>
       </div>
       <dialog
-        aria-label={t.menu}
+        aria-label={labels.menu}
         id="mobile-menu"
         ref={panel}
         onCancel={() => setOpen(false)}
@@ -168,14 +201,17 @@ export function Header({
         <div className="flex items-center justify-between">
           <Logo />
           <button
-            aria-label={t.close}
+            aria-label={labels.close}
             onClick={() => setOpen(false)}
             className="size-11 text-3xl"
           >
             ×
           </button>
         </div>
-        <nav aria-label={t.menu} className="mt-[12svh] flex flex-col gap-6">
+        <nav
+          aria-label={labels.menu}
+          className="mt-[12svh] flex flex-col gap-6"
+        >
           {navItems.map(({ label, href }, i) => (
             <a
               data-menu-link

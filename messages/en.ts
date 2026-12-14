@@ -1,6 +1,12 @@
 import type { Messages } from "./de";
 export const en: Messages = {
-  nav: ["Home", "Projects", "Services", "About us", "Contact"],
+  nav: {
+    home: "Home",
+    projects: "Projects",
+    services: "Services",
+    about: "About us",
+    contact: "Contact",
+  },
   request: "Request a project",
   floatingCta: "Get in touch",
   skip: "Skip to content",
@@ -13,7 +19,9 @@ export const en: Messages = {
     description:
       "FRAME NO. 9 is a creative agency: creative strategy, social media, photo and video production, hotels & business, weddings & events and drone footage.",
   },
+  preloader: "Preparing the experience",
   hero: {
+    scroll: "Scroll",
     start: "Start a project",
     label: "FRAME NO. 9 · CREATIVE AGENCY",
     lines: ["Strategy.", "Creativity.", "Visual experiences."],
@@ -80,25 +88,54 @@ export const en: Messages = {
     },
   },
   portfolio: {
-    filters: {"all": "All projects", "commercial": "Commercial", "hotels": "Hotels & Hospitality", "tourism": "Tourism", "events": "Events", "weddings": "Weddings", "photography": "Photography", "social": "Social Media", "aerial": "Aerial Production"},
-    intro2: "Different projects. Individual stories. A shared commitment to quality.",
+    filters: {
+      all: "All projects",
+      commercial: "Commercial",
+      hotels: "Hotels & Hospitality",
+      tourism: "Tourism",
+      events: "Events",
+      weddings: "Weddings",
+      photography: "Photography",
+      social: "Social Media",
+      aerial: "Aerial Production",
+    },
+    intro2:
+      "Different projects. Individual stories. A shared commitment to quality.",
     label: "PORTFOLIO",
     title: "Our work speaks for itself.",
-    intro: "Discover selected projects from film, photography, social media, tourism, events and commercial production.",
+    intro:
+      "Discover selected projects from film, photography, social media, tourism, events and commercial production.",
   },
   why: {
     label: "WHY FRAME NO. 9",
     title: "Different perspectives.\nOne creative vision.",
     closing: "Your vision.\nOur perspective.",
     lead: "Creative thinking, a cinematic hand and modern technology – visuals made for your brand.",
-    items: [{"title": "Creativity with strategy.", "text": "Every idea pursues a clear goal."}, {"title": "Quality with character.", "text": "Individual productions instead of standard solutions."}, {"title": "Everything from a single source.", "text": "From the first idea to the finished result."}],
+    items: [
+      {
+        title: "Creativity with strategy.",
+        text: "Every idea pursues a clear goal.",
+      },
+      {
+        title: "Quality with character.",
+        text: "Individual productions instead of standard solutions.",
+      },
+      {
+        title: "Everything from a single source.",
+        text: "From the first idea to the finished result.",
+      },
+    ],
   },
   about: {
-    text: ["FRAME NO. 9 is an independent creative agency at Lake Constance. We combine creativity, strategy and visual communication to turn individual ideas into extraordinary experiences.", "From photography and film production to social media and professional aerial footage, as well as weddings, events and advertising campaigns, we create content with character, emotion and impact."],
+    text: [
+      "FRAME NO. 9 is an independent creative agency at Lake Constance. We combine creativity, strategy and visual communication to turn individual ideas into extraordinary experiences.",
+      "From photography and film production to social media and professional aerial footage, as well as weddings, events and advertising campaigns, we create content with character, emotion and impact.",
+    ],
     label: "ABOUT / FRAME NO. 9",
     title: "We make stories visible.",
     slogan: "Creativity meets strategy. Content that moves.",
-    phrase: "Our commitment: quality, authenticity and creativity in every project.",
+    phrase:
+      "Our commitment: quality, authenticity and creativity in every project.",
     closingTitle: "Your story. Our vision.",
     closingText: "Cinematic storytelling for brands that want to stand out.",
     action: "View portfolio",
@@ -127,7 +164,18 @@ export const en: Messages = {
   process: {
     label: "PROCESS",
     title: "From the first idea\nto the final frame.",
-    steps: [{"title": "Getting to know you", "text": "We understand your ideas, goals and wishes."}, {"title": "Concept", "text": "We develop an individual creative strategy."}, {"title": "Production", "text": "We professionally bring your vision to life."}, {"title": "Finalisation", "text": "We deliver a result that convinces."}],
+    steps: [
+      {
+        title: "Getting to know you",
+        text: "We understand your ideas, goals and wishes.",
+      },
+      { title: "Concept", text: "We develop an individual creative strategy." },
+      {
+        title: "Production",
+        text: "We professionally bring your vision to life.",
+      },
+      { title: "Finalisation", text: "We deliver a result that convinces." },
+    ],
   },
   pricing: {
     intro2: "Explore our services or request a non-binding quote.",
@@ -172,76 +220,95 @@ export const en: Messages = {
       privacyLink: "privacy policy",
       privacyAfter: ".",
       submit: "Enquire without obligation",
-      sending: "Sending …",
+      sending: "Sending…",
+      noScript: "This form needs JavaScript. You can also email us directly:",
       successTitle: "Thank you for your message.",
       successText: "We will get back to you as soon as possible.",
-      types: ["Social Media & Strategy", "Content Creation", "Drone & Aerial Production", "Photography & Film Production", "Hotels & Hospitality", "Weddings & Events", "Business & Commercial", "Tourism & Destination Marketing", "Other"],
+      types: {
+        "social-media-strategy": "Social Media & Strategy",
+        "content-creation": "Content Creation",
+        "drone-aerial": "Drone & Aerial Production",
+        "photo-video": "Photography & Film",
+        "hotels-hospitality": "Hotels & Hospitality",
+        "weddings-events": "Weddings & Events",
+        "business-commercial": "Business & Commercial",
+        "tourism-destination": "Tourism Marketing",
+        other: "Other",
+      },
       errors: {
+        name: "Enter a name with at least one letter.",
         required: "Please fill in this field.",
         email: "Please enter a valid email address.",
-        phone: "Please enter a valid phone number.",
+        phone: "Enter a complete phone number, e.g. +44 20 7946 0958.",
         messageShort: "Please describe your project in at least 10 characters.",
         tooLong: "This text is too long.",
         privacy: "Please confirm that you have read the privacy policy.",
         summary: "Please check the highlighted fields.",
+        blocked:
+          "Your enquiry was blocked. Copy your message and reload the page, or contact us by email.",
         notConfigured:
           "The contact form is not set up yet. Your message was not sent.",
         sendFailed: "Your message could not be sent. Please try again later.",
         rateLimited: "Too many requests. Please try again later.",
         network: "No connection. Please check your internet connection.",
+        temporary:
+          "Sending is temporarily unavailable. Please try again in a few minutes – your message will not be sent twice.",
+        timeout:
+          "The server did not respond. Your message may already have arrived; sending it again will not create a duplicate.",
       },
     },
   },
   certs: {
-    "home": {
-      "title": "Certified expertise. Professional standards.",
-      "items": [
+    home: {
+      title: "Certified expertise. Professional standards.",
+      items: [
         "EU-certified remote pilot",
         "STS qualification",
-        "Official general authorisation"
-      ]
-    },
-    "drone": {
-      "title": "Certified. Authorised. Professional.",
-      "items": [
-        {
-          "code": "A1/A3",
-          "title": "EU certificate of competency",
-          "sub": "Open Category"
-        },
-        {
-          "code": "A2",
-          "title": "EU remote pilot certificate",
-          "sub": "Open Category"
-        },
-        {
-          "code": "STS",
-          "title": "Remote pilot qualification",
-          "sub": "Specific Category"
-        },
-        {
-          "code": "LBA",
-          "title": "Registered UAS operator",
-          "sub": "German Federal Aviation Office"
-        }
+        "Official general authorisation",
       ],
-      "authority": {
-        "label": "Official general authorisation",
-        "name": "Regierungspräsidium Stuttgart",
-        "scope": "Geographical general authorisation under § 21h LuftVO",
-        "validity": "Validity: 2 years"
+    },
+    drone: {
+      title: "Certified. Authorised. Professional.",
+      items: [
+        {
+          code: "A1/A3",
+          title: "EU certificate of competency",
+          sub: "Open Category",
+        },
+        {
+          code: "A2",
+          title: "EU remote pilot certificate",
+          sub: "Open Category",
+        },
+        {
+          code: "STS",
+          title: "Remote pilot qualification",
+          sub: "Specific Category",
+        },
+        {
+          code: "LBA",
+          title: "Registered UAS operator",
+          sub: "German Federal Aviation Office",
+        },
+      ],
+      authority: {
+        label: "Official general authorisation",
+        name: "Regierungspräsidium Stuttgart",
+        scope: "Geographical general authorisation under § 21h LuftVO",
+        validity: "Validity: 2 years",
       },
-      "textTitle": "Professional aerial footage with certified expertise",
-      "text": [
+      textTitle: "Professional aerial footage with certified expertise",
+      text: [
         "Our drone productions are based on European remote pilot qualifications for the Open and Specific Category, an official UAS operator registration with the German Federal Aviation Office (Luftfahrt-Bundesamt) and a geographical general authorisation from the Regierungspräsidium Stuttgart under § 21h LuftVO.",
         "Within its scope and in compliance with the applicable conditions, this official authorisation allows us to carry out demanding drone productions in certain geographically regulated areas.",
         "Any additional permits and clearances required are handled on a project basis.",
         "Whether corporate film, architecture, real estate, tourism marketing, events or industrial projects: we combine innovative perspectives with professional flight planning and responsible execution.",
-        "Safety, precision, legal compliance and visual quality are at the heart of every production."
-      ]
-    }
+        "Safety, precision, legal compliance and visual quality are at the heart of every production.",
+      ],
+    },
   },
   footer: {
+    agency: "Creative Agency",
     contact: "Contact",
     services: "Strategy. Content. Aerial Production. Photography. Film.",
     brand: "Creative Agency · Lake Constance",
@@ -250,7 +317,7 @@ export const en: Messages = {
     navLabel: "Footer navigation",
     legal: "Legal notice",
     privacy: "Privacy",
-    social: "Social",
+    social: "Social media",
     copyright: "All rights reserved.",
     top: "Back to top",
   },

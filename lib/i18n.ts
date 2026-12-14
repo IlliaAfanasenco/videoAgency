@@ -1,25 +1,10 @@
-import { de } from "@/messages/de";
+import { de, type Messages } from "@/messages/de";
 import { en } from "@/messages/en";
 import { uk } from "@/messages/uk";
 import { el } from "@/messages/el";
-export const locales = ["de", "en", "uk", "el"] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "de";
-export const isLocale = (value: string): value is Locale =>
-  locales.some((locale) => locale === value);
-const dictionaries = { de, en, uk, el } as const;
+import type { Locale, Localized } from "@/lib/locales";
+
+// Holds every language: import it from server code only. Client components get the strings they
+// show as props, and take types or the language list from lib/locales.
+const dictionaries: Localized<Messages> = { de, en, uk, el };
 export const getMessages = (locale: Locale) => dictionaries[locale];
-/** BCP 47 / Open Graph locale per language. */
-export const ogLocales: Record<Locale, string> = {
-  de: "de_DE",
-  en: "en_GB",
-  uk: "uk_UA",
-  el: "el_GR",
-};
-/** Intl formatting locale per language. */
-export const intlLocales: Record<Locale, string> = {
-  de: "de-DE",
-  en: "en-GB",
-  uk: "uk-UA",
-  el: "el-GR",
-};
