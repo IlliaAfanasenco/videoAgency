@@ -1,5 +1,6 @@
 import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
+import { getContactPrefill } from "@/lib/pricing-view";
 import { contactInfo } from "@/data/contact";
 import { Heading, SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "@/components/ui/ContactForm";
@@ -12,7 +13,7 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
       className="container-x grid gap-12 py-(--section-y) lg:grid-cols-[1fr_1fr] lg:gap-24"
     >
       <div data-reveal>
-        <SectionLabel index={6}>{t.nav[4]}</SectionLabel>
+        <SectionLabel index={6}>{t.nav.contact}</SectionLabel>
         <Heading className="text-[clamp(2.4rem,5.2vw,5.4rem)]">
           {t.contact.title}
         </Heading>
@@ -20,7 +21,7 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
           {t.contact.text}
         </p>
         <div className="mt-10 border-t border-white/12 pt-6 text-sm">
-          <p className="mb-3 text-[10px] tracking-[.2em] text-white/40">
+          <p className="mb-3 text-[10px] tracking-[.2em] text-white/50">
             {t.contact.direct.toUpperCase()}
           </p>
           <ul className="space-y-1">
@@ -44,7 +45,11 @@ export function ContactSection({ t, locale }: { t: Messages; locale: Locale }) {
           Kept outside the data-reveal wrapper so its position is not offset by the reveal transform. */}
       <div id="contact-form" tabIndex={-1} className="outline-none">
         <div data-reveal>
-          <ContactForm t={t} locale={locale} />
+          <ContactForm
+            labels={t.contact.form}
+            locale={locale}
+            prefill={getContactPrefill(locale, t.pricing.requestPrefix)}
+          />
         </div>
       </div>
     </section>

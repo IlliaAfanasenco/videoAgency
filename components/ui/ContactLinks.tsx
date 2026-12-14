@@ -30,7 +30,7 @@ export function ContactLinks({
           {whatsapp.display}
         </ContactLink>
         {/* Indented to line up with the number: icon circle (size-9) + gap-3. */}
-        <p className="-mt-1 mb-2 max-w-64 text-balance pl-12 text-[11px] leading-5 text-white/45">
+        <p className="-mt-1 mb-2 max-w-64 text-balance pl-12 text-[11px] leading-5 text-white/50">
           {whatsappNote}
         </p>
       </li>

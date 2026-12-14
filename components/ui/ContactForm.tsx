@@ -1,27 +1,36 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Messages } from "@/messages/de";
-import type { Locale } from "@/lib/i18n";
 import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
+import { flushSync } from "react-dom";
+import { contactInfo } from "@/data/contact";
+import type { Messages } from "@/messages/de";
+import type { Locale } from "@/lib/locales";
+import {
+  CONTACT_TRAP,
   LIMITS,
   projectTypeIds,
   validateContact,
   type ContactErrors,
   type ContactValues,
 } from "@/lib/contact-schema";
-import { findPricingItem, itemName } from "@/data/services-pricing";
+import type { ContactPrefill } from "@/lib/pricing-view";
+
+const REQUEST_TIMEOUT_MS = 20_000;
+
+/** 128 random bits as 32 hex digits (SUBMISSION_ID). getRandomValues also works on plain-HTTP origins. */
+const noSubscription = () => () => {};
+
+const newSubmissionId = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
 
 type Status = "idle" | "sending" | "success" | "error";
-const empty: ContactValues = {
-  name: "",
-  company: "",
-  email: "",
-  phone: "",
-  projectType: "",
-  message: "",
-  privacy: false,
-};
-
 const input =
   "mt-2 block min-h-12 w-full border border-white/25 bg-transparent px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-white/70 aria-[invalid=true]:border-red-300/70";
 
@@ -44,7 +53,7 @@ function Field({
     <div>
       <label htmlFor={name} className="block text-xs text-white/70">
         {label}
-        {optional && <span className="text-white/35"> · {optionalLabel}</span>}
+        {optional && <span className="text-white/50"> · {optionalLabel}</span>}
       </label>
       {children}
       {error && (
@@ -56,82 +65,141 @@ function Field({
   );
 }
 
-export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
-  const f = t.contact.form;
-  const [values, setValues] = useState<ContactValues>(empty);
+export function ContactForm({
+  labels: f,
+  locale,
+  prefill,
+}: {
+  labels: Messages["contact"]["form"];
+  locale: Locale;
+  prefill: ContactPrefill;
+}) {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [failure, setFailure] = useState("");
-  const [honeypot, setHoneypot] = useState("");
+  // Until hydration the button stays disabled: a native submission would bypass validation and the
+  // JSON endpoint (and, without method="post", put the visitor's data into the URL).
+  const hydrated = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  );
+  /** Synchronous guard: two clicks can arrive before React re-renders with status "sending". */
+  const inFlight = useRef(false);
+  /** The last unconfirmed submission: retrying the same content reuses its id, so it is sent once. */
+  const pending = useRef<{ id: string; content: string } | null>(null);
   const form = useRef<HTMLFormElement>(null);
+  const success = useRef<HTMLDivElement>(null);
+  // The form is gone after sending: move focus to the confirmation instead of losing it.
+  useEffect(() => {
+    if (status === "success") success.current?.focus();
+  }, [status]);
   // "Request a Project" on /pricing links here with ?service=<id>: preselect the type and name the service.
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("service");
-    const found = id ? findPricingItem(id) : undefined;
-    if (!found) return;
-    // Deferred one frame: the URL is an external system, so state is set from a callback, not the effect body.
-    const raf = requestAnimationFrame(() =>
-      setValues((s) => ({
-        ...s,
-        projectType: s.projectType || found.category.projectType,
-        message:
-          s.message || `${t.pricing.requestPrefix}: ${itemName(found.item, locale)}\n`,
-      })),
-    );
-    return () => cancelAnimationFrame(raf);
-  }, [t.pricing.requestPrefix, locale]);
-  const set = <K extends keyof ContactValues>(k: K, v: ContactValues[K]) => {
-    setValues((s) => ({ ...s, [k]: v }));
-    if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+    if (!id || !Object.hasOwn(prefill, id)) return;
+    const { projectType, message } = prefill[id];
+    const typeField =
+      form.current?.querySelector<HTMLSelectElement>("#projectType");
+    const messageField =
+      form.current?.querySelector<HTMLTextAreaElement>("#message");
+    if (typeField && !typeField.value) typeField.value = projectType;
+    if (messageField && !messageField.value) messageField.value = message;
+  }, [prefill]);
+  const clearError = (key: keyof ContactValues) => {
+    if (errors[key]) setErrors((other) => ({ ...other, [key]: undefined }));
+  };
+  /** Focuses the first invalid field in visual order (the order of the form, not of the checks). */
+  const focusFirst = (found: ContactErrors) => {
+    const fields = Array.from(form.current?.elements ?? []) as HTMLElement[];
+    fields
+      .find((el) => found[el.getAttribute("name") as keyof ContactValues])
+      ?.focus();
   };
   const err = (k: keyof ContactValues) =>
     errors[k] ? f.errors[errors[k]!] : undefined;
   const describe = (k: keyof ContactValues) =>
     errors[k] ? `${k}-error` : undefined;
 
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (inFlight.current) return;
     setFailure("");
-    const found = validateContact(values);
-    setErrors(found);
-    const first = Object.keys(found)[0];
-    if (first) {
-      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    // Read the actual fields, including autofill that did not dispatch a React change event.
+    const fields = new FormData(event.currentTarget);
+    const read = (key: string) => String(fields.get(key) ?? "").trim();
+    const values: ContactValues = {
+      name: read("name"),
+      company: read("company"),
+      email: read("email"),
+      phone: read("phone"),
+      projectType: read("projectType"),
+      message: read("message"),
+      privacy: fields.has("privacy"),
+    };
+    const result = validateContact(values);
+    if (!result.valid) {
+      flushSync(() => setErrors(result.errors));
+      focusFirst(result.errors);
       return;
     }
+    setErrors({});
+    const payload = { ...values, [CONTACT_TRAP]: read(CONTACT_TRAP), locale };
+    const content = JSON.stringify(payload);
+    if (pending.current?.content !== content)
+      pending.current = { id: newSubmissionId(), content };
+    const { id } = pending.current;
+    inFlight.current = true;
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot, locale }),
+        body: JSON.stringify({ ...payload, submissionId: id }),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => null)) ?? {};
       if (res.ok && data.ok === true) {
+        pending.current = null;
         setStatus("success");
-        setValues(empty);
         return;
       }
       if (res.status === 422 && data.errors) {
-        setErrors(data.errors);
+        flushSync(() => setErrors(data.errors));
+        focusFirst(data.errors);
         setFailure(f.errors.summary);
+      } else if (data.error === "blocked") {
+        setFailure(f.errors.blocked);
       } else if (data.error === "not_configured") {
         setFailure(f.errors.notConfigured);
       } else if (data.error === "rate_limited") {
         setFailure(f.errors.rateLimited);
+      } else if (data.error === "temporary") {
+        setFailure(f.errors.temporary);
       } else {
         setFailure(f.errors.sendFailed);
       }
-    } catch {
-      setFailure(f.errors.network);
+    } catch (error) {
+      // A timeout is ambiguous (the message may have arrived); a failed fetch never left the browser.
+      setFailure(
+        error instanceof DOMException && error.name === "TimeoutError"
+          ? f.errors.timeout
+          : f.errors.network,
+      );
+    } finally {
+      inFlight.current = false;
     }
     setStatus("error");
   }
 
   if (status === "success") {
     return (
-      <div role="status" className="border border-white/20 p-8 lg:p-10">
+      <div
+        ref={success}
+        role="status"
+        tabIndex={-1}
+        className="border border-white/20 p-8 lg:p-10"
+      >
         <h3 className="text-2xl font-light tracking-tight">{f.successTitle}</h3>
         <p className="mt-4 text-sm leading-7 text-white/65">{f.successText}</p>
       </div>
@@ -139,23 +207,33 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
   }
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className="space-y-5">
-      {/* Honeypot: hidden from people and assistive tech, bots tend to fill it. */}
-      <div
-        aria-hidden="true"
-        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
-      >
-        <label>
-          Website
-          <input
-            type="text"
-            name="website"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+    <form
+      ref={form}
+      onSubmit={submit}
+      // Never GET: should the browser ever submit natively, the data goes in the body, not the URL.
+      method="post"
+      action="/api/contact"
+      noValidate
+      className="contact-form space-y-5"
+    >
+      <noscript>
+        <p className="border border-white/25 p-4 text-sm leading-6 text-white/80">
+          {f.noScript}{" "}
+          <a
+            href={`mailto:${contactInfo.email}`}
+            className="underline underline-offset-4"
+          >
+            {contactInfo.email}
+          </a>
+        </p>
+      </noscript>
+      <div hidden>
+        <input
+          type="text"
+          name={CONTACT_TRAP}
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
       <Field
         name="name"
@@ -173,8 +251,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
           aria-required="true"
           aria-invalid={!!errors.name}
           aria-describedby={describe("name")}
-          value={values.name}
-          onChange={(e) => set("name", e.target.value)}
+          onChange={() => clearError("name")}
           className={input}
         />
       </Field>
@@ -194,8 +271,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
             maxLength={LIMITS.company}
             aria-invalid={!!errors.company}
             aria-describedby={describe("company")}
-            value={values.company}
-            onChange={(e) => set("company", e.target.value)}
+            onChange={() => clearError("company")}
             className={input}
           />
         </Field>
@@ -215,8 +291,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
             maxLength={LIMITS.phone}
             aria-invalid={!!errors.phone}
             aria-describedby={describe("phone")}
-            value={values.phone}
-            onChange={(e) => set("phone", e.target.value)}
+            onChange={() => clearError("phone")}
             className={input}
           />
         </Field>
@@ -239,8 +314,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
           aria-required="true"
           aria-invalid={!!errors.email}
           aria-describedby={describe("email")}
-          value={values.email}
-          onChange={(e) => set("email", e.target.value)}
+          onChange={() => clearError("email")}
           className={input}
         />
       </Field>
@@ -257,14 +331,13 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
           aria-required="true"
           aria-invalid={!!errors.projectType}
           aria-describedby={describe("projectType")}
-          value={values.projectType}
-          onChange={(e) => set("projectType", e.target.value)}
-          className={`${input} appearance-none bg-[#050505]`}
+          onChange={() => clearError("projectType")}
+          className={`${input} bg-background`}
         >
           <option value="">{f.choose}</option>
-          {projectTypeIds.map((id, i) => (
+          {projectTypeIds.map((id) => (
             <option key={id} value={id}>
-              {f.types[i]}
+              {f.types[id]}
             </option>
           ))}
         </select>
@@ -284,8 +357,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={describe("message")}
-          value={values.message}
-          onChange={(e) => set("message", e.target.value)}
+          onChange={() => clearError("message")}
           className={`${input} resize-y`}
         />
       </Field>
@@ -298,8 +370,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
             aria-required="true"
             aria-invalid={!!errors.privacy}
             aria-describedby={describe("privacy")}
-            checked={values.privacy}
-            onChange={(e) => set("privacy", e.target.checked)}
+            onChange={() => clearError("privacy")}
             className="mt-1 size-5 shrink-0 accent-white"
           />
           <span>
@@ -331,7 +402,7 @@ export function ContactForm({ t, locale }: { t: Messages; locale: Locale }) {
       )}
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={!hydrated || status === "sending"}
         aria-busy={status === "sending"}
         className="flex min-h-12 w-full items-center justify-center gap-4 rounded-full bg-white px-8 text-sm text-black transition hover:bg-white/80 disabled:opacity-60 sm:w-auto"
       >
