@@ -3,6 +3,7 @@ import {
   validateContact,
   type ContactValues,
 } from "@/lib/contact-schema";
+import { isLocale } from "@/lib/i18n";
 import { getMailConfig, sendContactMail } from "@/lib/mail";
 
 const TYPE_LABELS: Record<string, string> = {
@@ -71,22 +72,25 @@ export async function POST(request: Request) {
   const config = getMailConfig();
   if (!config) return json({ error: "not_configured" }, 503);
 
-  try {
-    const ok = await sendContactMail(
-      config,
-      {
-        ...values,
-        name: values.name.trim(),
-        company: values.company.trim(),
-        email: values.email.trim(),
-        phone: values.phone.trim(),
-        message: values.message.trim(),
-      },
-      TYPE_LABELS[values.projectType],
-    );
-    if (!ok) return json({ error: "send_failed" }, 502);
-  } catch {
-    return json({ error: "send_failed" }, 502);
-  }
-  return json({ ok: true }, 200);
+  // The page language the visitor wrote from, so the reply can be in the same language.
+  const locale = str(raw.locale);
+  const language = isLocale(locale) ? locale.toUpperCase() : undefined;
+
+  const result = await sendContactMail(
+    config,
+    {
+      ...values,
+      name: values.name.trim(),
+      company: values.company.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      message: values.message.trim(),
+    },
+    TYPE_LABELS[values.projectType],
+    language,
+  );
+  // Success only once Resend has accepted the message; otherwise the form keeps what was typed.
+  if (result === "accepted") return json({ ok: true }, 200);
+  if (result === "temporary") return json({ error: "temporary" }, 503);
+  return json({ error: "send_failed" }, 502);
 }
