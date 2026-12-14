@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# test output and local reference screenshots
+/.artifacts/
+
 # next.js
 /.next/
 /out/
@@ -42,3 +45,7 @@ next-env.d.ts
 
 # Keep the public configuration template
 !.env.example
+
+# editors
+.idea/
+.vscode/

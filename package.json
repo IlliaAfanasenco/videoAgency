@@ -2,30 +2,45 @@
   "name": "agencyvideo",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@11.13.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint",
-    "build:turbo": "next build",
-    "format": "prettier --write app components lib messages next.config.ts"
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test tests/e2e --project=desktop --project=mobile",
+    "test:e2e:browsers": "playwright test tests/e2e --project=firefox --project=webkit --project=webkit-mobile",
+    "test:visual": "playwright test tests/visual --project=desktop --project=mobile",
+    "test:visual:baseline": "playwright test tests/visual --project=desktop --project=mobile --update-snapshots=missing",
+    "format": "prettier --write app components lib tests *.ts *.mts *.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "preflight": "node scripts/preflight.mjs",
+    "verify": "npm run check && npm run test:e2e && npm run test:visual"
   },
   "dependencies": {
     "gsap": "^3.15.0",
     "lenis": "^1.3.26",
-    "next": "16.3.8",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.64.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.4.6",
     "prettier": "^3.9.9",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }
