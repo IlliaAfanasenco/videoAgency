@@ -1,3 +1,4 @@
+import { launchOrThrow } from "@/lib/launch.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, locales, open, test } from "./helpers";
 
@@ -30,21 +31,11 @@ for (const path of paths)
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   });
 
-// Text that carries information meets WCAG AA (4.5:1). Deliberate exceptions of the approved design, each
-// dimmed only while something else is highlighted:
-const dimByDesign = [
-  // process step numbers, lit one after the other by the scroll animation
-  '[data-pj-card] [class~="text-white/40"]',
-  // "Why" rows that are not the active one, and the "/ 03" beside the large active number
-  '#why li[data-active="false"] h3',
-  '#why [class~="pb-2"][class~="text-white/35"]',
-];
 for (const path of paths)
   test(`contrast of /de${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, `/de${path}`);
-    let axe = new AxeBuilder({ page }).withRules(["color-contrast"]);
-    for (const selector of dimByDesign) axe = axe.exclude(selector);
+    const axe = new AxeBuilder({ page }).withRules(["color-contrast"]);
     const { violations } = await axe.analyze();
     expect(
       violations.flatMap((v) =>
@@ -101,17 +92,25 @@ test.describe("unknown addresses", () => {
     });
 });
 
-test("no search engine indexing without a confirmed domain", async ({
+test("robots directives agree with the build environment", async ({
   page,
   request,
 }) => {
+  // BASE_URL can point to an independently built deployment. Use the live SEO
+  // checker there, which takes its expected environment explicitly.
+  test.skip(
+    Boolean(process.env.BASE_URL),
+    "External build configuration is unknown",
+  );
+  const { indexable } = launchOrThrow(process.env);
   await open(page, "/de");
   await expect(page.locator("meta[name=robots]")).toHaveAttribute(
     "content",
-    /noindex/,
+    indexable ? "index, follow" : "noindex, nofollow",
   );
-  expect(await (await request.get("/robots.txt")).text()).toContain(
-    "Disallow: /",
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots.split(/\r?\n/)).toContain(
+    indexable ? "Allow: /" : "Disallow: /",
   );
 });
 

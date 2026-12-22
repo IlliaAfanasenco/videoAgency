@@ -336,7 +336,24 @@ export function ProcessAnimation() {
     );
     mm.add(
       "(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)",
-      () => mobile(root),
+      () => {
+        // Mobile has no pin to measure up front. Build its four scrubbed
+        // timelines as the section approaches, including on anchor navigation.
+        let scene: ReturnType<typeof gsap.context> | undefined;
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            scene = gsap.context(() => mobile(root), root);
+          },
+          { rootMargin: "100% 0px" },
+        );
+        observer.observe(root);
+        return () => {
+          observer.disconnect();
+          scene?.revert();
+        };
+      },
     );
     return () => mm.revert();
   }, []);

@@ -4,13 +4,15 @@ import { launch } from "@/lib/seo";
 import { getCases } from "@/data/cases";
 
 // Only indexable pages, and only when the site may be indexed at all (same rule as robots.ts).
-// Legal pages are noindex and stay out; case studies appear once published.
+// Case studies appear once published.
 export default function sitemap(): MetadataRoute.Sitemap {
   const { origin, indexable } = launch;
   if (!origin || !indexable) return [];
   return [
     "",
     "/about",
+    "/impressum",
+    "/datenschutz",
     "/portfolio",
     "/pricing",
     ...getCases().map((c) => `/work/${c.slug}`),

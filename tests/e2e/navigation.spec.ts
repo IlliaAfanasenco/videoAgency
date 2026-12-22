@@ -226,3 +226,17 @@ test("visiting the home page again without a reload does not keep the old page a
   // Each kept home page is about 2,900 nodes (lib/video-manager.ts, releaseMediaQueries).
   expect(await nodes()).toBeLessThan(settled + 1000);
 });
+
+test("mobile process animations initialize near the section and respect reduced motion", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Mobile scroll scenes only");
+  await open(page, "/de");
+  const section = page.locator("#approach");
+  await expect(section).not.toHaveAttribute("data-pj-ready", "");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toHaveAttribute("data-pj-ready", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(section).not.toHaveAttribute("data-pj-ready", "");
+});

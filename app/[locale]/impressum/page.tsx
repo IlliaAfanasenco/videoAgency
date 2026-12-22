@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { isLocale } from "@/lib/locales";
 import { PageShell } from "@/components/layout/PageShell";
 import { ImpressumPage } from "@/components/sections/ImpressumPage";
-import { impressum } from "@/data/impressum";
+import { getMessages } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -13,11 +13,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const doc = getMessages(locale).legal.impressum;
   return pageMetadata({
     locale,
     path: "/impressum",
-    title: impressum.title,
-    noindex: true,
+    title: doc.title,
+    description: doc.sections.join(" · "),
   });
 }
 

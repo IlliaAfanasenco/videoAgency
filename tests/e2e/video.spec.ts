@@ -11,6 +11,8 @@ test("the hero film plays and only this device's file is requested", async ({
   await expect
     .poll(() => hero.evaluate((v: HTMLVideoElement) => v.currentTime))
     .toBeGreaterThan(0);
+  // The hero owns the first viewport. Scrolling brings the previews into range.
+  expect(requested.filter((url) => !url.includes("hero-loop"))).toEqual([]);
   const heroFiles = requested.filter((u) => u.includes("hero-loop"));
   expect([...new Set(heroFiles)]).toEqual([
     isMobile

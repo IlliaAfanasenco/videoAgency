@@ -1,6 +1,9 @@
 import { existsSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { LegalPage } from "@/components/sections/LegalPage";
+import { datenschutz, policyApproval } from "@/data/datenschutz";
 import { getFeaturedProjects, getProjects } from "@/data/projects";
 import { portfolioFilters } from "@/data/portfolio-filters";
 import { services } from "@/data/services";
@@ -226,7 +229,13 @@ describe("robots and sitemap", () => {
   const origin = "https://www.frame-agency-test.com";
   const load = async (env: Record<string, string>) => {
     vi.resetModules();
-    for (const name of ["SITE_ENV", "NEXT_PUBLIC_SITE_URL", "SITE_INDEXING"])
+    for (const name of [
+      "VERCEL",
+      "VERCEL_ENV",
+      "SITE_ENV",
+      "NEXT_PUBLIC_SITE_URL",
+      "SITE_INDEXING",
+    ])
       vi.stubEnv(name, env[name] ?? "");
     return {
       robots: (await import("@/app/robots")).default(),
@@ -238,7 +247,6 @@ describe("robots and sitemap", () => {
       legal: (await import("@/lib/seo")).pageMetadata({
         locale: "de",
         path: "/impressum",
-        noindex: true,
       }),
     };
   };
@@ -248,6 +256,28 @@ describe("robots and sitemap", () => {
     expect(r.sitemap).toEqual([]);
     expect(r.metadata.robots).toEqual({ index: false, follow: false });
   };
+
+  it("opens Vercel Production using only the platform environment", async () => {
+    const r = await load({ VERCEL_ENV: "production" });
+    expect(r.metadata.robots).toEqual({ index: true, follow: true });
+    expect(r.robots.sitemap).toBe("https://www.frame-no9.com/sitemap.xml");
+  });
+
+  it.each(["preview", "development", "custom"])(
+    "closes Vercel %s even with production flags",
+    async (stage) => {
+      const r = await load({
+        VERCEL_ENV: stage,
+        SITE_ENV: "production",
+        SITE_INDEXING: "index",
+        NEXT_PUBLIC_SITE_URL: "https://branch.vercel.app",
+      });
+      closed(r);
+      expect(String(r.metadata.metadataBase)).toBe(
+        "https://www.frame-no9.com/",
+      );
+    },
+  );
 
   it("keep a local build out of search engines", async () => {
     const r = await load({});
@@ -289,12 +319,10 @@ describe("robots and sitemap", () => {
     });
     const urls = sitemap.map((s) => s.url);
     expect(urls).toContain(`${origin}/el/pricing`);
-    expect(
-      urls.filter((u) => /impressum|datenschutz|api|work/.test(u)),
-    ).toEqual([]);
-    expect(sitemap).toHaveLength(4 * locales.length);
+    expect(urls.filter((u) => /api|work/.test(u))).toEqual([]);
+    expect(sitemap).toHaveLength(6 * locales.length);
     expect(metadata.robots).toEqual({ index: true, follow: true });
-    expect(legal.robots).toEqual({ index: false, follow: false });
+    expect(legal.robots).toEqual({ index: true, follow: true });
     expect(metadata.alternates?.canonical).toBe("/uk/about");
     expect(metadata.alternates?.languages).toEqual({
       de: "/de/about",
@@ -405,5 +433,37 @@ describe("launch configuration", () => {
     ["one", null],
   ])("reads TRUSTED_PROXY_HOPS %j as %j", (value, expected) => {
     expect(parseProxyHops(value)).toBe(expected);
+  });
+});
+
+describe("privacy policy", () => {
+  it.each(locales)("%s matches the German structure", (locale) => {
+    const shape = (l: typeof locale) =>
+      datenschutz[l].map((s) => [
+        s.heading.split(".")[0],
+        ...s.paragraphs.map((p) => p.split("\n").length),
+      ]);
+    expect(shape(locale)).toEqual(shape("de"));
+    const links = (l: typeof locale) =>
+      JSON.stringify(datenschutz[l]).match(/https?:[^"\\]+/g);
+    expect(links(locale)).toEqual(links("de"));
+  });
+
+  it.each(locales)("%s holds no internal notes", (locale) => {
+    expect(JSON.stringify(datenschutz[locale].flatMap((s) => s.paragraphs)))
+      // Square brackets marked the open points of the draft.
+      .not.toMatch(/[^[]\[|\][^\]]|TODO|ENTWURF|DRAFT|ЧОРНОВИК|ΠΡΟΧΕΙΡΟ/);
+  });
+
+  it("blocks preflight until it is approved", () => {
+    const html = renderToStaticMarkup(
+      LegalPage({
+        t: getMessages("de"),
+        locale: "de",
+        title: "",
+        sections: datenschutz.de,
+      }),
+    );
+    expect(html.includes("data-legal-draft")).toBe(policyApproval === null);
   });
 });

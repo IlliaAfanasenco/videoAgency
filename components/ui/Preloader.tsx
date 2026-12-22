@@ -99,11 +99,11 @@ export function Preloader({ label }: { label: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="f9-pre__logo"
-          src="/brand/logo-mark.png"
+          src="/brand/logo-mark.webp"
           width={400}
           height={346}
           alt=""
-          fetchPriority="high"
+          decoding="async"
         />
         <span className="f9-pre__line" aria-hidden="true" />
         <p className="f9-pre__text">{label}</p>

@@ -23,7 +23,7 @@ export function PricingExplorer({
             <button
               type="button"
               aria-expanded={on}
-              aria-controls={on ? `${c.anchor}-panel` : undefined}
+              aria-controls={`${c.anchor}-panel`}
               onClick={() => setOpen(on ? null : c.id)}
               className="group flex min-h-16 w-full items-baseline gap-4 py-5 text-left sm:gap-6"
             >
@@ -43,44 +43,46 @@ export function PricingExplorer({
                 +
               </span>
             </button>
-            {on && (
-              <div id={`${c.anchor}-panel`} className="pb-8 sm:pl-14">
-                {c.note && (
-                  <p className="mb-5 max-w-xl border-l border-gold/70 pl-4 text-sm leading-7 text-white/80">
-                    {c.note}
-                  </p>
-                )}
-                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {c.packages.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex flex-col justify-between border border-white/10 bg-white/[.02] p-5"
-                    >
-                      <p className="text-lg font-light leading-tight tracking-[-.02em]">
-                        {item.name}
+            <div
+              hidden={!on}
+              id={`${c.anchor}-panel`}
+              className="pb-8 sm:pl-14"
+            >
+              {c.note && (
+                <p className="mb-5 max-w-xl border-l border-gold/70 pl-4 text-sm leading-7 text-white/80">
+                  {c.note}
+                </p>
+              )}
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {c.packages.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex flex-col justify-between border border-white/10 bg-white/[.02] p-5"
+                  >
+                    <p className="text-lg font-light leading-tight tracking-[-.02em]">
+                      {item.name}
+                    </p>
+                    <div className="mt-6">
+                      <p className="text-2xl font-light tracking-[-.03em]">
+                        {item.price}
                       </p>
-                      <div className="mt-6">
-                        <p className="text-2xl font-light tracking-[-.03em]">
-                          {item.price}
-                        </p>
-                        <a
-                          href={item.href}
-                          className="mt-3 inline-flex min-h-11 items-center gap-3 text-[11px] uppercase tracking-[.16em] text-white/85 transition hover:text-white"
+                      <a
+                        href={item.href}
+                        className="mt-3 inline-flex min-h-11 items-center gap-3 text-[11px] uppercase tracking-[.16em] text-white/85 transition hover:text-white"
+                      >
+                        {requestLabel}
+                        <span
+                          aria-hidden="true"
+                          className="text-lg leading-none text-gold"
                         >
-                          {requestLabel}
-                          <span
-                            aria-hidden="true"
-                            className="text-lg leading-none text-gold"
-                          >
-                            →
-                          </span>
-                        </a>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+                          →
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         );
       })}

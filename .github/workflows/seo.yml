@@ -1,0 +1,46 @@
+name: SEO
+on:
+  pull_request:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [vercel.deployment.promoted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stage: [production, preview]
+    env:
+      VERCEL_ENV: ${{ matrix.stage }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Check built routes and response headers
+        run: |
+          node_modules/.bin/next start --hostname 127.0.0.1 --port 4173 &
+          trap 'kill $! || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/de -o /dev/null
+          flags=()
+          if [[ "$VERCEL_ENV" == preview ]]; then flags+=(--preview); fi
+          python3 scripts/check-seo.py --base http://127.0.0.1:4173 "${flags[@]}"
+
+  live:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-seo.py

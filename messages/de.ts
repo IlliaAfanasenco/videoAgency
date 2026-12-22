@@ -332,9 +332,6 @@ export const de = {
     top: "Nach oben",
   },
   legal: {
-    badge: "ENTWURF · KEIN RECHTSGÜLTIGER TEXT",
-    note: "Diese Seite ist ein Platzhalter für die Entwicklung. Die rechtlich erforderlichen Angaben stellt der Betreiber bereit und lässt sie vor der Veröffentlichung prüfen.",
-    pending: "Wird vom Betreiber ergänzt.",
     back: "Zur Startseite",
     impressum: {
       title: "Impressum",

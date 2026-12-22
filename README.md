@@ -31,7 +31,7 @@ To open the dev server on a phone in the same network:
 
 ## Environment variables
 
-Template: `.env.example`. Nothing is required for local work.
+Template: `.env.example`. Nothing is required for local work. On Vercel, the system variable `VERCEL_ENV` controls indexing and the canonical origin is `https://www.frame-no9.com`. The three site variables below apply to self-hosted deployments. See the [production SEO and Search Console guide](docs/SEO.md).
 
 | Variable | Effect |
 |---|---|
@@ -51,8 +51,8 @@ Template: `.env.example`. Nothing is required for local work.
 | `/[locale]/about`, `/portfolio`, `/pricing` | standalone pages; `/portfolio?filter=a,b` preselects filters |
 | `/[locale]/services/[slug]` | old addresses, redirect to the filtered portfolio |
 | `/[locale]/work/[slug]` | case studies; none is published yet, so currently always 404 |
-| `/[locale]/impressum` | legal notice, German in every language (noindex) |
-| `/[locale]/datenschutz` | **draft placeholder, not a privacy policy** (noindex) |
+| `/[locale]/impressum` | legal notice, German in every language |
+| `/[locale]/datenschutz` | privacy policy, **not approved yet**; see [docs/DATENSCHUTZ.md](docs/DATENSCHUTZ.md) |
 | `POST /api/contact` | contact form endpoint |
 
 ## Architecture
@@ -166,8 +166,8 @@ Any Node.js host (22.12+) behind an HTTPS reverse proxy works: `npm ci --ignore-
    placeholder origin, missing mail settings in production, a production build whose robots tag or canonical
    origin differ from the settings, the API key inside the client build, and the draft legal pages in production.
    It prints variable names only, never values.
-3. **Legal pages.** `/datenschutz` is a draft and marked so; preflight refuses production until it is replaced by
-   a reviewed privacy policy. The legal notice states the domain www.frame-no9.com: the owner has to confirm it.
+3. **Legal pages.** `/datenschutz` holds a working version; preflight refuses production until its approval is
+   recorded in `policyApproval` (`data/datenschutz.ts`). The legal notice states the domain www.frame-no9.com: the owner has to confirm it.
 4. **Mail.** Verify the sender domain with Resend (SPF/DKIM) and set the recipient as described in [Contact form](#contact-form). Resend keeps idempotency keys for 24 hours.
 5. **Client address.** Set `TRUSTED_PROXY_HOPS` to the number of proxies between the visitor and the app; rate
    limits then use that entry of `X-Forwarded-For`, counted from the right. Requirements:
@@ -175,7 +175,8 @@ Any Node.js host (22.12+) behind an HTTPS reverse proxy works: `npm ci --ignore-
      header), as a plain IP address without a port;
    - the app cannot be reached past them (firewall or private network).
 
-   Typical values: one nginx/Caddy in front: `1`; a CDN in front of that proxy: `2` only if the CDN also appends
+   Typical values: Vercel with no other proxy in front: `1` (reasoning and check in
+   [docs/PRODUCTION-AUDIT.md](docs/PRODUCTION-AUDIT.md)); one nginx/Caddy in front: `1`; a CDN in front of that proxy: `2` only if the CDN also appends
    and the origin accepts the CDN's addresses only. Not set, 0 or malformed: the header is ignored and all
    visitors share one limit, so five messages from anyone close the form for up to ten minutes. Too **high** a
    number is the dangerous mistake: it makes the app read an entry that the visitor wrote. Check by sending six
@@ -214,7 +215,7 @@ The desktop hero film is a lighter encode of `hero-loop-desktop-hq.mp4`; the ori
 
 Nothing is invented; empty places render nothing or say so.
 
-- **Privacy policy**: needs operator data and reviewed legal text.
+- **Privacy policy**: the text in `data/datenschutz.ts` still needs the approval of the owner or a lawyer.
 - **Case studies**: `data/cases.ts` holds one prepared entry (`published: false`).
 - **Project descriptions** of the hotel and photo projects and all service lists need client confirmation
   (note in `data/projects.ts`).
