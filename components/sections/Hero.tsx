@@ -10,7 +10,10 @@ export function Hero({ t }: { t: Messages }) {
       {/* Outer clip sits 2px above the section's bottom edge, so the scaled video can never
           bleed through the anti-aliased last pixel row (the former "thin lines" seam). */}
       <div className="absolute inset-x-0 top-0 bottom-[2px] -z-30 overflow-hidden">
-        <div data-hero-media className="absolute inset-0 will-change-transform">
+        <div
+          data-hero-media
+          className="absolute inset-0 lg:will-change-transform"
+        >
           <HeroVideo />
         </div>
       </div>
@@ -35,7 +38,7 @@ export function Hero({ t }: { t: Messages }) {
         <g data-drone transform="translate(470 265)">
           <g data-drone-spin>
             <image
-              href="/images/dji-matrice.webp"
+              href="/images/dji-matrice-384.webp"
               x="-30"
               y="-30"
               width="60"
@@ -47,7 +50,7 @@ export function Hero({ t }: { t: Messages }) {
       </svg>
       <div
         data-hero-content
-        className="container-x flex min-h-[max(640px,100svh)] flex-col justify-between gap-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-28 sm:gap-16 sm:pb-28 will-change-transform sm:pt-32 lg:min-h-[max(800px,100svh)] lg:pb-32 lg:pt-36"
+        className="container-x flex min-h-[max(640px,100svh)] flex-col justify-between gap-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-28 sm:gap-16 sm:pb-28 lg:will-change-transform sm:pt-32 lg:min-h-[max(800px,100svh)] lg:pb-32 lg:pt-36"
       >
         <p
           data-hero-copy

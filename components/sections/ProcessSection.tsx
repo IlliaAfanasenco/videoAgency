@@ -6,7 +6,7 @@ import { ProcessAnimation } from "@/components/sections/ProcessAnimation";
 /* eslint-disable @next/next/no-img-element */
 const Drone = ({ className }: { className: string }) => (
   <img
-    src="/images/dji-matrice.webp"
+    src="/images/dji-matrice-384.webp"
     alt=""
     aria-hidden="true"
     width={1200}
@@ -91,14 +91,14 @@ export function ProcessSection({ t }: { t: Messages }) {
               <li key={s.title} data-pj-step className="pr-8 pt-6">
                 <span
                   data-pj-num
-                  className="text-[10px] tracking-[.2em] text-white/40 transition-colors duration-500"
+                  className="text-[10px] tracking-[.2em] text-white/65 transition-colors duration-500"
                 >
                   0{i + 1}
                 </span>
                 <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2.6rem)] font-light uppercase leading-none tracking-[-.03em]">
                   {s.title}
                 </h3>
-                <p className="mt-3 max-w-xs text-[13px] leading-5 text-white/55">
+                <p className="mt-3 max-w-xs text-[13px] leading-5 text-white/65">
                   {s.text}
                 </p>
               </li>
@@ -151,14 +151,14 @@ export function ProcessSection({ t }: { t: Messages }) {
                 <div data-pj-step className="mt-5 md:mt-0">
                   <span
                     data-pj-num
-                    className="block text-[10px] tracking-[.2em] text-white/40 transition-colors duration-500"
+                    className="block text-[10px] tracking-[.2em] text-white/65 transition-colors duration-500"
                   >
                     0{i + 1}
                   </span>
                   <h3 className="mt-2 text-[clamp(1.8rem,7vw,2.6rem)] font-light uppercase leading-none tracking-[-.03em]">
                     {s.title}
                   </h3>
-                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/55">
+                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/65">
                     {s.text}
                   </p>
                 </div>

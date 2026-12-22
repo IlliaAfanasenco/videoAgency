@@ -21,8 +21,6 @@ type Options = {
   /** Page title without the brand suffix; omit for the home page. */
   title?: string;
   description?: string;
-  /** Legal pages and similar. */
-  noindex?: boolean;
 };
 
 /** Title, description, canonical, hreflang and Open Graph for one localized page. */
@@ -31,12 +29,11 @@ export function pageMetadata({
   path = "",
   title,
   description,
-  noindex,
 }: Options): Metadata {
   const t = getMessages(locale);
   const fullTitle = title ? `${title} | FRAME NO. 9` : t.meta.title;
   const desc = description ?? t.meta.description;
-  const index = launch.indexable && !noindex;
+  const index = launch.indexable;
   return {
     title: fullTitle,
     description: desc,

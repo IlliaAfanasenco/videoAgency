@@ -9,11 +9,11 @@ import { settleHero } from "@/lib/preload";
 // Mobile: the existing mobile encode, unchanged. A changed file always gets a new name (long caching).
 const DESKTOP = {
   src: "/videos/hero-loop-desktop-1080p-crf25.mp4",
-  poster: "/videos/hero-loop-desktop-hq-poster.jpg",
+  poster: "/videos/hero-loop-desktop-hq-poster.webp",
 };
 const MOBILE = {
   src: "/videos/hero-loop-mobile.mp4?v=2",
-  poster: "/videos/hero-loop-mobile-poster.jpg",
+  poster: "/videos/hero-loop-mobile-poster-optimized.jpg",
 };
 
 /**
@@ -77,7 +77,7 @@ export function HeroVideo() {
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </picture>

@@ -4,7 +4,7 @@ import { isRevealed, onReveal, preloaderActive } from "@/lib/preload";
  * Single video strategy for the whole site (hero, loops, showcase, About clips).
  *
  *  LOADING   Non-hero videos start with NO src, so nothing is requested by accident. When one comes within
- *            ~1.5 viewports of the screen it is queued; at most MAX_LOADING files download at once, the
+ *            96 pixels of the screen it is queued; at most MAX_LOADING files download at once, the
  *            closest one (scroll direction weighted) goes first. A slot is freed on canplaythrough /
  *            suspend / error / timeout. Slots are released only when the browser reports the file is
  *            buffered enough - we never fetch() a video ourselves (no duplicate request, no extra memory).
@@ -166,7 +166,7 @@ function ensureObservers() {
       });
       pump();
     },
-    { rootMargin: "150% 50% 150% 50%" },
+    { rootMargin: "96px 0px" },
   );
   playIO = new IntersectionObserver(
     (list) => {

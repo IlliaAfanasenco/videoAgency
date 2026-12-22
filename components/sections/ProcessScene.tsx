@@ -25,6 +25,8 @@ export function ProcessScene({
         <div data-scene={0} aria-hidden="true" className={base}>
           <img
             data-s-img
+            loading="lazy"
+            decoding="async"
             src="/videos/service-drone-poster.jpg"
             alt=""
             draggable={false}

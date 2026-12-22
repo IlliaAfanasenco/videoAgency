@@ -97,7 +97,7 @@ else {
       existsSync(file) &&
       readFileSync(file, "utf8").includes("data-legal-draft")
     ) {
-      const text = `/${name} is still a draft placeholder: publish the owner-approved text first`;
+      const text = `/${name} is not approved by the owner yet: publish only the approved text`;
       if (launch.stage === "production") errors.push(text);
       else warnings.push(text);
     }

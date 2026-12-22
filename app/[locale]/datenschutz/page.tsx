@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getMessages } from "@/lib/i18n";
 import { isLocale } from "@/lib/locales";
 import { PageShell } from "@/components/layout/PageShell";
+import { datenschutz } from "@/data/datenschutz";
 import { LegalPage } from "@/components/sections/LegalPage";
 
 export async function generateMetadata({
@@ -17,7 +18,7 @@ export async function generateMetadata({
     locale,
     path: "/datenschutz",
     title: getMessages(locale).legal.datenschutz.title,
-    noindex: true,
+    description: getMessages(locale).legal.datenschutz.sections.join(" · "),
   });
 }
 
@@ -31,7 +32,12 @@ export default async function Page({
   const t = getMessages(locale);
   return (
     <PageShell locale={locale} path="/datenschutz">
-      <LegalPage t={t} locale={locale} doc={t.legal.datenschutz} />
+      <LegalPage
+        t={t}
+        locale={locale}
+        title={t.legal.datenschutz.title}
+        sections={datenschutz[locale]}
+      />
     </PageShell>
   );
 }

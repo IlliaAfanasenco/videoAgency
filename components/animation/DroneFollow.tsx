@@ -7,12 +7,12 @@ export function DroneFollow() {
     <div
       data-drone-follow
       aria-hidden="true"
-      className="pointer-events-none invisible fixed top-0 left-0 -z-10 opacity-55"
+      className="pointer-events-none invisible fixed hidden size-16 lg:block top-0 left-0 -z-10 opacity-55"
     >
       <div data-drone-follow-spin className="size-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/dji-matrice.webp"
+          src="/images/dji-matrice-384.webp"
           alt=""
           draggable={false}
           className="size-full select-none"

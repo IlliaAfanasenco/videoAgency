@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getMessages } from "@/lib/i18n";
 import { isLocale } from "@/lib/locales";
@@ -26,6 +27,31 @@ export default async function Home({
   const t = getMessages(locale);
   return (
     <PageShell locale={locale}>
+      {siteOrigin && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": siteOrigin + "/#organization",
+                  name: "FRAME NO. 9",
+                  url: siteOrigin,
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": siteOrigin + "/#website",
+                  name: "FRAME NO. 9",
+                  url: siteOrigin,
+                  publisher: { "@id": siteOrigin + "/#organization" },
+                },
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <PreloaderBoot />
       <Preloader label={t.preloader} />
       <main id="main-content" tabIndex={-1}>

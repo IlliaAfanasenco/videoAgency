@@ -322,9 +322,6 @@ export const en: Messages = {
     top: "Back to top",
   },
   legal: {
-    badge: "DRAFT · NOT A LEGAL DOCUMENT",
-    note: "This page is a development placeholder. The legally required details are to be supplied by the operator and reviewed before publication.",
-    pending: "To be provided by the operator.",
     back: "Back to home",
     impressum: {
       title: "Legal notice",

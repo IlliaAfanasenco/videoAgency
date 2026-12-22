@@ -11,7 +11,8 @@ const LINK = new RegExp(
   "g",
 );
 
-function linkify(text: string) {
+/** Turns URLs, e-mail addresses and the WhatsApp number into links. Shared by both legal pages. */
+export function linkify(text: string) {
   return text.split(LINK).map((part, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
     const isPhone = part === whatsapp.display;

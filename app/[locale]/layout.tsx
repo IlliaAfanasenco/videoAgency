@@ -8,17 +8,22 @@ import "../globals.css";
 const geist = localFont({
   src: [
     {
-      path: "../../public/fonts/geist-light.ttf",
+      path: "../../public/fonts/geist-light.woff2",
       weight: "300",
       style: "normal",
     },
     {
-      path: "../../public/fonts/geist-regular.ttf",
+      path: "../../public/fonts/geist-regular.woff2",
       weight: "400",
       style: "normal",
     },
   ],
   display: "swap",
+  // Let CSS request the weights used on this route. Keep the hero poster ahead of both fonts.
+  preload: false,
+  // Own fallback faces (globals.css): the generated one is 6 % too wide and re-wrapped the hero headline.
+  adjustFontFallback: false,
+  fallback: ["Geist Swap", "Geist Fallback"],
   variable: "--font-geist-sans",
   // These files hold only a few Greek glyphs, and "ω" is mapped to the "Ω" shape.
   // Skip the Greek blocks so all Greek text comes from the fallback font.
